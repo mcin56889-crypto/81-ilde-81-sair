@@ -538,6 +538,8 @@ const manisaQuiz=[
 
 function openCity(city){
 
+function openCity(city){
+
 selected=city;
 
 document.getElementById("detail").style.display="block";
@@ -545,28 +547,90 @@ document.getElementById("cityName").textContent=
 "📍 "+city+" · "+plateCode(city);
 
 const isManisa=city==="Manisa";
+const isIzmir=city==="İzmir";
+
+const izmirCity=`
+<h3>İzmir'in Genel Özellikleri</h3>
+<p>İzmir, Türkiye'nin batısında, Ege Denizi kıyısında bulunan önemli bir liman ve turizm şehridir. Ilıman Akdeniz iklimi, kıyıları, verimli ovaları ve gelişmiş ekonomisiyle öne çıkar.</p>
+<p><b>Coğrafya:</b> İzmir Körfezi, Gediz Deltası, Yamanlar Dağı ve Bozdağlar çevresinde şekillenen çeşitli doğal alanlara sahiptir.</p>
+<p><b>Ekonomi:</b> Limancılık, sanayi, tarım, turizm ve ticaret önemli geçim kaynaklarıdır. Zeytin, üzüm, incir ve turunçgiller yetiştirilir.</p>
+<p><b>Kültür:</b> İzmir; fuarları, festivalleri, mutfağı ve canlı şehir yaşamıyla tanınır.</p>
+`;
+
+const izmirPoet=`
+<h3>İzmir'in Edebiyat Dünyası</h3>
+<p><b>Attilâ İlhan:</b> 1925 yılında Menemen'de doğan şair ve yazardır. Şiirlerinde aşk, toplum ve şehir yaşamı önemli yer tutar. Eserleri arasında <i>Ben Sana Mecburum</i> ve <i>Duvar</i> bulunur.</p>
+<p><b>Şükran Kurdakul:</b> İzmir doğumlu şair, yazar ve edebiyat araştırmacısıdır. Şiir ve edebiyat tarihi alanındaki çalışmalarıyla tanınır.</p>
+<p><b>Necati Cumalı:</b> Urla ile güçlü bağları bulunan şair ve yazardır. Şiir, öykü, roman ve tiyatro alanlarında eserler vermiştir.</p>
+`;
+
+const izmirArtists=`
+<h3>İzmir'in Sanat ve Müzik Kültürü</h3>
+<p><b>Dario Moreno:</b> İzmir ile özdeşleşmiş, uluslararası alanda tanınan şarkıcı ve oyuncudur. İzmir'de anısını yaşatan Dario Moreno Sokağı bulunur.</p>
+<p><b>Tanju Okan:</b> İzmir'in yetiştirdiği önemli ses sanatçılarındandır. Türk pop müziğinin tanınan isimleri arasında yer alır.</p>
+<p><b>İzmir'in müzik kültürü:</b> Ege türküleri, zeybek müziği, Türk sanat müziği ve modern müzik şehir kültürünün parçalarıdır.</p>
+`;
+
+const izmirHistory=`
+<h3>İzmir'in Tarihi</h3>
+<p>İzmir'in tarihi binlerce yıl öncesine uzanır. Antik dönemde Smyrna adıyla bilinen kent, Ege dünyasının önemli yerleşimlerinden biri olmuştur.</p>
+<p><b>Efes:</b> İzmir il sınırları içindeki Selçuk ilçesinde bulunan Efes Antik Kenti, antik dünyanın önemli merkezlerindendir.</p>
+<p><b>Bergama:</b> Pergamon Krallığı'nın merkezi olan Bergama, antik dönem bilim ve kültür tarihinde önemli bir yere sahiptir.</p>
+<p><b>9 Eylül 1922:</b> İzmir'in kurtuluşu, Millî Mücadele tarihinin önemli dönüm noktalarındandır.</p>
+<h3>Önemli Yerler</h3>
+<ul>
+<li>Saat Kulesi ve Konak Meydanı</li>
+<li>Kemeraltı Çarşısı</li>
+<li>Efes Antik Kenti</li>
+<li>Bergama Akropolü</li>
+<li>Çeşme ve Alaçatı</li>
+<li>Şirince</li>
+<li>Kadifekale</li>
+</ul>
+<h3>Yöresel Lezzetler</h3>
+<p>Boyoz, kumru, İzmir gevreği, İzmir köfte ve lokma şehrin tanınan lezzetlerindendir.</p>
+`;
+
+const izmirQuiz=[
+["İzmir'in antik dönemdeki adı nedir?","Smyrna"],
+["İzmir hangi coğrafi bölgemizdedir?","Ege Bölgesi"],
+["İzmir'in kurtuluş tarihi nedir?","9 Eylül 1922"],
+["Efes Antik Kenti hangi ilçededir?","Selçuk"],
+["İzmir'in simgelerinden Saat Kulesi hangi meydandadır?","Konak Meydanı"],
+["İzmir ile özdeşleşen şarkıcı kimdir?","Dario Moreno"],
+["Attilâ İlhan hangi İzmir ilçesinde doğmuştur?","Menemen"],
+["Pergamon Antik Kenti günümüzde hangi ilçededir?","Bergama"],
+["İzmir'in meşhur hamur işi lezzetlerinden biri nedir?","Boyoz"],
+["İzmir'in önemli körfezinin adı nedir?","İzmir Körfezi"]
+];
 
 document.getElementById("cityInfo").innerHTML=
 isManisa ? manisaCity :
+isIzmir ? izmirCity :
 "<p>"+city+" şehrinin coğrafyası, tarihi ve kültürel özellikleri hazırlanıyor.</p>";
 
 document.getElementById("poetInfo").innerHTML=
 isManisa ? manisaPoet :
+isIzmir ? izmirPoet :
 "<p>"+(poets[city] || "Bu şehirle bağlantılı şair ve edebiyat bilgileri hazırlanıyor.")+"</p>";
 
 document.getElementById("artistInfo").innerHTML=
 isManisa ? manisaArtists :
+isIzmir ? izmirArtists :
 "<p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p>";
 
 document.getElementById("historyInfo").innerHTML=
 isManisa ? manisaHistory :
+isIzmir ? izmirHistory :
 "<p>Şehrin önemli tarihî olayları ve kültürel mirası hazırlanıyor.</p>";
 
 const quiz=document.getElementById("quizInfo");
 quiz.innerHTML="";
 
-if(isManisa){
-manisaQuiz.forEach((item,index)=>{
+const activeQuiz=isManisa ? manisaQuiz : isIzmir ? izmirQuiz : null;
+
+if(activeQuiz){
+activeQuiz.forEach((item,index)=>{
 const details=document.createElement("details");
 const summary=document.createElement("summary");
 const answer=document.createElement("div");
@@ -596,6 +660,7 @@ document.getElementById("detail").scrollIntoView({
 behavior:"smooth"
 });
 }
+
 
 
 // 4. ŞEHİR SAYFASINI KAPAT
