@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+.<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
@@ -92,9 +92,52 @@ function openCity(city){
 selected=city;
 document.getElementById("detail").style.display="block";
 document.getElementById("cityName").textContent="📍 "+city;
-document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, Ege Bölgesi'nde Spil Dağı ile Gediz Nehri arasında yer alır. Tarihi MÖ 3000'lere kadar uzanır. Tarım, sanayi ve ticaret açısından gelişmiştir." : city + " şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
-  document.getElementById("poetInfo").innerHTML = city === "Manisa" ? `
+
+document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, Ege Bölgesi'nde Spil Dağı ile Gediz Nehri arasında yer alır. Tarihi MÖ 3000'lere kadar uzanır. Tarım, sanayi ve ticaret açısından gelişmiştir. Plaka kodu 45'tir." : city + " şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
+
+document.getElementById("poetInfo").innerHTML = city === "Manisa" ? `
 <h3>İlhan Berk (1918–2008)</h3>
+<h4>Hayatı ve Edebî Kişiliği</h4>
+<p>18 Kasım 1918'de Manisa'da doğmuştur. Türk şiirinin önemli isimlerinden biridir. İkinci Yeni şiir hareketinin temsilcilerindendir. Şiirlerinde dil, kent, doğa, tarih ve insan temalarını işlemiştir.</p>
+<h4>Önemli Eserleri</h4>
+<p>Güneşi Yakanların Selamı, İstanbul, Galata, Deniz Eskisi.</p>
+<h4>Şiiri: Üç Kez Seni Seviyorum Diye Uyandım</h4>
+<p>Şairin sevgi, gündelik hayat ve insan duygularını kendine özgü imgelerle anlattığı şiiridir.</p>
+<h4>Şiirin Tam Metni</h4>
+<div id="poemText">
+<p>İZİNLİ ŞİİR METNİNİ BURAYA KENDİN YAPIŞTIR</p>
+</div>
+` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
+
+document.getElementById("artistInfo").innerHTML = city === "Manisa" ? `
+<h3>Haydar Bayçın</h3>
+<p>Manisa doğumlu müzik öğretmeni ve folklor araştırmacısıdır. Manisa türkülerini derleyip notaya aktarmıştır.</p>
+<h4>Manisa Müzik Kültürü</h4>
+<p>Manisa'nın halk müziği, zeybek geleneği ve yöresel türküler önemli kültürel değerleridir.</p>
+` : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
+
+document.getElementById("historyInfo").innerHTML = city === "Manisa" ? `
+<h3>Manisa'nın Tarihi</h3>
+<p>Sardes, Lidya Devleti'nin başkentiydi. Manisa, Saruhan Beyliği'nin merkezi olmuş, Osmanlı döneminde şehzadelerin yetiştiği önemli bir sancak hâline gelmiştir.</p>
+<h4>Önemli Yerler</h4>
+<ul>
+<li>Sardes Antik Kenti</li>
+<li>Spil Dağı</li>
+<li>Muradiye Camii</li>
+<li>Kula tarihî evleri</li>
+</ul>
+<h4>Manisa Bilgi Yarışması</h4>
+<details><summary>1. Manisa'nın plaka kodu nedir?</summary>45</details>
+<details><summary>2. Lidya Devleti'nin başkenti neresidir?</summary>Sardes</details>
+<details><summary>3. Manisa hangi bölgemizdedir?</summary>Ege Bölgesi</details>
+<details><summary>4. Manisa'nın yakınındaki ünlü dağ hangisidir?</summary>Spil Dağı</details>
+<details><summary>5. Manisa'nın meşhur geleneksel ürünü nedir?</summary>Mesir Macunu</details>
+<details><summary>6. Manisa hangi beyliğin merkezi olmuştur?</summary>Saruhan Beyliği</details>
+<details><summary>7. İlhan Berk hangi yıl doğmuştur?</summary>1918</details>
+<details><summary>8. İlhan Berk hangi şiir hareketinin temsilcisidir?</summary>İkinci Yeni</details>
+<details><summary>9. Manisa'nın önemli antik kentlerinden biri hangisidir?</summary>Sardes</details>
+<details><summary>10. Manisa'nın coğrafi konumunda hangi nehir önemlidir?</summary>Gediz Nehri</details>
+` : "Şehrin önemli tarihî olayları burada tanıtılacak.";
 
 <h4>Hayatı</h4>
 <p>18 Kasım 1918'de Manisa'da doğmuştur. Türk şiirinin önemli isimlerinden biridir. İkinci Yeni şiir hareketinin temsilcileri arasında yer alır. Şiirlerinde dil, kent, doğa, tarih ve insan temalarını işlemiştir.</p>
@@ -107,7 +150,24 @@ document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, E
 <p>İlhan Berk'in şiirini burada tanıtacağız. Şiirin konusu ve edebî özellikleri hakkında bilgi verilecek.</p>
 
 <h4>Şiirin Tam Metni</h4>
-<p id="poemText">Hak sahibinden gerekli izin alındığında şiirin tam metni burada yayımlanacak.</p>
+<p id="poemText">Üç kez seni seviyorum diye uyandım
+Tuttum sonra çiçeklerin suyunu değiştirdim
+Bir bulut almış başını gidiyordu görüyordum
+
+Sabahın bir yerinden düşmüş gibiydi yüzün
+
+Sokağı balkonları yarım kalmış bir şiiri teptim
+Sıkıldım yemekler yaptım kendime otlar kuruttum
+Taflanım! diyordu bir ses duyuyordum
+
+Cumhuriyetin ilk günleri gibiydi yüzün
+
+Kalktım sonra bir aşağı bir yukarı dolaştım
+Şiirler okudum şiirlerdeki yaşa geldim
+Karanfil sakız kokan soluğunu üstümde duydum
+
+Eskitiyorum eskitiyorum kalıyor ne kadar güzel olduğun
+ŞiirOku</p>
 ` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
 document.getElementById("artistInfo").textContent = city === "Manisa" ? "Haydar Bayçın, Manisa türkülerini derleyip notaya aktaran müzik öğretmeni ve folklor araştırmacısıdır. Manisa'nın güçlü bir halk müziği geleneği vardır." : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
 document.getElementById("historyInfo").textContent = city === "Manisa" ? "Sardes, Lidya Devleti'nin başkentiydi. Manisa, Saruhan Beyliği'ne başkentlik yaptı ve Osmanlı döneminde şehzadelerin yetiştiği önemli bir sancak oldu. Mesir Macunu Festivali de şehrin önemli geleneklerindendir." : "Şehrin önemli tarihî olayları burada tanıtılacak.";
