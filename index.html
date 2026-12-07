@@ -98,23 +98,13 @@ document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, E
 document.getElementById("poetInfo").innerHTML = city === "Manisa" ? `
 <h3>İlhan Berk (1918–2008)</h3>
 <h4>Hayatı ve Edebî Kişiliği</h4>
-<p>18 Kasım 1918'de Manisa'da doğmuştur. Türk şiirinin önemli isimlerinden biridir. İkinci Yeni şiir hareketinin temsilcilerindendir. Şiirlerinde dil, kent, doğa, tarih ve insan temalarını işlemiştir.</p>
+<p>18 Kasım 1918'de Manisa'da doğmuştur. İkinci Yeni şiir hareketinin önemli temsilcilerindendir.</p>
 <h4>Önemli Eserleri</h4>
 <p>Güneşi Yakanların Selamı, İstanbul, Galata, Deniz Eskisi.</p>
-<h4>Şiiri: Üç Kez Seni Seviyorum Diye Uyandım</h4>
-<p>Şairin sevgi, gündelik hayat ve insan duygularını kendine özgü imgelerle anlattığı şiiridir.</p>
-<h4>Şiirin Tam Metni</h4>
-<div id="poemText">
-<p>İZİNLİ ŞİİR METNİNİ BURAYA KENDİN YAPIŞTIR</p>
-</div>
+<h4>Şiiri</h4>
+<p>Üç Kez Seni Seviyorum Diye Uyandım adlı şiiri hakkında bilgi.</p>
 ` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
 
-document.getElementById("artistInfo").innerHTML = city === "Manisa" ? `
-<h3>Haydar Bayçın</h3>
-<p>Manisa doğumlu müzik öğretmeni ve folklor araştırmacısıdır. Manisa türkülerini derleyip notaya aktarmıştır.</p>
-<h4>Manisa Müzik Kültürü</h4>
-<p>Manisa'nın halk müziği, zeybek geleneği ve yöresel türküler önemli kültürel değerleridir.</p>
-` : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
 
 document.getElementById("historyInfo").innerHTML = city === "Manisa" ? `
 <h3>Manisa'nın Tarihi</h3>
@@ -139,39 +129,7 @@ document.getElementById("historyInfo").innerHTML = city === "Manisa" ? `
 <details><summary>10. Manisa'nın coğrafi konumunda hangi nehir önemlidir?</summary>Gediz Nehri</details>
 ` : "Şehrin önemli tarihî olayları burada tanıtılacak.";
 
-<h4>Hayatı</h4>
-<p>18 Kasım 1918'de Manisa'da doğmuştur. Türk şiirinin önemli isimlerinden biridir. İkinci Yeni şiir hareketinin temsilcileri arasında yer alır. Şiirlerinde dil, kent, doğa, tarih ve insan temalarını işlemiştir.</p>
-
-<h4>Önemli Eserleri</h4>
-<p>Güneşi Yakanların Selamı, İstanbul, Galata, Deniz Eskisi.</p>
-
-<h4>Şiiri</h4>
-<p><b>Üç Kez Seni Seviyorum Diye Uyandım</b></p>
-<p>İlhan Berk'in şiirini burada tanıtacağız. Şiirin konusu ve edebî özellikleri hakkında bilgi verilecek.</p>
-
-<h4>Şiirin Tam Metni</h4>
-<p id="poemText">
-Üç kez seni seviyorum diye uyandım<br>
-Tuttum sonra çiçeklerin suyunu değiştirdim<br>
-Bir bulut almış başını gidiyordu görüyordum<br><br>
-
-Sabahın bir yerinden düşmüş gibiydi yüzün<br><br>
-
-Sokağı balkonları yarım kalmış bir şiiri teptim<br>
-Sıkıldım yemekler yaptım kendime otlar kuruttum<br>
-Taflanım! diyordu bir ses duyuyordum<br><br>
-
-Cumhuriyetin ilk günleri gibiydi yüzün<br><br>
-
-Kalktım sonra bir aşağı bir yukarı dolaştım<br>
-Şiirler okudum şiirlerdeki yaşa geldim<br>
-Karanfil sakız kokan soluğunu üstümde duydum<br><br>
-
-Eskitiyorum eskitiyorum kalıyor ne kadar güzel olduğun
-</p>
-` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
 document.getElementById("artistInfo").textContent = city === "Manisa" ? "Haydar Bayçın, Manisa türkülerini derleyip notaya aktaran müzik öğretmeni ve folklor araştırmacısıdır. Manisa'nın güçlü bir halk müziği geleneği vardır." : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
-document.getElementById("historyInfo").textContent = city === "Manisa" ? "Sardes, Lidya Devleti'nin başkentiydi. Manisa, Saruhan Beyliği'ne başkentlik yaptı ve Osmanlı döneminde şehzadelerin yetiştiği önemli bir sancak oldu. Mesir Macunu Festivali de şehrin önemli geleneklerindendir." : "Şehrin önemli tarihî olayları burada tanıtılacak.";
 document.getElementById("audioFile").value="";
 document.getElementById("player").style.display="none";
 document.querySelectorAll(".province").forEach(p=>{
