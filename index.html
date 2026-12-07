@@ -6,164 +6,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172d48">
 <title>81 İlde 81 Şair | Türkiye Kültür Atlası</title>
-
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:#f5f1e8;
-color:#172d48;
-font-family:Arial,sans-serif;
-line-height:1.65;
-}
-
-header{
-background:#172d48;
-color:white;
-text-align:center;
-padding:28px 12px;
-}
-
+body{margin:0;background:#f5f1e8;color:#172d48;font-family:Arial,sans-serif;line-height:1.65}
+header{background:#172d48;color:white;text-align:center;padding:28px 12px}
 header h1{margin:8px 0;font-size:29px}
 header p{color:#d9cba9;font-size:14px}
-
 main{max-width:950px;margin:auto;padding:18px}
-
 h2{margin-top:25px}
 h3{color:#172d48;margin-bottom:8px}
 h4{color:#9b692e;margin-bottom:5px}
-
-input{
-width:100%;
-padding:14px;
-border:1px solid #ddd;
-border-radius:12px;
-font-size:16px;
-margin:10px 0;
-}
-
-.mapbox{
-background:white;
-border-radius:18px;
-padding:10px;
-margin:15px 0;
-box-shadow:0 3px 14px #172d4810;
-}
-
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:10px 0}
+.mapbox{background:white;border-radius:18px;padding:10px;margin:15px 0;box-shadow:0 3px 14px #172d4810}
 #map{width:100%;height:auto;display:block}
-
-.province{
-fill:#d9cba9;
-stroke:white;
-stroke-width:.8;
-cursor:pointer;
-transition:fill .2s;
-}
-
+.province{fill:#d9cba9;stroke:white;stroke-width:.8;cursor:pointer;transition:fill .2s}
 .province:hover{fill:#d49a56}
 .province.selected{fill:#b77b38}
-
-#status{
-text-align:center;
-color:#777;
-padding:15px;
-font-size:13px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-}
-
-.city{
-background:white;
-border:1px solid #e7e0d3;
-border-radius:10px;
-padding:12px 3px;
-color:#172d48;
-font-weight:bold;
-cursor:pointer;
-}
-
+#status{text-align:center;color:#777;padding:15px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.city{background:white;border:1px solid #e7e0d3;border-radius:10px;padding:12px 3px;color:#172d48;font-weight:bold;cursor:pointer}
 .city:active{background:#e9dfca}
-
-#detail{
-display:none;
-background:white;
-border-radius:16px;
-padding:18px;
-margin-top:18px;
-}
-
-.section{
-background:#f8f6f0;
-padding:15px;
-border-radius:12px;
-margin:14px 0;
-overflow-wrap:anywhere;
-}
-
+#detail{display:none;background:white;border-radius:16px;padding:18px;margin-top:18px}
+.section{background:#f8f6f0;padding:15px;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}
 .section ul{padding-left:22px}
 .section li{margin:6px 0}
-
-.action{
-background:#172d48;
-color:white;
-border:0;
-border-radius:10px;
-padding:12px 18px;
-cursor:pointer;
-font-size:14px;
-}
-
-details{
-background:white;
-border:1px solid #e7e0d3;
-border-radius:9px;
-padding:11px;
-margin:8px 0;
-}
-
-summary{
-cursor:pointer;
-font-weight:bold;
-}
-
-.quiz-answer{
-padding:8px 5px 2px;
-color:#47734b;
-}
-
-footer{
-text-align:center;
-color:#777;
-padding:25px;
-font-size:11px;
-}
-
-nav{
-display:flex;
-justify-content:space-around;
-gap:5px;
-background:#172d48;
-padding:12px 4px;
-position:sticky;
-bottom:0;
-z-index:10;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-font-size:12px;
-text-align:center;
-}
-
+.action{background:#172d48;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:14px}
+details{background:white;border:1px solid #e7e0d3;border-radius:9px;padding:11px;margin:8px 0}
+summary{cursor:pointer;font-weight:bold}
+.quiz-answer{padding:8px 5px 2px;color:#47734b}
+footer{text-align:center;color:#777;padding:25px;font-size:11px}
+nav{display:flex;justify-content:space-around;gap:5px;background:#172d48;padding:12px 4px;position:sticky;bottom:0;z-index:10}
+nav a{color:white;text-decoration:none;font-size:12px;text-align:center}
 @media(max-width:500px){
 .grid{grid-template-columns:repeat(2,1fr)}
 header h1{font-size:25px}
@@ -181,19 +57,14 @@ main{padding:12px}
 </header>
 
 <main>
-
 <h2>🗺️ Türkiye Haritası</h2>
 <p>İstediğin ilin üzerine dokunarak keşfetmeye başla.</p>
 
-<input id="search"
-placeholder="Şehir veya plaka kodu ara..."
-oninput="filterCities()">
+<input id="search" placeholder="Şehir veya plaka kodu ara..." oninput="filterCities()">
 
 <div class="mapbox">
-<svg id="map" viewBox="0 0 700 430"
-role="img" aria-label="Türkiye 81 il haritası">
-<text x="350" y="200" text-anchor="middle"
-fill="#172d48">Türkiye haritası yükleniyor...</text>
+<svg id="map" viewBox="0 0 700 430" role="img" aria-label="Türkiye 81 il haritası">
+<text x="350" y="200" text-anchor="middle" fill="#172d48">Türkiye haritası yükleniyor...</text>
 </svg>
 <div id="status">Harita yükleniyor...</div>
 </div>
@@ -202,9 +73,7 @@ fill="#172d48">Türkiye haritası yükleniyor...</text>
 <div id="cities" class="grid"></div>
 
 <div id="detail">
-
 <button class="action" onclick="closeCity()">← Geri dön</button>
-
 <h2 id="cityName"></h2>
 
 <div class="section">
@@ -231,17 +100,13 @@ fill="#172d48">Türkiye haritası yükleniyor...</text>
 <h3>🎙️ Kendi Sesinle Anlat</h3>
 <p>Cihazındaki bir ses kaydını seçerek dinleyebilirsin.</p>
 <input type="file" id="audioFile" accept="audio/*">
-<audio id="player" controls
-style="width:100%;display:none"></audio>
+<audio id="player" controls style="width:100%;display:none"></audio>
 </div>
 
 <div class="section">
 <h3>🧠 Şehir Bilgi Yarışması</h3>
-<div id="quizInfo">
-<p>Şehre özel sorular hazırlanıyor.</p>
+<div id="quizInfo"><p>Şehre özel sorular hazırlanıyor.</p></div>
 </div>
-</div>
-
 </div>
 </main>
 
@@ -280,26 +145,7 @@ const provinces=[
 "Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
 ];
 
-// Gerçek plaka sıralaması
-
-const plateOrder=[
-"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya",
-"Ankara","Antalya","Artvin","Aydın","Balıkesir",
-"Bilecik","Bingöl","Bitlis","Bolu","Burdur",
-"Bursa","Çanakkale","Çankırı","Çorum","Denizli",
-"Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum",
-"Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
-"Hatay","Isparta","Mersin","İstanbul","İzmir",
-"Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
-"Kocaeli","Konya","Kütahya","Malatya","Manisa",
-"Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
-"Niğde","Ordu","Rize","Sakarya","Samsun",
-"Siirt","Sinop","Sivas","Tekirdağ","Tokat",
-"Trabzon","Tunceli","Şanlıurfa","Uşak","Van",
-"Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
-"Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
-"Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
-];
+const plateOrder=[...provinces];
 
 function plateCode(city){
 return String(plateOrder.indexOf(city)+1).padStart(2,"0");
@@ -319,21 +165,10 @@ let features=[];
 // 2. MANİSA İÇERİKLERİ
 
 const manisaCity=`
-
 <h3>Manisa'ya Genel Bakış</h3>
-
-<p>Manisa, Ege Bölgesi'nin batısında bulunan,
-tarihî geçmişi, doğal güzellikleri ve ekonomik
-gücüyle Türkiye'nin önemli şehirlerinden biridir.
-Plaka kodu 45'tir.</p>
-
-<p>Şehir, Spil Dağı'nın etekleri ve Gediz Ovası
-çevresinde gelişmiştir. İzmir'e yakın konumu,
-tarım ve sanayi faaliyetleri açısından önemli
-avantajlar sağlar.</p>
-
+<p>Manisa, Ege Bölgesi'nin batısında bulunan, tarihî geçmişi, doğal güzellikleri ve ekonomik gücüyle Türkiye'nin önemli şehirlerinden biridir. Plaka kodu 45'tir.</p>
+<p>Şehir, Spil Dağı'nın etekleri ve Gediz Ovası çevresinde gelişmiştir. İzmir'e yakın konumu, tarım ve sanayi faaliyetleri açısından önemli avantajlar sağlar.</p>
 <h3>Coğrafi Özellikleri</h3>
-
 <ul>
 <li>Gediz Nehri bölgenin önemli akarsularındandır.</li>
 <li>Gediz Ovası tarım açısından verimli topraklara sahiptir.</li>
@@ -341,21 +176,12 @@ avantajlar sağlar.</p>
 <li>Şehirde Akdeniz iklimi ile karasal iklim arasında geçiş özellikleri görülür.</li>
 <li>Manisa, Ege Bölgesi'nin önemli tarım ve sanayi merkezlerindendir.</li>
 </ul>
-
 <h3>Ekonomik Özellikleri</h3>
-
-<p>Manisa ekonomisinde tarım, sanayi ve ticaret
-önemli yer tutar. Özellikle üzüm üretimiyle
-tanınır. Sultaniye üzümü, zeytin, Salihli kirazı
-ve Kırkağaç kavunu şehrin tanınan ürünleridir.</p>
-
-<p>Manisa Organize Sanayi Bölgesi, şehrin sanayi
-ve istihdam faaliyetlerinde önemli rol oynar.</p>
-
+<p>Manisa ekonomisinde tarım, sanayi ve ticaret önemli yer tutar. Özellikle üzüm üretimiyle tanınır. Sultaniye üzümü, zeytin, Salihli kirazı ve Kırkağaç kavunu şehrin tanınan ürünleridir.</p>
+<p>Manisa Organize Sanayi Bölgesi, şehrin sanayi ve istihdam faaliyetlerinde önemli rol oynar.</p>
 <h3>Doğal Güzellikler</h3>
-
 <ul>
-<li>Spil Dağı Milli Parkı</li>
+<li>Spil Dağı Millî Parkı</li>
 <li>Kurşunlu Kaplıcaları</li>
 <li>Gölmarmara</li>
 <li>Kula Jeoparkı</li>
@@ -363,57 +189,24 @@ ve istihdam faaliyetlerinde önemli rol oynar.</p>
 `;
 
 const manisaPoet=`
-
 <h3>İlhan Berk (1918–2008)</h3>
-
 <h4>Hayatı</h4>
-
-<p>İlhan Berk, 18 Kasım 1918 tarihinde Manisa'da
-doğmuştur. Türk edebiyatının önemli şairlerinden
-biridir. İkinci Yeni şiir hareketinin önde gelen
-temsilcileri arasında yer alır.</p>
-
+<p>İlhan Berk, 18 Kasım 1918 tarihinde Manisa'da doğmuştur. Türk edebiyatının önemli şairlerinden biridir. İkinci Yeni şiir hareketinin önde gelen temsilcileri arasında yer alır.</p>
 <h4>Edebî Kişiliği</h4>
-
-<p>Şiirlerinde şehirleri, insanları, doğayı,
-tarihi ve gündelik yaşamı kendine özgü bir
-anlatımla ele almıştır. Alışılmış şiir
-kalıplarının dışına çıkarak özgün imgeler
-kullanmıştır.</p>
-
+<p>Şiirlerinde şehirleri, insanları, doğayı, tarihi ve gündelik yaşamı kendine özgü bir anlatımla ele almıştır. Alışılmış şiir kalıplarının dışına çıkarak özgün imgeler kullanmıştır.</p>
 <h4>Önemli Eserleri</h4>
-
 <ul>
 <li>Güneşi Yakanların Selamı</li>
 <li>İstanbul</li>
 <li>Galata</li>
 <li>Deniz Eskisi</li>
 </ul>
-
 <h4>Önemli Şiirlerinden Biri</h4>
-
 <p><b>Üç Kez Seni Seviyorum Diye Uyandım</b></p>
-
-<p>Şairin tanınan şiirlerinden biridir.
-Sevgi, gündelik yaşam ve insan duyguları
-şiirin öne çıkan temaları arasındadır.</p>
-
-<h4>Manisa'nın Edebiyat Kültürü</h4>
-
-<p>Manisa, İlhan Berk gibi önemli bir şairin
-doğduğu şehir olmasının yanı sıra zengin
-halk edebiyatı ve sözlü kültür geleneğine
-de sahiptir.</p>
-
+<p>Şairin tanınan şiirlerinden biridir. Sevgi, gündelik yaşam ve insan duyguları şiirin öne çıkan temaları arasındadır.</p>
 <h3>Yusuf Atılgan (1921–1989)</h3>
-
-<p>Manisa'nın Saruhanlı ilçesine bağlı
-Hacırahmanlı ile bağlantılı önemli
-romancılardandır. Modern Türk romanının
-önemli isimleri arasında yer alır.</p>
-
+<p>Manisa'nın Saruhanlı ilçesine bağlı Hacırahmanlı ile bağlantılı önemli romancılardandır. Modern Türk romanının önemli isimleri arasında yer alır.</p>
 <h4>Önemli Eserleri</h4>
-
 <ul>
 <li>Aylak Adam</li>
 <li>Anayurt Oteli</li>
@@ -422,102 +215,40 @@ romancılardandır. Modern Türk romanının
 `;
 
 const manisaArtists=`
-
 <h3>Haydar Bayçın</h3>
-
-<p>Manisa'nın müzik ve folklor kültürüyle
-ilişkilendirilen isimlerden biridir.
-Manisa türkülerinin derlenmesi ve notaya
-aktarılması çalışmalarıyla anılır.</p>
-
+<p>Manisa'nın müzik ve folklor kültürüyle ilişkilendirilen isimlerden biridir. Manisa türkülerinin derlenmesi ve notaya aktarılması çalışmalarıyla anılır.</p>
 <h3>Manisa'nın Halk Müziği</h3>
-
-<p>Manisa'nın müzik kültüründe Ege zeybek
-geleneği önemli bir yere sahiptir. Yöresel
-türküler, halk oyunları ve geleneksel
-ezgiler şehrin kültürel kimliğini yansıtır.</p>
-
+<p>Manisa'nın müzik kültüründe Ege zeybek geleneği önemli bir yere sahiptir. Yöresel türküler, halk oyunları ve geleneksel ezgiler şehrin kültürel kimliğini yansıtır.</p>
 <h3>Manisa Tarzanı</h3>
-
-<p>Ahmet Bedevi, Manisa Tarzanı olarak
-tanınmıştır. Doğaya, ağaçlandırmaya ve
-çevrenin korunmasına verdiği önemle
-şehrin hafızasında yer edinmiştir.</p>
+<p>Ahmet Bedevi, Manisa Tarzanı olarak tanınmıştır. Doğaya, ağaçlandırmaya ve çevrenin korunmasına verdiği önemle şehrin hafızasında yer edinmiştir.</p>
 `;
 
 const manisaHistory=`
-
 <h3>Manisa'nın Tarihî Geçmişi</h3>
-
-<p>Manisa'nın tarihi binlerce yıl öncesine
-uzanır. Bölge, tarih boyunca farklı
-medeniyetlere ev sahipliği yapmıştır.
-Lidyalılar, Persler, Romalılar, Bizanslılar,
-Saruhanoğulları ve Osmanlılar şehrin
-tarihinde iz bırakmıştır.</p>
-
+<p>Manisa'nın tarihi binlerce yıl öncesine uzanır. Bölge, tarih boyunca farklı medeniyetlere ev sahipliği yapmıştır. Lidyalılar, Persler, Romalılar, Bizanslılar, Saruhanoğulları ve Osmanlılar şehrin tarihinde iz bırakmıştır.</p>
 <h3>1. Lidya Uygarlığı ve Sardes</h3>
-
-<p>Manisa'nın Salihli ilçesinde bulunan
-Sardes, Lidya Krallığı'nın başkentiydi.
-Lidyalılar, madeni paranın tarihteki
-erken kullanımıyla tanınan uygarlıklardandır.
-Sardes, antik dönemin önemli ticaret
-ve kültür merkezlerinden biri olmuştur.</p>
-
+<p>Manisa'nın Salihli ilçesinde bulunan Sardes, Lidya Krallığı'nın başkentiydi. Lidyalılar, madeni paranın tarihteki erken kullanımıyla tanınan uygarlıklardandır.</p>
 <h3>2. Roma ve Bizans Dönemi</h3>
-
-<p>Bölge Roma ve ardından Bizans
-egemenliğinde kalmıştır. Sardes,
-Akhisar'daki Thyateira ve Alaşehir'deki
-Philadelphia bu dönemin önemli
-yerleşimlerindendir.</p>
-
+<p>Bölge Roma ve ardından Bizans egemenliğinde kalmıştır. Sardes, Akhisar'daki Thyateira ve Alaşehir'deki Philadelphia bu dönemin önemli yerleşimlerindendir.</p>
 <h3>3. Saruhanoğulları Dönemi</h3>
-
-<p>14. yüzyılda Saruhan Beyliği'nin
-merkezlerinden biri olan Manisa,
-bölgenin siyasi ve kültürel gelişiminde
-etkili olmuştur.</p>
-
+<p>14. yüzyılda Saruhan Beyliği'nin merkezlerinden biri olan Manisa, bölgenin siyasi ve kültürel gelişiminde etkili olmuştur.</p>
 <h3>4. Osmanlı Dönemi</h3>
-
-<p>Manisa, Osmanlı döneminde şehzadelerin
-yetiştiği önemli sancaklardan biri hâline
-gelmiştir. Şehzade sancağı olarak
-Osmanlı siyasi tarihinde önemli bir
-konum kazanmıştır.</p>
-
+<p>Manisa, Osmanlı döneminde şehzadelerin yetiştiği önemli sancaklardan biri hâline gelmiştir.</p>
 <h3>Önemli Tarihî Yerler</h3>
-
 <ul>
-<li><b>Sardes Antik Kenti:</b> Lidya Krallığı'nın başkenti.</li>
-<li><b>Spil Dağı:</b> Doğal güzellikleri ve mitolojik hikâyeleriyle tanınır.</li>
-<li><b>Muradiye Camii:</b> Osmanlı döneminin önemli eserlerinden biridir.</li>
-<li><b>Sultan Camii:</b> Manisa'nın önemli tarihî yapılarındandır.</li>
-<li><b>Manisa Mevlevihanesi:</b> Şehrin tasavvuf tarihini yansıtır.</li>
-<li><b>Aigai Antik Kenti:</b> Antik dönemden kalma önemli bir yerleşimdir.</li>
-<li><b>Kula:</b> Tarihî evleri ve volkanik oluşumlarıyla tanınır.</li>
+<li>Sardes Antik Kenti</li>
+<li>Spil Dağı</li>
+<li>Muradiye Camii</li>
+<li>Sultan Camii</li>
+<li>Manisa Mevlevihanesi</li>
+<li>Aigai Antik Kenti</li>
+<li>Kula tarihî evleri ve jeoparkı</li>
 </ul>
-
 <h3>Gelenekler ve Kültür</h3>
-
 <h4>Mesir Macunu Festivali</h4>
-
-<p>Manisa'nın en tanınmış geleneklerinden
-biridir. Mesir Macunu Festivali, şehrin
-kültürel mirasının önemli parçalarındandır.</p>
-
-<h4>Manisa Lalesi</h4>
-
-<p>Spil Dağı ile özdeşleşmiş doğal
-değerlerden biridir.</p>
-
+<p>Manisa'nın en tanınmış geleneklerinden biridir. Mesir Macunu Festivali, şehrin kültürel mirasının önemli parçalarındandır.</p>
 <h4>Yöresel Ürünler</h4>
-
-<p>Sultaniye üzümü, Kırkağaç kavunu,
-Salihli kirazı ve zeytin Manisa'nın
-tanınan tarım ürünlerindendir.</p>
+<p>Sultaniye üzümü, Kırkağaç kavunu, Salihli kirazı ve zeytin Manisa'nın tanınan tarım ürünlerindendir.</p>
 `;
 
 const manisaQuiz=[
@@ -534,18 +265,7 @@ const manisaQuiz=[
 ];
 
 
-// 3. ŞEHİR SAYFASINI 
-
-function openCity(city){
-
-selected=city;
-
-document.getElementById("detail").style.display="block";
-document.getElementById("cityName").textContent=
-"📍 "+city+" · "+plateCode(city);
-
-const isManisa=city==="Manisa";
-const isIzmir=city==="İzmir";
+// 3. İZMİR İÇERİKLERİ
 
 const izmirCity=`
 <h3>İzmir'in Genel Özellikleri</h3>
@@ -594,7 +314,7 @@ const izmirQuiz=[
 ["İzmir hangi coğrafi bölgemizdedir?","Ege Bölgesi"],
 ["İzmir'in kurtuluş tarihi nedir?","9 Eylül 1922"],
 ["Efes Antik Kenti hangi ilçededir?","Selçuk"],
-["İzmir'in simgelerinden Saat Kulesi hangi meydandadır?","Konak Meydanı"],
+["Saat Kulesi hangi meydandadır?","Konak Meydanı"],
 ["İzmir ile özdeşleşen şarkıcı kimdir?","Dario Moreno"],
 ["Attilâ İlhan hangi İzmir ilçesinde doğmuştur?","Menemen"],
 ["Pergamon Antik Kenti günümüzde hangi ilçededir?","Bergama"],
@@ -602,33 +322,150 @@ const izmirQuiz=[
 ["İzmir'in önemli körfezinin adı nedir?","İzmir Körfezi"]
 ];
 
+
+// 4. AYDIN İÇERİKLERİ
+
+const aydinCity=`
+<h3>Aydın'ın Genel Özellikleri</h3>
+<p>Aydın, Ege Bölgesi'nin güneybatısında yer alır. Büyük Menderes Nehri'nin oluşturduğu verimli ova, şehrin tarımsal gelişiminde önemli rol oynar.</p>
+<h3>Coğrafi Özellikleri</h3>
+<ul>
+<li>Büyük Menderes Nehri şehrin en önemli akarsuyudur.</li>
+<li>Büyük Menderes Ovası verimli tarım alanlarına sahiptir.</li>
+<li>Kıyı kesimlerinde Akdeniz iklimi görülür.</li>
+<li>Dağlar, ovalar ve kıyılar şehrin doğal yapısını oluşturur.</li>
+</ul>
+<h3>Ekonomik Özellikleri</h3>
+<p>Tarım, turizm, hayvancılık ve sanayi Aydın ekonomisinin temel alanlarıdır. İncir, zeytin, kestane, pamuk, üzüm ve çilek yetiştirilir.</p>
+<h3>Yöresel Lezzetler</h3>
+<p>Çine köftesi, Aydın inciri, keşkek, yuvarlama ve zeytinyağlı yemekler şehrin mutfak kültüründe önemli yer tutar.</p>
+`;
+
+const aydinPoet=`
+<h3>Aydın'ın Edebiyat ve Düşünce Mirası</h3>
+<p>Aydın ve çevresi, antik çağda İyonya uygarlığının önemli düşünce merkezlerine ev sahipliği yapmıştır.</p>
+<h4>Thales</h4>
+<p>Antik Milet'te yaşamış doğa filozofudur. Doğa olaylarını akıl ve gözlem yoluyla açıklamaya çalışmasıyla tanınır.</p>
+<h4>Anaksimandros</h4>
+<p>Milet Okulu'nun önemli düşünürlerindendir. Evrenin temelini açıklamaya yönelik görüşler geliştirmiştir.</p>
+<h4>Anaksimenes</h4>
+<p>Miletli filozoflardan biridir. Evrenin temel unsurunun hava olduğunu savunmuştur.</p>
+<h4>Hekataios</h4>
+<p>Miletli tarihçi ve coğrafyacıdır. Antik coğrafya ve tarih yazıcılığının gelişmesine katkıda bulunmuştur.</p>
+<p>Bu düşünürler, Aydın çevresinin antik çağdaki bilim ve felsefe birikimini gösterir.</p>
+`;
+
+const aydinArtists=`
+<h3>Aydın'ın Sanat ve Müzik Kültürü</h3>
+<h4>Zeybek Geleneği</h4>
+<p>Aydın, zeybek geleneğinin güçlü biçimde yaşatıldığı şehirlerdendir. Zeybek oyunları Ege'nin tarihini, cesaretini ve dayanışma kültürünü yansıtır.</p>
+<h4>Halk Müziği</h4>
+<p>Bağlama, davul ve zurna yöresel müzikte kullanılan önemli çalgılardandır. Ege türküleri ve zeybek ezgileri bölgenin müzik kültürünün temel parçalarıdır.</p>
+<h4>Halk Oyunları</h4>
+<p>Harmandalı, Ege zeybek kültürünün en bilinen oyunlarından biridir.</p>
+<h4>El Sanatları</h4>
+<p>Dokumacılık, geleneksel el işleri ve yöresel üretim kültürü Aydın'ın kültürel mirasında yer tutar.</p>
+`;
+
+const aydinHistory=`
+<h3>Aydın'ın Tarihî Geçmişi</h3>
+<p>Aydın ve çevresi antik çağlardan itibaren birçok uygarlığa ev sahipliği yapmıştır. Bölge; Karya, İyonya, Pers, Roma ve Bizans dönemlerinin izlerini taşır.</p>
+<h3>Antik Dönem</h3>
+<p>Milet, Priene, Didyma ve Afrodisias gibi önemli antik kentler Aydın sınırları içindedir. Bölge, antik dönemde bilim, felsefe, ticaret ve sanat açısından gelişmiştir.</p>
+<h3>Aydınoğulları Beyliği</h3>
+<p>14. yüzyılda bölgede etkili olan Aydınoğulları Beyliği, şehrin tarihî kimliğinde önemli bir yere sahiptir.</p>
+<h3>Osmanlı Dönemi</h3>
+<p>Bölge 15. yüzyılda Osmanlı yönetimine katılmıştır. Tarım ve ticaret bölge ekonomisinde önemini sürdürmüştür.</p>
+<h3>Millî Mücadele</h3>
+<p>Aydın, Kurtuluş Savaşı sırasında işgal ve direniş sürecinin önemli merkezlerinden biri olmuştur.</p>
+<h3>Önemli Tarihî Yerler</h3>
+<ul>
+<li><b>Afrodisias Antik Kenti:</b> Karacasu ilçesindedir. Antik heykel sanatıyla tanınır.</li>
+<li><b>Milet Antik Kenti:</b> Didim yakınlarındadır. Antik çağın önemli liman ve düşünce merkezlerindendir.</li>
+<li><b>Priene Antik Kenti:</b> Söke yakınlarında bulunur.</li>
+<li><b>Tralleis Antik Kenti:</b> Efeler ilçesi yakınlarındadır.</li>
+<li><b>Didyma Apollon Tapınağı:</b> Didim'de yer alır.</li>
+<li><b>Alabanda Antik Kenti:</b> Çine ilçesi yakınlarındadır.</li>
+<li><b>Öküz Mehmet Paşa Kervansarayı:</b> Kuşadası'ndadır.</li>
+</ul>
+<h3>Doğal ve Turistik Güzellikler</h3>
+<p>Dilek Yarımadası Büyük Menderes Deltası Millî Parkı, Kuşadası, Didim ve Bafa Gölü çevresi Aydın'ın önemli doğal ve turistik alanları arasındadır.</p>
+`;
+
+const aydinQuiz=[
+["Aydın hangi coğrafi bölgemizdedir?","Ege Bölgesi"],
+["Aydın'ın en önemli akarsuyu hangisidir?","Büyük Menderes Nehri"],
+["Afrodisias Antik Kenti hangi ilçededir?","Karacasu"],
+["Tralleis Antik Kenti hangi ilçenin yakınındadır?","Efeler"],
+["Antik dönemde Milet'te yaşamış ünlü filozof kimdir?","Thales"],
+["Aydın'ın dünyaca tanınan tarım ürünlerinden biri nedir?","Aydın inciri"],
+["Didim'de bulunan ünlü antik tapınak hangisidir?","Apollon Tapınağı"],
+["Aydın'da zeybek kültürü hangi bölgeyle özdeşleşmiştir?","Ege Bölgesi"],
+["Priene Antik Kenti hangi ilçededir?","Söke"],
+["Aydın adının tarihî kökeni hangi Türk beyliğiyle ilişkilidir?","Aydınoğulları Beyliği"]
+];
+
+
+// 5. ŞEHİR VERİLERİNİ BİR ARAYA GETİR
+
+const cityData={
+"Manisa":{
+city:manisaCity,
+poet:manisaPoet,
+artists:manisaArtists,
+history:manisaHistory,
+quiz:manisaQuiz
+},
+"İzmir":{
+city:izmirCity,
+poet:izmirPoet,
+artists:izmirArtists,
+history:izmirHistory,
+quiz:izmirQuiz
+},
+"Aydın":{
+city:aydinCity,
+poet:aydinPoet,
+artists:aydinArtists,
+history:aydinHistory,
+quiz:aydinQuiz
+}
+};
+
+
+// 6. ŞEHİR SAYFASINI AÇ
+
+function openCity(city){
+
+selected=city;
+
+const data=cityData[city];
+
+document.getElementById("detail").style.display="block";
+document.getElementById("cityName").textContent=
+"📍 "+city+" · "+plateCode(city);
+
 document.getElementById("cityInfo").innerHTML=
-isManisa ? manisaCity :
-isIzmir ? izmirCity :
+data ? data.city :
 "<p>"+city+" şehrinin coğrafyası, tarihi ve kültürel özellikleri hazırlanıyor.</p>";
 
 document.getElementById("poetInfo").innerHTML=
-isManisa ? manisaPoet :
-isIzmir ? izmirPoet :
+data ? data.poet :
 "<p>"+(poets[city] || "Bu şehirle bağlantılı şair ve edebiyat bilgileri hazırlanıyor.")+"</p>";
 
 document.getElementById("artistInfo").innerHTML=
-isManisa ? manisaArtists :
-isIzmir ? izmirArtists :
+data ? data.artists :
 "<p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p>";
 
 document.getElementById("historyInfo").innerHTML=
-isManisa ? manisaHistory :
-isIzmir ? izmirHistory :
+data ? data.history :
 "<p>Şehrin önemli tarihî olayları ve kültürel mirası hazırlanıyor.</p>";
 
 const quiz=document.getElementById("quizInfo");
 quiz.innerHTML="";
 
-const activeQuiz=isManisa ? manisaQuiz : isIzmir ? izmirQuiz : null;
-
-if(activeQuiz){
-activeQuiz.forEach((item,index)=>{
+if(data && data.quiz){
+data.quiz.forEach((item,index)=>{
 const details=document.createElement("details");
 const summary=document.createElement("summary");
 const answer=document.createElement("div");
@@ -646,9 +483,10 @@ quiz.innerHTML="<p>Bu şehir için bilgi yarışması hazırlanıyor.</p>";
 }
 
 document.getElementById("audioFile").value="";
-document.getElementById("player").pause();
-document.getElementById("player").removeAttribute("src");
-document.getElementById("player").style.display="none";
+const player=document.getElementById("player");
+player.pause();
+player.removeAttribute("src");
+player.style.display="none";
 
 document.querySelectorAll(".province").forEach(p=>{
 p.classList.toggle("selected",p.dataset.name===city);
@@ -660,19 +498,19 @@ behavior:"smooth"
 }
 
 
-
-// 4. ŞEHİR SAYFASINI KAPAT
+// 7. ŞEHİR SAYFASINI KAPAT
 
 function closeCity(){
 document.getElementById("detail").style.display="none";
 selected=null;
+
 document.querySelectorAll(".province").forEach(p=>{
 p.classList.remove("selected");
 });
 }
 
 
-// 5. ŞEHİR LİSTESİ
+// 8. ŞEHİR LİSTESİ
 
 function showCities(list){
 
@@ -690,7 +528,7 @@ area.appendChild(b);
 }
 
 
-// 6. ŞEHİR ARAMA
+// 9. ŞEHİR ARAMA
 
 function filterCities(){
 
@@ -706,7 +544,7 @@ plateCode(city)===q.padStart(2,"0")
 }
 
 
-// 7. HARİTA İSİMLERİNİ EŞLEŞTİRME
+// 10. HARİTA İSİMLERİNİ EŞLEŞTİRME
 
 function normalizeName(name){
 
@@ -719,14 +557,13 @@ return name.toLocaleLowerCase("tr-TR")
 }
 
 
-// 8. TÜRKİYE HARİTASINI YÜKLE
+// 11. TÜRKİYE HARİTASINI YÜKLE
 
 async function loadMap(){
 
 try{
 
-const url=
-"https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json";
+const url="https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json";
 
 const response=await fetch(url);
 
@@ -736,9 +573,7 @@ throw Error("Harita verisi alınamadı");
 
 const topology=await response.json();
 
-const object=
-topology.objects[Object.keys(topology.objects)[0]];
-
+const object=topology.objects[Object.keys(topology.objects)[0]];
 const geo=topojson.feature(topology,object);
 
 features=geo.features;
@@ -746,11 +581,8 @@ features=geo.features;
 const svg=d3.select("#map");
 svg.selectAll("*").remove();
 
-const projection=d3.geoMercator()
-.fitSize([680,410],geo);
-
+const projection=d3.geoMercator().fitSize([680,410],geo);
 const path=d3.geoPath(projection);
-
 const layer=svg.append("g");
 
 layer.selectAll("path")
@@ -760,7 +592,12 @@ layer.selectAll("path")
 .attr("d",path)
 .attr("data-name",d=>d.properties.il_adi)
 .on("click",(event,d)=>{
-openCity(d.properties.il_adi);
+const mapName=d.properties.il_adi;
+const city=provinces.find(p=>
+normalizeName(p)===normalizeName(mapName)
+);
+if(city)openCity(city);
+else openCity(mapName);
 })
 .append("title")
 .text(d=>d.properties.il_adi);
@@ -829,7 +666,7 @@ console.error(error);
 }
 
 
-// 9. SES DOSYASI OYNATICISI
+// 12. SES DOSYASI OYNATICISI
 
 document.getElementById("audioFile")
 .addEventListener("change",function(){
@@ -846,12 +683,11 @@ player.style.display="block";
 });
 
 
-// 10. SAYFAYI BAŞLAT
+// 13. SAYFAYI BAŞLAT
 
 showCities(provinces);
 loadMap();
 
 </script>
-
 </body>
 </html>
