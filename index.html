@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -8,135 +9,595 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <style>
-:root{--navy:#172d48;--navy2:#254968;--cream:#f5f0e6;--paper:#fffdf8;--gold:#c6a267;--ink:#263548;--muted:#6c7885;--line:#e4dccd;--green:#527b68}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(125deg,#14283f,#315b78);color:white;padding:25px 18px 24px}.head-inner,main{max-width:1180px;margin:auto}.brand{font-size:11px;letter-spacing:2.6px;color:#e7c993;font-weight:800;text-transform:uppercase}h1{font:600 clamp(31px,6vw,49px)/1.08 Georgia,serif;margin:8px 0}header p{max-width:700px;color:#e2eaf0;line-height:1.6;margin:0}
-main{padding:20px 13px 100px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:16px;box-shadow:0 5px 18px #172d4808}.panel h2,.panel h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 10px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:800}.intro-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.search{width:100%;max-width:390px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:white;font-size:15px;color:var(--ink)}
-.map-wrap{position:relative;background:linear-gradient(180deg,#f8f5ed,#f0eee5);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:310px;margin-top:12px}.map-top{position:absolute;z-index:2;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.map-hint{font-size:11px;color:#526273;background:#ffffffdc;padding:7px 9px;border-radius:8px;pointer-events:auto}.map-controls{display:flex;gap:5px;pointer-events:auto}.map-controls button{width:34px;height:34px;border:1px solid #d8d2c7;background:#fff;border-radius:8px;color:var(--navy);font-size:18px;cursor:pointer}#turkeyMap{width:100%;height:390px;display:block}.province-shape{fill:#d7c6a7;stroke:#fffdf8;stroke-width:1.1;cursor:pointer;transition:fill .15s}.province-shape:hover{fill:#c6a267}.province-shape.selected{fill:#315c7b;stroke:#fff;stroke-width:1.8}.map-error{padding:20px;text-align:center;color:var(--muted);line-height:1.5}.map-error button{margin-top:10px}
-.city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px}.city-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 9px;text-align:left;color:var(--ink);cursor:pointer;font-size:12px}.city-btn strong{display:block;color:var(--navy);font-size:14px}.city-btn small{color:var(--muted)}.city-btn.active,.city-btn:hover{background:#eaf0f4;border-color:#9fb3c3}
-.city-head{background:linear-gradient(120deg,#1b3551,#315e7d);color:white;border-radius:14px;padding:19px;margin-bottom:13px}.city-head .eyebrow{color:#e7c993}.city-head h2{color:#fff;font-size:30px;margin:4px 0}.city-head p{margin:0;color:#e1eaf0}.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;cursor:pointer;color:var(--navy);font-size:12px}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.section-card{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:16px;margin:9px 0}.section-card h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 8px}.section-card p{line-height:1.65;margin:7px 0}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;border-radius:20px;background:#edf1f3;color:#34536c;padding:4px 9px;font-size:11px;margin:2px}.action{border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:13px}.action.secondary{background:#e9eef1;color:var(--navy)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:13px;border:1px dashed #d6cbb9;border-radius:10px;color:var(--muted);line-height:1.55;background:#fffefa}
-textarea{width:100%;min-height:75px;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;font:inherit}input[type=file]{max-width:100%}.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#5e9476;background:#edf7f0}.quiz-option.wrong{border-color:#bd7770;background:#fbefee}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));z-index:8}nav button{border:0;background:transparent;color:var(--navy);padding:8px 12px;border-radius:9px;font-size:12px;cursor:pointer}nav button:hover{background:#edf1f3}
-@media(min-width:760px){main{padding-left:18px;padding-right:18px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}.city-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#turkeyMap{height:480px}.map-wrap{min-height:480px}.panel{padding:19px}}
+:root{
+--navy:#172d48;--navy2:#315b78;--cream:#f5f0e6;
+--paper:#fffdf8;--gold:#c6a267;--ink:#263548;
+--muted:#6c7885;--line:#e4dccd;--green:#527b68
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#14283f,#315b78);color:white;padding:27px 18px}
+.head-inner,main{max-width:1180px;margin:auto}
+.brand{font-size:11px;letter-spacing:2.6px;color:#e7c993;font-weight:800;text-transform:uppercase}
+h1{font:600 clamp(31px,6vw,49px)/1.08 Georgia,serif;margin:8px 0}
+header p{max-width:700px;color:#e2eaf0;line-height:1.6;margin:0}
+main{padding:20px 13px 100px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:16px;box-shadow:0 5px 18px #172d4808}
+.panel h2,.panel h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 10px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.intro-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search{width:100%;max-width:390px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:white;font-size:15px;color:var(--ink)}
+.map-wrap{position:relative;background:linear-gradient(180deg,#f8f5ed,#f0eee5);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:310px;margin-top:12px}
+.map-top{position:absolute;z-index:2;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.map-hint{font-size:11px;color:#526273;background:#ffffffdc;padding:7px 9px;border-radius:8px;pointer-events:auto}
+.map-controls{display:flex;gap:5px;pointer-events:auto}
+.map-controls button{width:34px;height:34px;border:1px solid #d8d2c7;background:#fff;border-radius:8px;color:var(--navy);font-size:18px;cursor:pointer}
+#turkeyMap{width:100%;height:390px;display:block}
+.province-shape{fill:#d7c6a7;stroke:#fffdf8;stroke-width:1.1;cursor:pointer;transition:fill .15s}
+.province-shape:hover{fill:#c6a267}
+.province-shape.selected{fill:#315c7b;stroke:#fff;stroke-width:1.8}
+.map-error{padding:20px;text-align:center;color:var(--muted);line-height:1.5}
+.city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px}
+.city-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 9px;text-align:left;color:var(--ink);cursor:pointer;font-size:12px}
+.city-btn strong{display:block;color:var(--navy);font-size:14px}
+.city-btn small{color:var(--muted)}
+.city-btn.active,.city-btn:hover{background:#eaf0f4;border-color:#9fb3c3}
+.city-head{background:linear-gradient(120deg,#1b3551,#315e7d);color:white;border-radius:14px;padding:19px;margin-bottom:13px}
+.city-head .eyebrow{color:#e7c993}
+.city-head h2{color:#fff;font-size:30px;margin:4px 0}
+.city-head p{margin:0;color:#e1eaf0}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;cursor:pointer;color:var(--navy);font-size:12px}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.section-card{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:16px;margin:9px 0}
+.section-card h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 8px}
+.section-card p{line-height:1.65;margin:7px 0}
+.muted{color:var(--muted);font-size:12px}
+.pill{display:inline-block;border-radius:20px;background:#edf1f3;color:#34536c;padding:4px 9px;font-size:11px;margin:2px}
+.action{border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:13px}
+.action.secondary{background:#e9eef1;color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{padding:13px;border:1px dashed #d6cbb9;border-radius:10px;color:var(--muted);line-height:1.55;background:#fffefa}
+textarea{width:100%;min-height:75px;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;font:inherit}
+input[type=file]{max-width:100%}
+.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{border-color:#5e9476;background:#edf7f0}
+.quiz-option.wrong{border-color:#bd7770;background:#fbefee}
+.book-card{border-left:4px solid var(--gold)}
+.author-card{background:#f7f3eb}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));z-index:8}
+nav button{border:0;background:transparent;color:var(--navy);padding:8px 12px;border-radius:9px;font-size:12px;cursor:pointer}
+nav button:hover{background:#edf1f3}
+@media(min-width:760px){
+main{padding-left:18px;padding-right:18px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.city-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#turkeyMap{height:480px}
+.map-wrap{min-height:480px}
+.panel{padding:19px}
+}
 </style>
 </head>
 <body>
-<header><div class="head-inner"><div class="brand">Türkiye Kültür Atlası</div><h1>81 İlde 81 Şair</h1><p>Türkiye'nin şehirlerini edebiyat, müzik, tarih ve sözlü kültür üzerinden keşfet. Haritadan bir il seçerek kültür yolculuğuna başla.</p></div></header>
+
+<header>
+<div class="head-inner">
+<div class="brand">Türkiye Kültür Atlası</div>
+<h1>81 İlde 81 Şair</h1>
+<p>Türkiye'nin şehirlerini edebiyat, müzik, tarih ve sözlü kültür üzerinden keşfet. Haritadan bir il seçerek kültür yolculuğuna başla.</p>
+</div>
+</header>
+
 <main>
 <div class="layout">
 <section class="panel" id="mapPanel">
-<div class="intro-row"><div><div class="eyebrow">Etkileşimli atlas</div><h2>Türkiye haritası</h2></div><span class="pill">81 il</span></div>
+<div class="intro-row">
+<div><div class="eyebrow">Etkileşimli atlas</div><h2>Türkiye haritası</h2></div>
+<span class="pill">81 il</span>
+</div>
 <div class="map-wrap">
-<div class="map-top"><div class="map-hint">Bir ilin üzerine dokun</div><div class="map-controls"><button id="zoomIn" aria-label="Yakınlaştır">+</button><button id="zoomOut" aria-label="Uzaklaştır">−</button><button id="zoomReset" aria-label="Haritayı sıfırla">↺</button></div></div>
+<div class="map-top">
+<div class="map-hint">Bir ilin üzerine dokun</div>
+<div class="map-controls">
+<button id="zoomIn" aria-label="Yakınlaştır">+</button>
+<button id="zoomOut" aria-label="Uzaklaştır">−</button>
+<button id="zoomReset" aria-label="Haritayı sıfırla">↺</button>
+</div>
+</div>
 <svg id="turkeyMap" role="img" aria-label="Türkiye iller haritası"></svg>
 <div id="mapStatus" class="map-error">Türkiye il haritası yükleniyor…</div>
 </div>
 <div class="muted" style="margin-top:8px">Harita verisi internet bağlantısıyla yüklenir. Harita açılmazsa şehir listesinden seçim yapabilirsin.</div>
 </section>
+
 <section class="panel" id="cities">
 <div class="intro-row"><div><div class="eyebrow">Şehir seçimi</div><h2>81 il</h2></div></div>
 <input class="search" id="search" type="search" placeholder="Şehir ara...">
 <div class="city-grid" id="cityGrid"></div>
 </section>
 </div>
-<section id="detail" class="panel"><div class="empty">Haritadan veya şehir listesinden bir il seç. Şehir bilgileri burada açılacak.</div></section>
+
+<section id="detail" class="panel">
+<div class="empty">Haritadan veya şehir listesinden bir il seç. Şehir bilgileri burada açılacak.</div>
+</section>
+
 <section class="panel" id="notebook">
-<div class="intro-row"><div><div class="eyebrow">Kişisel alanın</div><h2>Edebiyat defterim</h2></div><span class="pill">Bu cihazda saklanır</span></div>
+<div class="intro-row">
+<div><div class="eyebrow">Kişisel alanın</div><h2>Edebiyat defterim</h2></div>
+<span class="pill">Bu cihazda saklanır</span>
+</div>
 <p class="muted">Beğendiğin şehirleri, şairleri, eserleri ve kendi notlarını kaydedebilirsin. Kayıtlar bu tarayıcıda tutulur.</p>
 <input id="noteTitle" class="search" type="text" placeholder="Şehir, şair veya eser adı">
-<textarea id="noteText" placeholder="Notunu yaz…"></textarea><div class="actions"><button class="action" id="saveNote">Deftere kaydet</button></div><div id="notesList"></div>
+<textarea id="noteText" placeholder="Notunu yaz…"></textarea>
+<div class="actions"><button class="action" id="saveNote">Deftere kaydet</button></div>
+<div id="notesList"></div>
 </section>
 </main>
+
 <footer>81 İlde 81 Şair · Türkiye Kültür Atlası<br>İçerikler kaynakları doğrulandıkça genişletilir.</footer>
-<nav><button onclick="document.getElementById('mapPanel').scrollIntoView({behavior:'smooth'})">⌖ Harita</button><button onclick="document.getElementById('cities').scrollIntoView({behavior:'smooth'})">Şehirler</button><button onclick="document.getElementById('notebook').scrollIntoView({behavior:'smooth'})">Defterim</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Yukarı</button></nav>
+
+<nav>
+<button onclick="document.getElementById('mapPanel').scrollIntoView({behavior:'smooth'})">⌖ Harita</button>
+<button onclick="document.getElementById('cities').scrollIntoView({behavior:'smooth'})">Şehirler</button>
+<button onclick="document.getElementById('notebook').scrollIntoView({behavior:'smooth'})">Defterim</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Yukarı</button>
+</nav>
+
 <script>
 const provinces=[
-"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
-const regions={"Adana":"Akdeniz","Adıyaman":"Güneydoğu Anadolu","Afyonkarahisar":"Ege","Ağrı":"Doğu Anadolu","Amasya":"Karadeniz","Ankara":"İç Anadolu","Antalya":"Akdeniz","Artvin":"Karadeniz","Aydın":"Ege","Balıkesir":"Marmara","Bilecik":"Marmara","Bingöl":"Doğu Anadolu","Bitlis":"Doğu Anadolu","Bolu":"Karadeniz","Burdur":"Akdeniz","Bursa":"Marmara","Çanakkale":"Marmara","Çankırı":"İç Anadolu","Çorum":"Karadeniz","Denizli":"Ege","Diyarbakır":"Güneydoğu Anadolu","Edirne":"Marmara","Elazığ":"Doğu Anadolu","Erzincan":"Doğu Anadolu","Erzurum":"Doğu Anadolu","Eskişehir":"İç Anadolu","Gaziantep":"Güneydoğu Anadolu","Giresun":"Karadeniz","Gümüşhane":"Karadeniz","Hakkâri":"Doğu Anadolu","Hatay":"Akdeniz","Isparta":"Akdeniz","Mersin":"Akdeniz","İstanbul":"Marmara","İzmir":"Ege","Kars":"Doğu Anadolu","Kastamonu":"Karadeniz","Kayseri":"İç Anadolu","Kırklareli":"Marmara","Kırşehir":"İç Anadolu","Kocaeli":"Marmara","Konya":"İç Anadolu","Kütahya":"Ege","Malatya":"Doğu Anadolu","Manisa":"Ege","Kahramanmaraş":"Akdeniz","Mardin":"Güneydoğu Anadolu","Muğla":"Ege","Muş":"Doğu Anadolu","Nevşehir":"İç Anadolu","Niğde":"İç Anadolu","Ordu":"Karadeniz","Rize":"Karadeniz","Sakarya":"Marmara","Samsun":"Karadeniz","Siirt":"Güneydoğu Anadolu","Sinop":"Karadeniz","Sivas":"İç Anadolu","Tekirdağ":"Marmara","Tokat":"Karadeniz","Trabzon":"Karadeniz","Tunceli":"Doğu Anadolu","Şanlıurfa":"Güneydoğu Anadolu","Uşak":"Ege","Van":"Doğu Anadolu","Yozgat":"İç Anadolu","Zonguldak":"Karadeniz","Aksaray":"İç Anadolu","Bayburt":"Karadeniz","Karaman":"İç Anadolu","Kırıkkale":"İç Anadolu","Batman":"Güneydoğu Anadolu","Şırnak":"Güneydoğu Anadolu","Bartın":"Karadeniz","Ardahan":"Doğu Anadolu","Iğdır":"Doğu Anadolu","Yalova":"Marmara","Karabük":"Karadeniz","Kilis":"Güneydoğu Anadolu","Osmaniye":"Akdeniz","Düzce":"Karadeniz"};
-const plateOrder=[...provinces],plate=n=>String(plateOrder.indexOf(n)+1).padStart(2,"0");
-const curated={
-"Manisa":{intro:"Ege Bölgesi'ndeki Manisa; Spil Dağı, Sardes Antik Kenti ve Mesir Macunu geleneğiyle tanınır.",places:["Spil Dağı","Sardes Antik Kenti","Ağlayan Kaya"],culture:"Mesir Macunu Festivali ve zeybek kültürü Manisa'nın öne çıkan kültürel değerlerindendir."},
-"İzmir":{intro:"Ege kıyısındaki İzmir; liman tarihi, antik kentleri ve çok katmanlı kent kültürüyle öne çıkar.",places:["Efes Antik Kenti","Agora Ören Yeri","Kadifekale"],culture:"İzmir ve çevresi zeybek kültürü, Ege halk müziği ve zengin kent belleğiyle güçlü bağlara sahiptir."},
-"Aydın":{intro:"Ege Bölgesi'ndeki Aydın; Büyük Menderes havzası, antik kentleri ve zeybek kültürüyle tanınır.",places:["Aphrodisias","Didim Apollon Tapınağı","Tralleis Antik Kenti"],culture:"Zeybek oyunları ve efe geleneği Aydın'ın kültürel belleğinde önemli yer tutar."},
-"Adana":{intro:"Akdeniz Bölgesi'ndeki Adana; Çukurova'nın tarımsal ve edebî mirası, mutfağı ve güçlü kent kültürüyle bilinir.",places:["Taşköprü","Ulu Cami Külliyesi","Varda Köprüsü"],culture:"Çukurova, sözlü kültür ve âşıklık geleneği bakımından önemli bir kültür havzasıdır."},
-"Adıyaman":{intro:"Güneydoğu Anadolu'daki Adıyaman; Nemrut Dağı, Kommagene uygarlığı ve Fırat havzasıyla öne çıkar.",places:["Nemrut Dağı","Arsameia","Cendere Köprüsü"],culture:"Kommagene mirası ve yöresel halk kültürü ilin kimliğinin önemli parçalarıdır."},
-"Afyonkarahisar":{intro:"Afyonkarahisar; tarihî kalesi, termal kaynakları, Frig mirası ve geleneksel mutfağıyla tanınır.",places:["Afyonkarahisar Kalesi","Frig Vadisi","Ulu Cami"],culture:"Frig mirası, el sanatları ve yöresel mutfak kültürü öne çıkar."},
-"Eskişehir":{intro:"Eskişehir; Porsuk Çayı, Odunpazarı evleri, üniversiteleri ve çağdaş kültür yaşamıyla bilinir.",places:["Odunpazarı Tarihî Evleri","Sazova Bilim Kültür ve Sanat Parkı","Yılmaz Büyükerşen Balmumu Heykeller Müzesi"],culture:"Lületaşı işçiliği, Odunpazarı mimarisi ve sanat ortamı kentin kültürünü şekillendirir."},
-"Kayseri":{intro:"Erciyes Dağı eteklerindeki Kayseri; tarihî ticaret yolları, Selçuklu eserleri ve köklü kent kültürüyle tanınır.",places:["Kayseri Kalesi","Gevher Nesibe Şifahanesi","Erciyes Dağı"],culture:"Selçuklu mimarisi, el sanatları ve ticaret kültürü öne çıkar."},
-"Bayburt":{intro:"Çoruh Nehri kıyısındaki Bayburt; tarihî kalesi, Baksı Müzesi ve Dede Korkut anlatılarıyla ilişkilendirilen kültürel mirasıyla bilinir.",places:["Bayburt Kalesi","Baksı Müzesi","Çoruh Nehri"],culture:"Dede Korkut anlatıları Bayburt'un kültürel tanıtımında önemli bir yere sahiptir."}
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
+];
+
+const regions={
+"Adana":"Akdeniz","Adıyaman":"Güneydoğu Anadolu","Afyonkarahisar":"Ege","Ağrı":"Doğu Anadolu","Amasya":"Karadeniz","Ankara":"İç Anadolu","Antalya":"Akdeniz","Artvin":"Karadeniz","Aydın":"Ege","Balıkesir":"Marmara","Bilecik":"Marmara","Bingöl":"Doğu Anadolu","Bitlis":"Doğu Anadolu","Bolu":"Karadeniz","Burdur":"Akdeniz","Bursa":"Marmara","Çanakkale":"Marmara","Çankırı":"İç Anadolu","Çorum":"Karadeniz","Denizli":"Ege","Diyarbakır":"Güneydoğu Anadolu","Edirne":"Marmara","Elazığ":"Doğu Anadolu","Erzincan":"Doğu Anadolu","Erzurum":"Doğu Anadolu","Eskişehir":"İç Anadolu","Gaziantep":"Güneydoğu Anadolu","Giresun":"Karadeniz","Gümüşhane":"Karadeniz","Hakkâri":"Doğu Anadolu","Hatay":"Akdeniz","Isparta":"Akdeniz","Mersin":"Akdeniz","İstanbul":"Marmara","İzmir":"Ege","Kars":"Doğu Anadolu","Kastamonu":"Karadeniz","Kayseri":"İç Anadolu","Kırklareli":"Marmara","Kırşehir":"İç Anadolu","Kocaeli":"Marmara","Konya":"İç Anadolu","Kütahya":"Ege","Malatya":"Doğu Anadolu","Manisa":"Ege","Kahramanmaraş":"Akdeniz","Mardin":"Güneydoğu Anadolu","Muğla":"Ege","Muş":"Doğu Anadolu","Nevşehir":"İç Anadolu","Niğde":"İç Anadolu","Ordu":"Karadeniz","Rize":"Karadeniz","Sakarya":"Marmara","Samsun":"Karadeniz","Siirt":"Güneydoğu Anadolu","Sinop":"Karadeniz","Sivas":"İç Anadolu","Tekirdağ":"Marmara","Tokat":"Karadeniz","Trabzon":"Karadeniz","Tunceli":"Doğu Anadolu","Şanlıurfa":"Güneydoğu Anadolu","Uşak":"Ege","Van":"Doğu Anadolu","Yozgat":"İç Anadolu","Zonguldak":"Karadeniz","Aksaray":"İç Anadolu","Bayburt":"Karadeniz","Karaman":"İç Anadolu","Kırıkkale":"İç Anadolu","Batman":"Güneydoğu Anadolu","Şırnak":"Güneydoğu Anadolu","Bartın":"Karadeniz","Ardahan":"Doğu Anadolu","Iğdır":"Doğu Anadolu","Yalova":"Marmara","Karabük":"Karadeniz","Kilis":"Güneydoğu Anadolu","Osmaniye":"Akdeniz","Düzce":"Karadeniz"
 };
+
+const plate=n=>String(provinces.indexOf(n)+1).padStart(2,"0");
+
+const curated={
+"Manisa":{
+intro:"Ege Bölgesi'ndeki Manisa; Spil Dağı, Sardes Antik Kenti ve Mesir Macunu geleneğiyle tanınır.",
+places:["Spil Dağı","Sardes Antik Kenti","Ağlayan Kaya"],
+culture:"Mesir Macunu Festivali ve zeybek kültürü Manisa'nın öne çıkan kültürel değerlerindendir."
+},
+"İzmir":{
+intro:"Ege kıyısındaki İzmir; liman tarihi, antik kentleri ve çok katmanlı kent kültürüyle öne çıkar.",
+places:["Efes Antik Kenti","Agora Ören Yeri","Kadifekale"],
+culture:"İzmir ve çevresi zeybek kültürü, Ege halk müziği ve zengin kent belleğiyle güçlü bağlara sahiptir."
+},
+"Aydın":{
+intro:"Ege Bölgesi'ndeki Aydın; Büyük Menderes havzası, antik kentleri ve zeybek kültürüyle tanınır.",
+places:["Aphrodisias","Didim Apollon Tapınağı","Tralleis Antik Kenti"],
+culture:"Zeybek oyunları ve efe geleneği Aydın'ın kültürel belleğinde önemli yer tutar."
+},
+"Adana":{
+intro:"Akdeniz Bölgesi'ndeki Adana; Çukurova'nın tarımsal ve edebî mirası, mutfağı ve güçlü kent kültürüyle bilinir.",
+places:["Taşköprü","Ulu Cami Külliyesi","Varda Köprüsü"],
+culture:"Çukurova, sözlü kültür ve âşıklık geleneği bakımından önemli bir kültür havzasıdır."
+},
+"Adıyaman":{
+intro:"Güneydoğu Anadolu'daki Adıyaman; Nemrut Dağı, Kommagene uygarlığı ve Fırat havzasıyla öne çıkar.",
+places:["Nemrut Dağı","Arsameia","Cendere Köprüsü"],
+culture:"Kommagene mirası ve yöresel halk kültürü ilin kimliğinin önemli parçalarıdır."
+},
+"Afyonkarahisar":{
+intro:"Afyonkarahisar; tarihî kalesi, termal kaynakları, Frig mirası ve geleneksel mutfağıyla tanınır.",
+places:["Afyonkarahisar Kalesi","Frig Vadisi","Ulu Cami"],
+culture:"Frig mirası, el sanatları ve yöresel mutfak kültürü öne çıkar."
+},
+"Eskişehir":{
+intro:"Eskişehir; Porsuk Çayı, Odunpazarı evleri, üniversiteleri ve çağdaş kültür yaşamıyla bilinir.",
+places:["Odunpazarı Tarihî Evleri","Sazova Parkı","Balmumu Heykeller Müzesi"],
+culture:"Lületaşı işçiliği, Odunpazarı mimarisi ve sanat ortamı kentin kültürünü şekillendirir."
+},
+"Kayseri":{
+intro:"Erciyes Dağı eteklerindeki Kayseri; tarihî ticaret yolları, Selçuklu eserleri ve köklü kent kültürüyle tanınır.",
+places:["Kayseri Kalesi","Gevher Nesibe Şifahanesi","Erciyes Dağı"],
+culture:"Selçuklu mimarisi, el sanatları ve ticaret kültürü öne çıkar."
+},
+"Bayburt":{
+intro:"Çoruh Nehri kıyısındaki Bayburt; tarihî kalesi, Baksı Müzesi ve Dede Korkut anlatılarıyla ilişkilendirilen kültürel mirasıyla bilinir.",
+places:["Bayburt Kalesi","Baksı Müzesi","Çoruh Nehri"],
+culture:"Dede Korkut anlatıları Bayburt'un kültürel tanıtımında önemli bir yere sahiptir."
+}
+};
+
 const sectionNames=["Genel Bakış","Edebiyat","Müzik Kültürü","Halk Anlatıları","Bilgi Yarışması"];
-let activeCity=null,activeTab=0,quizIndex=0,quizScore=0,quizDone=false,mapSvg=null,mapG=null,mapZoom=null,mapFeatures=[];
+
+let activeCity=null,activeTab=0,quizIndex=0,quizScore=0,quizDone=false;
+let mapSvg=null,mapG=null,mapZoom=null,mapFeatures=[];
 const grid=document.getElementById("cityGrid");
-function norm(s){return String(s||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");}
-function renderGrid(list=provinces){grid.innerHTML=list.map(n=>`<button class="city-btn ${activeCity===n?"active":""}" data-city="${n}"><strong>${n}</strong><small>${plate(n)} · ${regions[n]}</small></button>`).join("");}
+
+function norm(s){
+return String(s||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+}
+
+function renderGrid(list=provinces){
+grid.innerHTML=list.map(n=>`<button class="city-btn ${activeCity===n?"active":""}" data-city="${n}"><strong>${n}</strong><small>${plate(n)} · ${regions[n]}</small></button>`).join("");
+}
 renderGrid();
-grid.addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(b)openCity(b.dataset.city);});
-document.getElementById("search").addEventListener("input",e=>{const q=norm(e.target.value);renderGrid(provinces.filter(n=>norm(n).includes(q)));});
-function featureName(f){const p=f.properties||{};const keys=["name","NAME","il","IL","il_adi","IL_ADI","adi","ADI","name_tr","NAME_1","NAME_2","province","PROVINCE","sehir","SEHIR"];for(const k of keys)if(p[k])return String(p[k]);for(const v of Object.values(p))if(typeof v==="string"&&provinces.some(n=>norm(n)===norm(v)))return v;return "";}
-function matchProvince(raw){const n=norm(raw).replace(/ ili$/,"").replace(/ province$/,"");return provinces.find(p=>norm(p)===n)||null;}
+
+grid.addEventListener("click",e=>{
+const b=e.target.closest("[data-city]");
+if(b)openCity(b.dataset.city);
+});
+
+document.getElementById("search").addEventListener("input",e=>{
+const q=norm(e.target.value);
+renderGrid(provinces.filter(n=>norm(n).includes(q)));
+});
+
+function featureName(f){
+const p=f.properties||{};
+const keys=["name","NAME","il","IL","il_adi","IL_ADI","adi","ADI","name_tr","NAME_1","NAME_2","province","PROVINCE","sehir","SEHIR"];
+for(const k of keys)if(p[k])return String(p[k]);
+for(const v of Object.values(p)){
+if(typeof v==="string"&&provinces.some(n=>norm(n)===norm(v)))return v;
+}
+return "";
+}
+
+function matchProvince(raw){
+const n=norm(raw).replace(/ ili$/,"").replace(/ province$/,"");
+return provinces.find(p=>norm(p)===n)||null;
+}
+
 async function loadMap(){
- const status=document.getElementById("mapStatus"),svg=d3.select("#turkeyMap");
- const width=900,height=650;svg.attr("viewBox",`0 0 ${width} ${height}`);
- try{
-  const response=await fetch("https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json");
-  if(!response.ok)throw new Error("Harita verisi alınamadı");
-  const topo=await response.json();
-  const objectKey=Object.keys(topo.objects||{})[0];if(!objectKey)throw new Error("Harita katmanı bulunamadı");
-  let collection=topojson.feature(topo,topo.objects[objectKey]);
-  if(collection.type==="Feature")collection={type:"FeatureCollection",features:[collection]};
-  mapFeatures=collection.features||[];
-  const projection=d3.geoMercator().fitSize([width-35,height-35],collection);
-  const path=d3.geoPath(projection);
-  mapSvg=svg;mapG=svg.append("g").attr("transform","translate(0,0)");
-  mapG.selectAll("path").data(mapFeatures).join("path").attr("class","province-shape")
-   .attr("d",path).attr("tabindex",0)
-   .attr("aria-label",f=>featureName(f)||"İl")
-   .on("click",(event,f)=>{const name=matchProvince(featureName(f));if(name)openCity(name);else showMapMessage("Bu harita kaydının il adı eşleştirilemedi. Şehir listesinden seçim yapabilirsin.");})
-   .on("keydown",(event,f)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();const name=matchProvince(featureName(f));if(name)openCity(name);}});
-  mapZoom=d3.zoom().scaleExtent([1,8]).on("zoom",event=>mapG.attr("transform",event.transform));
-  svg.call(mapZoom);
-  document.getElementById("mapStatus").style.display="none";
-  updateMapSelection();
- }catch(err){showMapMessage("Harita yüklenemedi. İnternet bağlantını kontrol et; şehir listesini kullanmaya devam edebilirsin.");}
+const svg=d3.select("#turkeyMap");
+const width=900,height=650;
+svg.attr("viewBox",`0 0 ${width} ${height}`);
+try{
+const response=await fetch("https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json");
+if(!response.ok)throw new Error("Harita verisi alınamadı");
+const topo=await response.json();
+const objectKey=Object.keys(topo.objects||{})[0];
+if(!objectKey)throw new Error("Harita katmanı bulunamadı");
+let collection=topojson.feature(topo,topo.objects[objectKey]);
+if(collection.type==="Feature")collection={type:"FeatureCollection",features:[collection]};
+mapFeatures=collection.features||[];
+const projection=d3.geoMercator().fitSize([width-35,height-35],collection);
+const path=d3.geoPath(projection);
+mapSvg=svg;
+mapG=svg.append("g");
+mapG.selectAll("path").data(mapFeatures).join("path")
+.attr("class","province-shape")
+.attr("d",path)
+.attr("tabindex",0)
+.attr("aria-label",f=>featureName(f)||"İl")
+.on("click",(event,f)=>{
+const name=matchProvince(featureName(f));
+if(name)openCity(name);
+else showMapMessage("Bu harita kaydının il adı eşleştirilemedi. Şehir listesinden seçim yapabilirsin.");
+})
+.on("keydown",(event,f)=>{
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+const name=matchProvince(featureName(f));
+if(name)openCity(name);
 }
-function showMapMessage(message){const s=document.getElementById("mapStatus");s.innerHTML=message;s.style.display="block";}
-function updateMapSelection(){if(!mapG)return;mapG.selectAll("path").classed("selected",f=>activeCity&&matchProvince(featureName(f))===activeCity);}
-document.getElementById("zoomIn").onclick=()=>{if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.scaleBy,1.35);};
-document.getElementById("zoomOut").onclick=()=>{if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.scaleBy,0.75);};
-document.getElementById("zoomReset").onclick=()=>{if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.transform,d3.zoomIdentity);};
-function openCity(name){activeCity=name;activeTab=0;quizIndex=0;quizScore=0;quizDone=false;renderGrid(provinces.filter(n=>norm(n).includes(norm(document.getElementById("search").value))));renderDetail();updateMapSelection();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});}
+});
+mapZoom=d3.zoom().scaleExtent([1,8]).on("zoom",event=>mapG.attr("transform",event.transform));
+svg.call(mapZoom);
+document.getElementById("mapStatus").style.display="none";
+updateMapSelection();
+}catch(err){
+showMapMessage("Harita yüklenemedi. İnternet bağlantını kontrol et; şehir listesini kullanmaya devam edebilirsin.");
+}
+}
+
+function showMapMessage(message){
+const s=document.getElementById("mapStatus");
+s.textContent=message;
+s.style.display="block";
+}
+
+function updateMapSelection(){
+if(!mapG)return;
+mapG.selectAll("path").classed("selected",f=>activeCity&&matchProvince(featureName(f))===activeCity);
+}
+
+document.getElementById("zoomIn").onclick=()=>{
+if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.scaleBy,1.35);
+};
+document.getElementById("zoomOut").onclick=()=>{
+if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.scaleBy,0.75);
+};
+document.getElementById("zoomReset").onclick=()=>{
+if(mapSvg&&mapZoom)mapSvg.transition().call(mapZoom.transform,d3.zoomIdentity);
+};
+
+function openCity(name){
+activeCity=name;
+activeTab=0;
+quizIndex=0;
+quizScore=0;
+quizDone=false;
+renderGrid(provinces.filter(n=>norm(n).includes(norm(document.getElementById("search").value))));
+renderDetail();
+updateMapSelection();
+document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 function renderDetail(){
- const region=regions[activeCity],d=curated[activeCity]||{};
- const head=`<div class="city-head"><div class="eyebrow">${region} Bölgesi · ${plate(activeCity)} Plaka</div><h2>${activeCity}</h2><p>Türkiye Kültür Atlası şehir dosyası</p></div>`;
- const tabs=`<div class="tabs">${sectionNames.map((t,i)=>`<button class="tab ${activeTab===i?"active":""}" data-tab="${i}">${t}</button>`).join("")}</div>`;
- document.getElementById("detail").innerHTML=head+tabs+`<div id="tabContent"></div>`;
- document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{activeTab=Number(b.dataset.tab);renderDetail();}));
- const target=document.getElementById("tabContent");
- if(activeTab===0)target.innerHTML=overview(activeCity,region,d);
- if(activeTab===1)target.innerHTML=literature(activeCity);
- if(activeTab===2)target.innerHTML=music(activeCity,region);
- if(activeTab===3)target.innerHTML=tales(activeCity);
- if(activeTab===4)target.innerHTML=quiz(activeCity);
+const region=regions[activeCity],d=curated[activeCity]||{};
+const head=`<div class="city-head"><div class="eyebrow">${region} Bölgesi · ${plate(activeCity)} Plaka</div><h2>${activeCity}</h2><p>Türkiye Kültür Atlası şehir dosyası</p></div>`;
+const tabs=`<div class="tabs">${sectionNames.map((t,i)=>`<button class="tab ${activeTab===i?"active":""}" data-tab="${i}">${t}</button>`).join("")}</div>`;
+document.getElementById("detail").innerHTML=head+tabs+`<div id="tabContent"></div>`;
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+activeTab=Number(b.dataset.tab);
+renderDetail();
+}));
+const target=document.getElementById("tabContent");
+if(activeTab===0)target.innerHTML=overview(activeCity,region,d);
+if(activeTab===1)target.innerHTML=literature(activeCity);
+if(activeTab===2)target.innerHTML=music(activeCity,region);
+if(activeTab===3)target.innerHTML=tales(activeCity);
+if(activeTab===4)target.innerHTML=quiz(activeCity);
 }
-function overview(name,region,d){return `<div class="section-card"><h3>Şehir tanıtımı</h3><p>${d.intro||`${name}, ${region} Bölgesi'nde bulunan Türkiye'nin 81 ilinden biridir. Şehrin tarihî, doğal ve kültürel değerleri güvenilir kaynaklarla doğrulandıkça bu dosyaya eklenecektir.`}</p><p><span class="pill">${region}</span><span class="pill">${plate(name)} plaka</span></p></div><div class="section-card"><h3>Kültürel kimlik</h3><p>${d.culture||"Bu şehrin gelenekleri, el sanatları, mutfak kültürü ve sözlü tarih bilgileri kaynak taramasıyla eklenecektir."}</p></div><div class="section-card"><h3>Öne çıkan yerler</h3>${d.places?d.places.map(x=>`<p>• ${x}</p>`).join(""):`<div class="empty">Bu il için doğrulanmış yer listesi henüz tamamlanmadı.</div>`}</div>`;}
-function literature(name){const texts={"Manisa":"Manisa'nın edebî mirası; Ege'nin sözlü kültürü, halk şiiri ve tarihî kent belleği üzerinden araştırılabilir.","İzmir":"İzmir, farklı dönemlerde edebiyatçıların, gazetecilerin ve sanat çevrelerinin buluştuğu önemli kültür merkezlerinden biridir.","Aydın":"Aydın ve çevresi, zeybek kültürüyle bağlantılı türküler ve sözlü anlatılar bakımından incelenebilir.","Adana":"Çukurova, çağdaş Türk edebiyatında ve özellikle bölge yaşamını konu alan eserlerde güçlü biçimde temsil edilir.","Adıyaman":"Adıyaman'ın edebî kültürü; yerel sözlü anlatılar, halk şiiri ve çok kültürlü tarih bağlamında ele alınabilir."};return `<div class="section-card"><h3>${name} edebiyat haritası</h3><p>${texts[name]||`${name} ilinin edebiyat dosyası; şehirle ilişkisi açıklanmış şairler, yazarlar, eserler ve edebî mekânlarla geliştirilecektir.`}</p><div class="empty"><b>Şairler, eserler ve edebî mekânlar</b><br>İsimler ve eserler kaynaklarıyla doğrulanarak eklenecek. Şehirle ilişkinin doğum yeri, yaşam, eser mekânı veya kültürel bağ olup olmadığı ayrıca belirtilecek.</div><div class="actions"><button class="action secondary" onclick="saveQuick('${name} · Edebiyat')">✎ Defterime ekle</button></div></div><div class="section-card"><h3>Halk edebiyatı</h3><p>Yerel türküler, maniler, ağıtlar, masallar ve âşıklık geleneği kaynaklarıyla birlikte listelenecektir.</p></div>`;}
-function music(name,region){const texts={"Ege":"Ege Bölgesi'nde zeybek ezgileri ve zeybek oyunları önemli bir yere sahiptir.","Karadeniz":"Karadeniz müzik kültüründe kemençe, tulum ve horon geleneği öne çıkar.","Doğu Anadolu":"Doğu Anadolu'da uzun hava, halk müziği ve âşıklık geleneğinin farklı biçimleri görülür.","Güneydoğu Anadolu":"Güneydoğu Anadolu'da dengbêjlik, sıra geceleri ve yöresel ezgi gelenekleri farklı şehirlerde yaşatılır.","Akdeniz":"Akdeniz'in iç kesimlerinde ve Toroslar'da yörük müziği, uzun hava ve halk oyunları gelenekleri bulunur.","Marmara":"Marmara, göçlerle şekillenen çok katmanlı bir müzik kültürüne sahiptir.","İç Anadolu":"İç Anadolu'da bozlak, uzun hava ve bağlama merkezli halk müziği gelenekleri önemlidir."};return `<div class="section-card"><h3>${name} müzik kültürü</h3><p>${texts[region]}</p><div class="empty"><b>Şehre özel müzik arşivi</b><br>Yöresel türküler, halk ozanları, sanatçılar, çalgılar ve gelenekler eser adı, yöre bilgisi ve kaynaklarıyla eklenecektir.</div><div class="actions"><button class="action secondary" onclick="saveQuick('${name} · Müzik kültürü')">✎ Defterime ekle</button></div><div style="margin-top:14px"><h3>🎙️ Kendi ses kaydını dinle</h3><p class="muted">Cihazından ses dosyası seçebilirsin. Dosya siteye yüklenmez, yalnızca bu oturumda oynatılır.</p><input type="file" id="audioFile" accept="audio/*"><audio id="player" controls style="display:none;width:100%;margin-top:10px"></audio></div></div>`;}
-function tales(name){const known={"Bayburt":"Dede Korkut anlatıları Bayburt'la kültürel olarak güçlü biçimde ilişkilendirilir. Bunlar destansı halk anlatılarıdır; anlatıların coğrafi bağları tarihî kanıtlarla bire bir aynı şey değildir."};return `<div class="section-card"><h3>${name} halk anlatıları ve destanlar</h3><p>${known[name]||"Bu ilin destanları, efsaneleri ve halk hikâyeleri güvenilir yayınlar ve kültür envanterleri üzerinden doğrulanarak eklenecektir."}</p><div class="empty"><b>Kaynak ve doğrulama ilkesi</b><br>Her anlatıda başlık, tür, geçtiği yer, hikâye özeti, kültürel önemi ve kaynakça bulunacak. Tarihî olaylarla halk anlatıları ayrı gösterilecek. Kaynağı bulunmayan anlatı yayımlanmayacak.</div></div>`;}
-const quizBank=[{q:"Türkiye'de il plaka kodları hangi aralıktadır?",o:["01–81","10–90","01–100","34–81"],a:0,why:"81 ilin plaka kodları 01 ile 81 arasındadır."},{q:"Halk anlatısının tarihî belgeyle doğrulanması ne demektir?",o:["Her ayrıntısı kesindir","Anlatı ve belge aynıdır","Bazı unsurları bağımsız kanıtlarla desteklenmiştir","Artık folklor değildir"],a:2,why:"Halk anlatısı ve tarihî belge farklı kaynak türleridir."},{q:"Edebiyat haritasında en güvenilir yaklaşım hangisidir?",o:["Kaynağı olmayan bilgiyi tamamlamak","Şehirle ilişkisi ve kaynağı belirtilmiş eserleri kaydetmek","Her şehre aynı şairleri yazmak","Sosyal medya söylentisini kullanmak"],a:1,why:"İlişkinin niteliği ve kaynaklar açıkça belirtilmelidir."},{q:"Ege Bölgesi'yle özdeşleşen halk oyunu geleneği hangisidir?",o:["Zeybek","Horon","Bar","Halay"],a:0,why:"Zeybek, Ege Bölgesi'nin tanınan halk oyunu geleneklerindendir."},{q:"Kültür envanterinde kaynakça neden önemlidir?",o:["Metni uzatmak için","Bilginin denetlenebilmesi için","Sadece görsel eklemek için","Bilgiyi tartışılmaz yapmak için"],a:1,why:"Kaynakça, okuyucunun bilgiyi kontrol edebilmesini sağlar."}];
-function quiz(name){if(quizDone)return `<div class="section-card"><h3>${name} bilgi yarışması</h3><p>Tamamlandı. Puanın: <b>${quizScore} / 5</b></p><button class="action" onclick="restartQuiz()">Yeniden başla</button></div>`;const q=quizBank[quizIndex];return `<div class="section-card"><h3>${name} bilgi yarışması</h3><p class="muted">Genel kültür · ${quizIndex+1}/5 · Puan: ${quizScore}</p><h3>${q.q}</h3>${q.o.map((x,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}) ${x}</button>`).join("")}<div id="quizFeedback" class="muted"></div></div>`;}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-answer]");if(!b||activeTab!==4||quizDone)return;const q=quizBank[quizIndex],a=Number(b.dataset.answer);document.querySelectorAll("[data-answer]").forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q.a)x.classList.add("correct");});if(a===q.a)quizScore++;else b.classList.add("wrong");document.getElementById("quizFeedback").innerHTML=`<p>${a===q.a?"Doğru!":"Bu kez olmadı."} ${q.why}</p><button class="action" id="nextQuestion">${quizIndex===4?"Sonucu gör":"Sonraki soru"}</button>`;document.getElementById("nextQuestion").onclick=()=>{quizIndex++;if(quizIndex>=5)quizDone=true;renderDetail();};});
-function restartQuiz(){quizIndex=0;quizScore=0;quizDone=false;renderDetail();}
-const STORE="edebiyatDefteri81_v1";function getNotes(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return [];}}function saveNotes(a){try{localStorage.setItem(STORE,JSON.stringify(a));return true}catch(e){alert("Tarayıcı depolama alanına erişilemedi.");return false;}}
-function addNote(title,body){const a=getNotes();a.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString("tr-TR")});if(saveNotes(a))renderNotes();}
-function saveQuick(title){addNote(title,"Bu başlığı daha sonra araştır.");document.getElementById("notebook").scrollIntoView({behavior:"smooth"});}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderNotes(){const a=getNotes();document.getElementById("notesList").innerHTML=a.length?a.map(n=>`<div class="section-card"><div class="intro-row"><b>${esc(n.title)}</b><span class="muted">${n.date}</span></div><p>${esc(n.body||"")}</p><button class="action secondary" data-delete="${n.id}">Sil</button></div>`).join(""):`<div class="empty">Henüz defterine kayıt eklemedin.</div>`;}
-document.getElementById("saveNote").onclick=()=>{const t=document.getElementById("noteTitle").value.trim(),b=document.getElementById("noteText").value.trim();if(!t){alert("Önce bir başlık yaz.");return;}addNote(t,b);document.getElementById("noteTitle").value="";document.getElementById("noteText").value="";};
-document.getElementById("notesList").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;saveNotes(getNotes().filter(n=>n.id!==Number(b.dataset.delete)));renderNotes();});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="audioFile"){const f=e.target.files&&e.target.files[0],p=document.getElementById("player");if(!f||!p)return;if(p.dataset.url)URL.revokeObjectURL(p.dataset.url);const u=URL.createObjectURL(f);p.dataset.url=u;p.src=u;p.style.display="block";p.load();}});
-renderNotes();loadMap();
+
+function overview(name,region,d){
+return `
+<div class="section-card">
+<h3>Şehir tanıtımı</h3>
+<p>${d.intro||`${name}, ${region} Bölgesi'nde bulunan Türkiye'nin 81 ilinden biridir. Şehrin tarihî, doğal ve kültürel değerleri güvenilir kaynaklarla doğrulandıkça bu dosyaya eklenecektir.`}</p>
+<p><span class="pill">${region}</span><span class="pill">${plate(name)} plaka</span></p>
+</div>
+<div class="section-card">
+<h3>Kültürel kimlik</h3>
+<p>${d.culture||"Bu şehrin gelenekleri, el sanatları, mutfak kültürü ve sözlü tarih bilgileri kaynak taramasıyla eklenecektir."}</p>
+</div>
+<div class="section-card">
+<h3>Öne çıkan yerler</h3>
+${d.places?d.places.map(x=>`<p>• ${x}</p>`).join(""):`<div class="empty">Bu il için doğrulanmış yer listesi henüz tamamlanmadı.</div>`}
+</div>`;
+}
+
+const adanaAuthors=[
+{
+name:"Yaşar Kemal",
+years:"1923–2015",
+bio:"Çukurova'nın doğasını, insanını, yoksulluğu ve toplumsal mücadeleyi güçlü anlatımıyla Türk edebiyatına taşıyan önemli romancılardandır. Asıl adı Kemal Sadık Gökçeli'dir.",
+books:[
+["İnce Memed","Abdi Ağa'nın baskısı altında yaşayan Memed'in özgürlük arayışını ve haksızlığa karşı mücadelesini anlatır."],
+["Teneke","Çukurova'da çeltik üretimi çevresinde gelişen çıkar çatışmalarını, köylülerin yaşamını ve bürokratik sorunları işler."],
+["Ortadirek","Yoksul bir ailenin pamuk toplamak için Çukurova'ya yaptığı zorlu yolculuğu ve hayatta kalma mücadelesini anlatır."],
+["Yer Demir Gök Bakır","Yoksulluk ve çaresizlik içindeki bir köyde insanların umutlarını, inançlarını ve söylencelerini konu alır."]
+]
+},
+{
+name:"Orhan Kemal",
+years:"1914–1970",
+bio:"Adana doğumlu yazar, işçileri, yoksul aileleri ve gündelik hayatın zorluklarını gerçekçi ve sade bir dille anlatmıştır.",
+books:[
+["Bereketli Topraklar Üzerinde","İş bulmak için Çukurova'ya gelen üç köylünün emek mücadelesini, sömürüyü ve yaşam koşullarını işler."],
+["Hanımın Çiftliği","Güllü'nün yoksul bir genç kadından çiftlik sahibi bir kadına dönüşümünü ve çevresindeki toplumsal ilişkileri anlatır."],
+["Murtaza","Görev anlayışını her şeyin üzerinde tutan Murtaza üzerinden toplumdaki çelişkileri mizahi bir dille ele alır."],
+["Cemile","Bir tekstil fabrikasında çalışan Cemile'nin yaşamını, sevgiyi, dayanışmayı ve işçi çevresindeki ilişkileri konu alır."]
+]
+},
+{
+name:"Muzaffer İzgü",
+years:"1933–2017",
+bio:"Adana doğumlu yazar, özellikle mizah ve çocuk edebiyatı alanındaki eserleriyle tanınır. Günlük hayatın sorunlarını mizahi ve anlaşılır bir anlatımla ele almıştır.",
+books:[
+["Zıkkımın Kökü","Yazarın çocukluk yıllarından izler taşıyan eser, yoksulluk içindeki bir ailenin yaşamını ve çocukluk deneyimlerini anlatır."],
+["Halo Dayı ve İki Öküz","Anadolu insanının gündelik yaşamını ve toplumsal ilişkilerini mizahi bir anlatımla ele alan eserlerinden biridir."],
+["İlyas Efendi","Gündelik hayatın insanlarını ve toplumsal durumları mizah yoluyla ele alan eserleri arasında anılır."],
+["Donumdaki Para","Ekonomik sıkıntıları ve günlük yaşamın çelişkilerini mizahi bir bakışla işler."]
+]
+}
+];
+
+function literature(name){
+if(name==="Adana"){
+return `
+<div class="section-card">
+<div class="eyebrow">01 · Adana</div>
+<h3>Çukurova'nın edebiyat mirası</h3>
+<p>Adana ve Çukurova, Türk edebiyatında güçlü izler bırakmış yazarlarla anılır. Bölgenin tarım yaşamı, pamuk işçileri, köyleri, doğası ve toplumsal ilişkileri pek çok esere konu olmuştur.</p>
+<p><span class="pill">Çukurova edebiyatı</span><span class="pill">Toplumcu gerçekçilik</span><span class="pill">Mizah</span></p>
+</div>
+${adanaAuthors.map(author=>`
+<div class="section-card author-card">
+<div class="eyebrow">Adana edebiyatından yazar</div>
+<h3>${author.name}</h3>
+<span class="pill">${author.years}</span>
+<p>${author.bio}</p>
+<h3 style="margin-top:18px">Öne çıkan eserleri</h3>
+${author.books.map((book,i)=>`
+<div class="section-card book-card">
+<div class="eyebrow">Eser ${i+1}</div>
+<h3>${book[0]}</h3>
+<p>${book[1]}</p>
+<button class="action secondary" onclick="saveQuick('${author.name} · ${book[0]}')">✎ Defterime ekle</button>
+</div>
+`).join("")}
+</div>
+`).join("")}
+<div class="section-card">
+<h3>Adana edebiyatının ortak temaları</h3>
+<p>Çukurova'nın tarım ve pamuk işçiliği, köy yaşamı, yoksulluk, toplumsal adaletsizlik, dayanışma ve insanın doğayla mücadelesi bu yazarların eserlerinde farklı biçimlerde karşımıza çıkar.</p>
+</div>`;
+}
+const texts={
+"Manisa":"Manisa'nın edebî mirası; Ege'nin sözlü kültürü, halk şiiri ve tarihî kent belleği üzerinden araştırılabilir.",
+"İzmir":"İzmir, farklı dönemlerde edebiyatçıların, gazetecilerin ve sanat çevrelerinin buluştuğu önemli kültür merkezlerinden biridir.",
+"Aydın":"Aydın ve çevresi, zeybek kültürüyle bağlantılı türküler ve sözlü anlatılar bakımından incelenebilir.",
+"Adıyaman":"Adıyaman'ın edebî kültürü; yerel sözlü anlatılar, halk şiiri ve çok kültürlü tarih bağlamında ele alınabilir."
+};
+return `
+<div class="section-card">
+<h3>${name} edebiyat haritası</h3>
+<p>${texts[name]||`${name} ilinin edebiyat dosyası; şehirle ilişkisi açıklanmış şairler, yazarlar, eserler ve edebî mekânlarla geliştirilecektir.`}</p>
+<div class="empty"><b>Şairler, eserler ve edebî mekânlar</b><br>İsimler ve eserler kaynaklarıyla doğrulanarak eklenecek. Şehirle ilişkinin doğum yeri, yaşam, eser mekânı veya kültürel bağ olup olmadığı ayrıca belirtilecek.</div>
+<div class="actions"><button class="action secondary" onclick="saveQuick('${name} · Edebiyat')">✎ Defterime ekle</button></div>
+</div>
+<div class="section-card">
+<h3>Halk edebiyatı</h3>
+<p>Yerel türküler, maniler, ağıtlar, masallar ve âşıklık geleneği kaynaklarıyla birlikte listelenecektir.</p>
+</div>`;
+}
+
+function music(name,region){
+const texts={
+"Ege":"Ege Bölgesi'nde zeybek ezgileri ve zeybek oyunları önemli bir yere sahiptir.",
+"Karadeniz":"Karadeniz müzik kültüründe kemençe, tulum ve horon geleneği öne çıkar.",
+"Doğu Anadolu":"Doğu Anadolu'da uzun hava, halk müziği ve âşıklık geleneğinin farklı biçimleri görülür.",
+"Güneydoğu Anadolu":"Güneydoğu Anadolu'da dengbêjlik, sıra geceleri ve yöresel ezgi gelenekleri farklı şehirlerde yaşatılır.",
+"Akdeniz":"Akdeniz'in iç kesimlerinde ve Toroslar'da yörük müziği, uzun hava ve halk oyunları gelenekleri bulunur.",
+"Marmara":"Marmara, göçlerle şekillenen çok katmanlı bir müzik kültürüne sahiptir.",
+"İç Anadolu":"İç Anadolu'da bozlak, uzun hava ve bağlama merkezli halk müziği gelenekleri önemlidir."
+};
+return `
+<div class="section-card">
+<h3>${name} müzik kültürü</h3>
+<p>${texts[region]||"Bu bölgenin müzik kültürü yöresel ezgiler ve halk oyunlarıyla şekillenir."}</p>
+<div class="empty"><b>Şehre özel müzik arşivi</b><br>Yöresel türküler, halk ozanları, sanatçılar, çalgılar ve gelenekler eser adı, yöre bilgisi ve kaynaklarıyla eklenecektir.</div>
+<div class="actions"><button class="action secondary" onclick="saveQuick('${name} · Müzik kültürü')">✎ Defterime ekle</button></div>
+<div style="margin-top:14px">
+<h3>🎙️ Kendi ses kaydını dinle</h3>
+<p class="muted">Cihazından ses dosyası seçebilirsin. Dosya siteye yüklenmez, yalnızca bu oturumda oynatılır.</p>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls style="display:none;width:100%;margin-top:10px"></audio>
+</div>
+</div>`;
+}
+
+function tales(name){
+const known={
+"Bayburt":"Dede Korkut anlatıları Bayburt'la kültürel olarak güçlü biçimde ilişkilendirilir. Bunlar destansı halk anlatılarıdır; anlatıların coğrafi bağları tarihî kanıtlarla bire bir aynı şey değildir."
+};
+return `
+<div class="section-card">
+<h3>${name} halk anlatıları ve destanlar</h3>
+<p>${known[name]||"Bu ilin destanları, efsaneleri ve halk hikâyeleri güvenilir yayınlar ve kültür envanterleri üzerinden doğrulanarak eklenecektir."}</p>
+<div class="empty"><b>Kaynak ve doğrulama ilkesi</b><br>Her anlatıda başlık, tür, geçtiği yer, hikâye özeti, kültürel önemi ve kaynakça bulunacak. Tarihî olaylarla halk anlatıları ayrı gösterilecek. Kaynağı bulunmayan anlatı yayımlanmayacak.</div>
+</div>`;
+}
+
+const quizBank=[
+{q:"Türkiye'de il plaka kodları hangi aralıktadır?",o:["01–81","10–90","01–100","34–81"],a:0,why:"81 ilin plaka kodları 01 ile 81 arasındadır."},
+{q:"Halk anlatısının tarihî belgeyle doğrulanması ne demektir?",o:["Her ayrıntısı kesindir","Anlatı ve belge aynıdır","Bazı unsurları bağımsız kanıtlarla desteklenmiştir","Artık folklor değildir"],a:2,why:"Halk anlatısı ve tarihî belge farklı kaynak türleridir."},
+{q:"Edebiyat haritasında en güvenilir yaklaşım hangisidir?",o:["Kaynağı olmayan bilgiyi tamamlamak","Şehirle ilişkisi ve kaynağı belirtilmiş eserleri kaydetmek","Her şehre aynı şairleri yazmak","Sosyal medya söylentisini kullanmak"],a:1,why:"İlişkinin niteliği ve kaynaklar açıkça belirtilmelidir."},
+{q:"Ege Bölgesi'yle özdeşleşen halk oyunu geleneği hangisidir?",o:["Zeybek","Horon","Bar","Halay"],a:0,why:"Zeybek, Ege Bölgesi'nin tanınan halk oyunu geleneklerindendir."},
+{q:"Kültür envanterinde kaynakça neden önemlidir?",o:["Metni uzatmak için","Bilginin denetlenebilmesi için","Sadece görsel eklemek için","Bilgiyi tartışılmaz yapmak için"],a:1,why:"Kaynakça, okuyucunun bilgiyi kontrol edebilmesini sağlar."}
+];
+
+function quiz(name){
+if(quizDone){
+return `<div class="section-card"><h3>${name} bilgi yarışması</h3><p>Tamamlandı. Puanın: <b>${quizScore} / 5</b></p><button class="action" onclick="restartQuiz()">Yeniden başla</button></div>`;
+}
+const q=quizBank[quizIndex];
+return `
+<div class="section-card">
+<h3>${name} bilgi yarışması</h3>
+<p class="muted">Genel kültür · ${quizIndex+1}/5 · Puan: ${quizScore}</p>
+<h3>${q.q}</h3>
+${q.o.map((x,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}) ${x}</button>`).join("")}
+<div id="quizFeedback" class="muted"></div>
+</div>`;
+}
+
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-answer]");
+if(!b||activeTab!==4||quizDone)return;
+const q=quizBank[quizIndex],a=Number(b.dataset.answer);
+document.querySelectorAll("[data-answer]").forEach(x=>{
+x.disabled=true;
+if(Number(x.dataset.answer)===q.a)x.classList.add("correct");
+});
+if(a===q.a)quizScore++;
+else b.classList.add("wrong");
+document.getElementById("quizFeedback").innerHTML=`<p>${a===q.a?"Doğru!":"Bu kez olmadı."} ${q.why}</p><button class="action" id="nextQuestion">${quizIndex===4?"Sonucu gör":"Sonraki soru"}</button>`;
+document.getElementById("nextQuestion").onclick=()=>{
+quizIndex++;
+if(quizIndex>=5)quizDone=true;
+renderDetail();
+};
+});
+
+function restartQuiz(){
+quizIndex=0;quizScore=0;quizDone=false;renderDetail();
+}
+
+const STORE="edebiyatDefteri81_v2";
+
+function getNotes(){
+try{return JSON.parse(localStorage.getItem(STORE)||"[]")}
+catch(e){return []}
+}
+
+function saveNotes(a){
+try{
+localStorage.setItem(STORE,JSON.stringify(a));
+return true;
+}catch(e){
+alert("Tarayıcı depolama alanına erişilemedi.");
+return false;
+}
+}
+
+function addNote(title,body){
+const a=getNotes();
+a.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString("tr-TR")});
+if(saveNotes(a))renderNotes();
+}
+
+function saveQuick(title){
+addNote(title,"Bu başlığı daha sonra araştır.");
+document.getElementById("notebook").scrollIntoView({behavior:"smooth"});
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderNotes(){
+const a=getNotes();
+document.getElementById("notesList").innerHTML=a.length?a.map(n=>`
+<div class="section-card">
+<div class="intro-row"><b>${esc(n.title)}</b><span class="muted">${n.date}</span></div>
+<p>${esc(n.body||"")}</p>
+<button class="action secondary" data-delete="${n.id}">Sil</button>
+</div>
+`).join(""):`<div class="empty">Henüz defterine kayıt eklemedin.</div>`;
+}
+
+document.getElementById("saveNote").onclick=()=>{
+const t=document.getElementById("noteTitle").value.trim();
+const b=document.getElementById("noteText").value.trim();
+if(!t){alert("Önce bir başlık yaz.");return;}
+addNote(t,b);
+document.getElementById("noteTitle").value="";
+document.getElementById("noteText").value="";
+};
+
+document.getElementById("notesList").addEventListener("click",e=>{
+const b=e.target.closest("[data-delete]");
+if(!b)return;
+saveNotes(getNotes().filter(n=>n.id!==Number(b.dataset.delete)));
+renderNotes();
+});
+
+document.addEventListener("change",e=>{
+if(e.target&&e.target.id==="audioFile"){
+const f=e.target.files&&e.target.files[0];
+const p=document.getElementById("player");
+if(!f||!p)return;
+if(p.dataset.url)URL.revokeObjectURL(p.dataset.url);
+const u=URL.createObjectURL(f);
+p.dataset.url=u;
+p.src=u;
+p.style.display="block";
+p.load();
+}
+});
+
+renderNotes();
+loadMap();
 </script>
 </body>
 </html>
