@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>81 İlde 81 Şair</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#172d48;font-family:Arial,sans-serif}
+header{background:#172d48;color:white;padding:27px 20px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{color:#d9cba9;font-size:13px}
+main{max-width:850px;margin:auto;padding:18px}
+h2{font-size:20px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.city{background:white;border:1px solid #e7e0d3;border-radius:10px;padding:13px 5px;color:#172d48;font-size:13px;font-weight:bold;cursor:pointer}
+.city:active,.city:hover{background:#e9dfc9}
+#detail{display:none;background:white;border-radius:16px;padding:20px;margin-top:20px}
+button.action{background:#172d48;color:white;border:0;border-radius:10px;padding:12px;margin:5px 0;cursor:pointer}
+.section{background:white;padding:14px;border-radius:12px;margin:12px 0}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<p>TÜRKİYE KÜLTÜR ATLASI</p>
+<h1>81 İlde 81 Şair</h1>
+<p>81 şehir, binlerce hikâye, keşfedilecek bir kültür.</p>
+</header>
+
+<main>
+<h2>🇹🇷 Türkiye'yi keşfet</h2>
+<p>Bir şehir seçerek kültür yolculuğuna başla.</p>
+
+<input id="search" placeholder="Şehir ara..." oninput="filterCities()">
+
+<div id="cities" class="grid"></div>
+
+<div id="detail">
+<button class="action" onclick="closeCity()">← Şehirlere dön</button>
+<h2 id="cityName"></h2>
+
+<div class="section">
+<h3>📍 Şehir hakkında</h3>
+<p id="cityInfo">Şehir bilgileri hazırlanıyor.</p>
+</div>
+
+<div class="section">
+<h3>📚 Şair ve destan</h3>
+<p id="poetInfo">Bu şehirle bağlantılı edebî isimler ve eserler eklenecek.</p>
+</div>
+
+<div class="section">
+<h3>🎨 Sanatçılar ve müzisyenler</h3>
+<p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p>
+</div>
+
+<div class="section">
+<h3>🏛️ Tarihî olaylar</h3>
+<p>Şehrin önemli tarihî olayları burada yer alacak.</p>
+</div>
+
+<div class="section">
+<h3>🎙️ Kendi sesinle anlat</h3>
+<p>Ses kaydını seç ve dinle.</p>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls style="width:100%;display:none"></audio>
+</div>
+
+<div class="section">
+<h3>🧠 Şehir bilgi yarışması</h3>
+<p>Bu şehre özel sorular yakında eklenecek.</p>
+</div>
+</div>
+</main>
+
+<footer>81 İlde 81 Şair · Türkiye Kültür Atlası</footer>
+
+<script>
+const provinces = [
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya",
+"Ankara","Antalya","Artvin","Aydın","Balıkesir",
+"Bilecik","Bingöl","Bitlis","Bolu","Burdur",
+"Bursa","Çanakkale","Çankırı","Çorum","Denizli",
+"Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum",
+"Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
+"Hatay","Isparta","Mersin","İstanbul","İzmir",
+"Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
+"Kocaeli","Konya","Kütahya","Malatya","Manisa",
+"Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
+"Niğde","Ordu","Rize","Sakarya","Samsun",
+"Siirt","Sinop","Sivas","Tekirdağ","Tokat",
+"Trabzon","Tunceli","Şanlıurfa","Uşak","Van",
+"Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
+"Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
+"Iğdır","Yalova","Karabük","Kilis","Osmaniye",
+"Düzce"
+];
+
+const poets = {
+"Adana":"Karacaoğlan – Türk halk şiirinin önemli ozanlarından.",
+"Eskişehir":"Yunus Emre – Türk tasavvuf edebiyatının önemli temsilcisi. Eskişehir'in Mihalıççık ilçesindeki Sarıköy ile ilişkilendirilir.",
+"Kayseri":"Dadaloğlu – Avşar Türkmenlerinin yaşamını şiirlerine taşıyan halk ozanı.",
+"Bayburt":"Dede Korkut – Türk destan ve anlatı geleneğinin önemli isimlerinden."
+};
+
+function showCities(list){
+const area=document.getElementById("cities");
+area.innerHTML="";
+list.forEach(city=>{
+const b=document.createElement("button");
+b.className="city";
+b.textContent="📍 "+city;
+b.onclick=()=>openCity(city);
+area.appendChild(b);
+});
+}
+
+function filterCities(){
+const q=document.getElementById("search").value
+.toLocaleLowerCase("tr-TR");
+showCities(provinces.filter(p=>
+p.toLocaleLowerCase("tr-TR").includes(q)));
+}
+
+function openCity(city){
+document.getElementById("detail").style.display="block";
+document.getElementById("cityName").textContent="📍 "+city;
+document.getElementById("cityInfo").textContent=
+city+" şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
+document.getElementById("poetInfo").textContent=
+poets[city] || "Bu şehir için şair ve destan araştırması hazırlanıyor.";
+document.getElementById("audioFile").value="";
+document.getElementById("player").style.display="none";
+document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+
+function closeCity(){
+document.getElementById("detail").style.display="none";
+document.getElementById("search").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("audioFile").addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
+const player=document.getElementById("player");
+player.src=URL.createObjectURL(file);
+player.style.display="block";
+});
+
+showCities(provinces);
+</script>
+</body>
+</html>
