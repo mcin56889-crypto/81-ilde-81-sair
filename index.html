@@ -1,85 +1,312 @@
-.<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>81 İlde 81 Şair</title>
+<meta name="theme-color" content="#172d48">
+<title>81 İlde 81 Şair | Türkiye Kültür Atlası</title>
+
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f1e8;color:#172d48;font-family:Arial,sans-serif}
-header{background:#172d48;color:white;text-align:center;padding:25px 12px}
-header h1{margin:8px 0;font-size:27px}
-header p{color:#d9cba9;font-size:13px}
+
+body{
+margin:0;
+background:#f5f1e8;
+color:#172d48;
+font-family:Arial,sans-serif;
+line-height:1.65;
+}
+
+header{
+background:#172d48;
+color:white;
+text-align:center;
+padding:28px 12px;
+}
+
+header h1{margin:8px 0;font-size:29px}
+header p{color:#d9cba9;font-size:14px}
+
 main{max-width:950px;margin:auto;padding:18px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:10px 0}
-.mapbox{background:white;border-radius:18px;padding:10px;margin:15px 0;box-shadow:0 3px 14px #172d4810}
+
+h2{margin-top:25px}
+h3{color:#172d48;margin-bottom:8px}
+h4{color:#9b692e;margin-bottom:5px}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:16px;
+margin:10px 0;
+}
+
+.mapbox{
+background:white;
+border-radius:18px;
+padding:10px;
+margin:15px 0;
+box-shadow:0 3px 14px #172d4810;
+}
+
 #map{width:100%;height:auto;display:block}
-.province{fill:#d9cba9;stroke:#fff;stroke-width:.8;cursor:pointer;transition:fill .2s}
+
+.province{
+fill:#d9cba9;
+stroke:white;
+stroke-width:.8;
+cursor:pointer;
+transition:fill .2s;
+}
+
 .province:hover{fill:#d49a56}
 .province.selected{fill:#b77b38}
-#status{text-align:center;color:#777;padding:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.city{background:white;border:1px solid #e7e0d3;border-radius:10px;padding:12px 3px;color:#172d48;font-weight:bold;cursor:pointer}
-#detail{display:none;background:white;border-radius:16px;padding:18px;margin-top:18px}
-.section{background:#f8f6f0;padding:13px;border-radius:12px;margin:12px 0}
-.action{background:#172d48;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
-footer{text-align:center;color:#777;padding:25px;font-size:11px}
-@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+#status{
+text-align:center;
+color:#777;
+padding:15px;
+font-size:13px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.city{
+background:white;
+border:1px solid #e7e0d3;
+border-radius:10px;
+padding:12px 3px;
+color:#172d48;
+font-weight:bold;
+cursor:pointer;
+}
+
+.city:active{background:#e9dfca}
+
+#detail{
+display:none;
+background:white;
+border-radius:16px;
+padding:18px;
+margin-top:18px;
+}
+
+.section{
+background:#f8f6f0;
+padding:15px;
+border-radius:12px;
+margin:14px 0;
+overflow-wrap:anywhere;
+}
+
+.section ul{padding-left:22px}
+.section li{margin:6px 0}
+
+.action{
+background:#172d48;
+color:white;
+border:0;
+border-radius:10px;
+padding:12px 18px;
+cursor:pointer;
+font-size:14px;
+}
+
+details{
+background:white;
+border:1px solid #e7e0d3;
+border-radius:9px;
+padding:11px;
+margin:8px 0;
+}
+
+summary{
+cursor:pointer;
+font-weight:bold;
+}
+
+.quiz-answer{
+padding:8px 5px 2px;
+color:#47734b;
+}
+
+footer{
+text-align:center;
+color:#777;
+padding:25px;
+font-size:11px;
+}
+
+nav{
+display:flex;
+justify-content:space-around;
+gap:5px;
+background:#172d48;
+padding:12px 4px;
+position:sticky;
+bottom:0;
+z-index:10;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:12px;
+text-align:center;
+}
+
+@media(max-width:500px){
+.grid{grid-template-columns:repeat(2,1fr)}
+header h1{font-size:25px}
+main{padding:12px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div>🇹🇷 TÜRKİYE KÜLTÜR ATLASI</div>
 <h1>81 İlde 81 Şair</h1>
-<p>Şehirleri keşfet, kültürü dinle, tarihi öğren.</p>
+<p>Şehirleri keşfet, kültürü tanı, tarihi öğren.</p>
 </header>
 
 <main>
-<h2>🗺️ Türkiye haritası</h2>
-<p>İstediğin ilin üzerine dokun.</p>
-<input id="search" placeholder="Şehir veya plaka kodu ara..." oninput="filterCities()">
+
+<h2>🗺️ Türkiye Haritası</h2>
+<p>İstediğin ilin üzerine dokunarak keşfetmeye başla.</p>
+
+<input id="search"
+placeholder="Şehir veya plaka kodu ara..."
+oninput="filterCities()">
 
 <div class="mapbox">
-<svg id="map" viewBox="0 0 700 430" role="img" aria-label="Türkiye 81 il haritası">
-<text x="350" y="200" text-anchor="middle" fill="#172d48">Türkiye haritası yükleniyor...</text>
+<svg id="map" viewBox="0 0 700 430"
+role="img" aria-label="Türkiye 81 il haritası">
+<text x="350" y="200" text-anchor="middle"
+fill="#172d48">Türkiye haritası yükleniyor...</text>
 </svg>
 <div id="status">Harita yükleniyor...</div>
 </div>
 
-<h2>81 il</h2>
+<h2>📍 81 İl</h2>
 <div id="cities" class="grid"></div>
 
 <div id="detail">
+
 <button class="action" onclick="closeCity()">← Geri dön</button>
+
 <h2 id="cityName"></h2>
-<div class="section"><h3>📍 Şehir hakkında</h3><p id="cityInfo"></p></div>
-<div class="section"><h3>📚 Şair ve destan</h3><p id="poetInfo"></p></div>
-<div class="section"><h3>🎨 Sanatçılar ve müzisyenler</h3><p id="artistInfo"></p></div>
-<div class="section"><h3>🏛️ Tarihî olaylar</h3><p id="historyInfo"></p></div>
+
 <div class="section">
-<h3>🎙️ Kendi sesinle anlat</h3>
-<p>Ses kaydını cihazından seçip dinleyebilirsin.</p>
-<input type="file" id="audioFile" accept="audio/*">
-<audio id="player" controls style="width:100%;display:none"></audio>
+<h3>📍 Şehir Hakkında</h3>
+<div id="cityInfo"></div>
 </div>
-<div class="section"><h3>🧠 Şehir bilgi yarışması</h3><p>Şehre özel sorular hazırlanacak.</p></div>
+
+<div class="section">
+<h3>📚 Şair ve Edebiyat</h3>
+<div id="poetInfo"></div>
+</div>
+
+<div class="section">
+<h3>🎨 Sanatçılar ve Müzik Kültürü</h3>
+<div id="artistInfo"></div>
+</div>
+
+<div class="section">
+<h3>🏛️ Tarihî Olaylar ve Kültürel Miras</h3>
+<div id="historyInfo"></div>
+</div>
+
+<div class="section">
+<h3>🎙️ Kendi Sesinle Anlat</h3>
+<p>Cihazındaki bir ses kaydını seçerek dinleyebilirsin.</p>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls
+style="width:100%;display:none"></audio>
+</div>
+
+<div class="section">
+<h3>🧠 Şehir Bilgi Yarışması</h3>
+<div id="quizInfo">
+<p>Şehre özel sorular hazırlanıyor.</p>
+</div>
+</div>
+
 </div>
 </main>
 
 <footer>
 81 İlde 81 Şair · Türkiye Kültür Atlası<br>
-İl sınırları: © OpenStreetMap katkıcıları · ODbL 1.0
+Harita verisi: TopoJSON · OpenStreetMap katkıcıları
 </footer>
 
+<nav>
+<a href="#" onclick="window.scrollTo(0,0)">🏠<br>Ana Sayfa</a>
+<a href="#map">🗺️<br>Harita</a>
+<a href="#cities">🧠<br>Şehirler</a>
+<a href="#detail">📚<br>Kültür</a>
+</nav>
+
 <script>
+
+// 1. TÜRKİYE'NİN 81 İLİ
+
 const provinces=[
-"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya",
+"Ankara","Antalya","Artvin","Aydın","Balıkesir",
+"Bilecik","Bingöl","Bitlis","Bolu","Burdur",
+"Bursa","Çanakkale","Çankırı","Çorum","Denizli",
+"Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum",
+"Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
+"Hatay","Isparta","Mersin","İstanbul","İzmir",
+"Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
+"Kocaeli","Konya","Kütahya","Malatya","Manisa",
+"Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
+"Niğde","Ordu","Rize","Sakarya","Samsun",
+"Siirt","Sinop","Sivas","Tekirdağ","Tokat",
+"Trabzon","Tunceli","Şanlıurfa","Uşak","Van",
+"Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
+"Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
+"Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
 ];
 
+// Gerçek plaka sıralaması
+
+const plateOrder=[
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya",
+"Ankara","Antalya","Artvin","Aydın","Balıkesir",
+"Bilecik","Bingöl","Bitlis","Bolu","Burdur",
+"Bursa","Çanakkale","Çankırı","Çorum","Denizli",
+"Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum",
+"Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
+"Hatay","Isparta","Mersin","İstanbul","İzmir",
+"Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
+"Kocaeli","Konya","Kütahya","Malatya","Manisa",
+"Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
+"Niğde","Ordu","Rize","Sakarya","Samsun",
+"Siirt","Sinop","Sivas","Tekirdağ","Tokat",
+"Trabzon","Tunceli","Şanlıurfa","Uşak","Van",
+"Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
+"Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
+"Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
+];
+
+function plateCode(city){
+return String(plateOrder.indexOf(city)+1).padStart(2,"0");
+}
+
 const poets={
-"Eskişehir":"Yunus Emre – Türk tasavvuf edebiyatının önemli temsilcisi. Mihalıççık ilçesindeki Sarıköy ile ilişkilendirilir.",
+"Eskişehir":"Yunus Emre – Türk tasavvuf edebiyatının önemli temsilcisi.",
 "Kayseri":"Dadaloğlu – Avşar Türkmenlerinin yaşamını şiirlerine taşıyan halk ozanı.",
 "Bayburt":"Dede Korkut – Türk destan ve anlatı geleneğinin önemli ismi.",
 "Adana":"Karacaoğlan – Türk halk şiirinin önemli ozanlarından."
@@ -88,103 +315,380 @@ const poets={
 let selected=null;
 let features=[];
 
-function openCity(city){
-selected=city;
-document.getElementById("detail").style.display="block";
-document.getElementById("cityName").textContent="📍 "+city;
 
-document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, Ege Bölgesi'nde Spil Dağı ile Gediz Nehri arasında yer alır. Tarihi MÖ 3000'lere kadar uzanır. Tarım, sanayi ve ticaret açısından gelişmiştir. Plaka kodu 45'tir." : city + " şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
+// 2. MANİSA İÇERİKLERİ
 
-document.getElementById("poetInfo").innerHTML = city === "Manisa" ? `
-<h3>İlhan Berk (1918–2008)</h3>
-<h4>Hayatı ve Edebî Kişiliği</h4>
-<p>18 Kasım 1918'de Manisa'da doğmuştur. İkinci Yeni şiir hareketinin önemli temsilcilerindendir.</p>
-<h4>Önemli Eserleri</h4>
-<p>Güneşi Yakanların Selamı, İstanbul, Galata, Deniz Eskisi.</p>
-<h4>Şiiri</h4>
-<p>Üç Kez Seni Seviyorum Diye Uyandım adlı şiiri hakkında bilgi.</p>
-` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
+const manisaCity=`
 
+<h3>Manisa'ya Genel Bakış</h3>
 
-document.getElementById("historyInfo").innerHTML = city === "Manisa" ? `
-<h3>Manisa'nın Tarihi</h3>
-<p>Sardes, Lidya Devleti'nin başkentiydi. Manisa, Saruhan Beyliği'nin merkezi olmuş, Osmanlı döneminde şehzadelerin yetiştiği önemli bir sancak hâline gelmiştir.</p>
-<h4>Önemli Yerler</h4>
+<p>Manisa, Ege Bölgesi'nin batısında bulunan,
+tarihî geçmişi, doğal güzellikleri ve ekonomik
+gücüyle Türkiye'nin önemli şehirlerinden biridir.
+Plaka kodu 45'tir.</p>
+
+<p>Şehir, Spil Dağı'nın etekleri ve Gediz Ovası
+çevresinde gelişmiştir. İzmir'e yakın konumu,
+tarım ve sanayi faaliyetleri açısından önemli
+avantajlar sağlar.</p>
+
+<h3>Coğrafi Özellikleri</h3>
+
 <ul>
-<li>Sardes Antik Kenti</li>
-<li>Spil Dağı</li>
-<li>Muradiye Camii</li>
-<li>Kula tarihî evleri</li>
+<li>Gediz Nehri bölgenin önemli akarsularındandır.</li>
+<li>Gediz Ovası tarım açısından verimli topraklara sahiptir.</li>
+<li>Spil Dağı şehrin önemli doğal güzelliklerindendir.</li>
+<li>Şehirde Akdeniz iklimi ile karasal iklim arasında geçiş özellikleri görülür.</li>
+<li>Manisa, Ege Bölgesi'nin önemli tarım ve sanayi merkezlerindendir.</li>
 </ul>
-<h4>Manisa Bilgi Yarışması</h4>
-<details><summary>1. Manisa'nın plaka kodu nedir?</summary>45</details>
-<details><summary>2. Lidya Devleti'nin başkenti neresidir?</summary>Sardes</details>
-<details><summary>3. Manisa hangi bölgemizdedir?</summary>Ege Bölgesi</details>
-<details><summary>4. Manisa'nın yakınındaki ünlü dağ hangisidir?</summary>Spil Dağı</details>
-<details><summary>5. Manisa'nın meşhur geleneksel ürünü nedir?</summary>Mesir Macunu</details>
-<details><summary>6. Manisa hangi beyliğin merkezi olmuştur?</summary>Saruhan Beyliği</details>
-<details><summary>7. İlhan Berk hangi yıl doğmuştur?</summary>1918</details>
-<details><summary>8. İlhan Berk hangi şiir hareketinin temsilcisidir?</summary>İkinci Yeni</details>
-<details><summary>9. Manisa'nın önemli antik kentlerinden biri hangisidir?</summary>Sardes</details>
-<details><summary>10. Manisa'nın coğrafi konumunda hangi nehir önemlidir?</summary>Gediz Nehri</details>
-` : "Şehrin önemli tarihî olayları burada tanıtılacak.";
 
-document.getElementById("artistInfo").textContent = city === "Manisa" ? "Haydar Bayçın, Manisa türkülerini derleyip notaya aktaran müzik öğretmeni ve folklor araştırmacısıdır. Manisa'nın güçlü bir halk müziği geleneği vardır." : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
+<h3>Ekonomik Özellikleri</h3>
+
+<p>Manisa ekonomisinde tarım, sanayi ve ticaret
+önemli yer tutar. Özellikle üzüm üretimiyle
+tanınır. Sultaniye üzümü, zeytin, Salihli kirazı
+ve Kırkağaç kavunu şehrin tanınan ürünleridir.</p>
+
+<p>Manisa Organize Sanayi Bölgesi, şehrin sanayi
+ve istihdam faaliyetlerinde önemli rol oynar.</p>
+
+<h3>Doğal Güzellikler</h3>
+
+<ul>
+<li>Spil Dağı Milli Parkı</li>
+<li>Kurşunlu Kaplıcaları</li>
+<li>Gölmarmara</li>
+<li>Kula Jeoparkı</li>
+</ul>
+`;
+
+const manisaPoet=`
+
+<h3>İlhan Berk (1918–2008)</h3>
+
+<h4>Hayatı</h4>
+
+<p>İlhan Berk, 18 Kasım 1918 tarihinde Manisa'da
+doğmuştur. Türk edebiyatının önemli şairlerinden
+biridir. İkinci Yeni şiir hareketinin önde gelen
+temsilcileri arasında yer alır.</p>
+
+<h4>Edebî Kişiliği</h4>
+
+<p>Şiirlerinde şehirleri, insanları, doğayı,
+tarihi ve gündelik yaşamı kendine özgü bir
+anlatımla ele almıştır. Alışılmış şiir
+kalıplarının dışına çıkarak özgün imgeler
+kullanmıştır.</p>
+
+<h4>Önemli Eserleri</h4>
+
+<ul>
+<li>Güneşi Yakanların Selamı</li>
+<li>İstanbul</li>
+<li>Galata</li>
+<li>Deniz Eskisi</li>
+</ul>
+
+<h4>Önemli Şiirlerinden Biri</h4>
+
+<p><b>Üç Kez Seni Seviyorum Diye Uyandım</b></p>
+
+<p>Şairin tanınan şiirlerinden biridir.
+Sevgi, gündelik yaşam ve insan duyguları
+şiirin öne çıkan temaları arasındadır.</p>
+
+<h4>Manisa'nın Edebiyat Kültürü</h4>
+
+<p>Manisa, İlhan Berk gibi önemli bir şairin
+doğduğu şehir olmasının yanı sıra zengin
+halk edebiyatı ve sözlü kültür geleneğine
+de sahiptir.</p>
+
+<h3>Yusuf Atılgan (1921–1989)</h3>
+
+<p>Manisa'nın Saruhanlı ilçesine bağlı
+Hacırahmanlı ile bağlantılı önemli
+romancılardandır. Modern Türk romanının
+önemli isimleri arasında yer alır.</p>
+
+<h4>Önemli Eserleri</h4>
+
+<ul>
+<li>Aylak Adam</li>
+<li>Anayurt Oteli</li>
+<li>Canistan</li>
+</ul>
+`;
+
+const manisaArtists=`
+
+<h3>Haydar Bayçın</h3>
+
+<p>Manisa'nın müzik ve folklor kültürüyle
+ilişkilendirilen isimlerden biridir.
+Manisa türkülerinin derlenmesi ve notaya
+aktarılması çalışmalarıyla anılır.</p>
+
+<h3>Manisa'nın Halk Müziği</h3>
+
+<p>Manisa'nın müzik kültüründe Ege zeybek
+geleneği önemli bir yere sahiptir. Yöresel
+türküler, halk oyunları ve geleneksel
+ezgiler şehrin kültürel kimliğini yansıtır.</p>
+
+<h3>Manisa Tarzanı</h3>
+
+<p>Ahmet Bedevi, Manisa Tarzanı olarak
+tanınmıştır. Doğaya, ağaçlandırmaya ve
+çevrenin korunmasına verdiği önemle
+şehrin hafızasında yer edinmiştir.</p>
+`;
+
+const manisaHistory=`
+
+<h3>Manisa'nın Tarihî Geçmişi</h3>
+
+<p>Manisa'nın tarihi binlerce yıl öncesine
+uzanır. Bölge, tarih boyunca farklı
+medeniyetlere ev sahipliği yapmıştır.
+Lidyalılar, Persler, Romalılar, Bizanslılar,
+Saruhanoğulları ve Osmanlılar şehrin
+tarihinde iz bırakmıştır.</p>
+
+<h3>1. Lidya Uygarlığı ve Sardes</h3>
+
+<p>Manisa'nın Salihli ilçesinde bulunan
+Sardes, Lidya Krallığı'nın başkentiydi.
+Lidyalılar, madeni paranın tarihteki
+erken kullanımıyla tanınan uygarlıklardandır.
+Sardes, antik dönemin önemli ticaret
+ve kültür merkezlerinden biri olmuştur.</p>
+
+<h3>2. Roma ve Bizans Dönemi</h3>
+
+<p>Bölge Roma ve ardından Bizans
+egemenliğinde kalmıştır. Sardes,
+Akhisar'daki Thyateira ve Alaşehir'deki
+Philadelphia bu dönemin önemli
+yerleşimlerindendir.</p>
+
+<h3>3. Saruhanoğulları Dönemi</h3>
+
+<p>14. yüzyılda Saruhan Beyliği'nin
+merkezlerinden biri olan Manisa,
+bölgenin siyasi ve kültürel gelişiminde
+etkili olmuştur.</p>
+
+<h3>4. Osmanlı Dönemi</h3>
+
+<p>Manisa, Osmanlı döneminde şehzadelerin
+yetiştiği önemli sancaklardan biri hâline
+gelmiştir. Şehzade sancağı olarak
+Osmanlı siyasi tarihinde önemli bir
+konum kazanmıştır.</p>
+
+<h3>Önemli Tarihî Yerler</h3>
+
+<ul>
+<li><b>Sardes Antik Kenti:</b> Lidya Krallığı'nın başkenti.</li>
+<li><b>Spil Dağı:</b> Doğal güzellikleri ve mitolojik hikâyeleriyle tanınır.</li>
+<li><b>Muradiye Camii:</b> Osmanlı döneminin önemli eserlerinden biridir.</li>
+<li><b>Sultan Camii:</b> Manisa'nın önemli tarihî yapılarındandır.</li>
+<li><b>Manisa Mevlevihanesi:</b> Şehrin tasavvuf tarihini yansıtır.</li>
+<li><b>Aigai Antik Kenti:</b> Antik dönemden kalma önemli bir yerleşimdir.</li>
+<li><b>Kula:</b> Tarihî evleri ve volkanik oluşumlarıyla tanınır.</li>
+</ul>
+
+<h3>Gelenekler ve Kültür</h3>
+
+<h4>Mesir Macunu Festivali</h4>
+
+<p>Manisa'nın en tanınmış geleneklerinden
+biridir. Mesir Macunu Festivali, şehrin
+kültürel mirasının önemli parçalarındandır.</p>
+
+<h4>Manisa Lalesi</h4>
+
+<p>Spil Dağı ile özdeşleşmiş doğal
+değerlerden biridir.</p>
+
+<h4>Yöresel Ürünler</h4>
+
+<p>Sultaniye üzümü, Kırkağaç kavunu,
+Salihli kirazı ve zeytin Manisa'nın
+tanınan tarım ürünlerindendir.</p>
+`;
+
+const manisaQuiz=[
+["Manisa'nın plaka kodu kaçtır?","45"],
+["Lidya Devleti'nin başkenti neresidir?","Sardes"],
+["Manisa hangi bölgemizdedir?","Ege Bölgesi"],
+["Manisa'nın yakınındaki önemli dağ hangisidir?","Spil Dağı"],
+["Manisa'nın meşhur geleneksel ürünü nedir?","Mesir Macunu"],
+["Manisa hangi beyliğin merkezi olmuştur?","Saruhan Beyliği"],
+["İlhan Berk hangi şehirde doğmuştur?","Manisa"],
+["İlhan Berk hangi şiir hareketinin temsilcisidir?","İkinci Yeni"],
+["Manisa'daki önemli antik Lidya başkenti hangisidir?","Sardes"],
+["Manisa'nın önemli akarsuyu hangisidir?","Gediz Nehri"]
+];
+
+
+// 3. ŞEHİR SAYFASINI AÇ
+
+function openCity(city){
+
+selected=city;
+
+document.getElementById("detail").style.display="block";
+document.getElementById("cityName").textContent=
+"📍 "+city+" · "+plateCode(city);
+
+const isManisa=city==="Manisa";
+
+document.getElementById("cityInfo").innerHTML=
+isManisa ? manisaCity :
+"<p>"+city+" şehrinin coğrafyası, tarihi ve kültürel özellikleri hazırlanıyor.</p>";
+
+document.getElementById("poetInfo").innerHTML=
+isManisa ? manisaPoet :
+"<p>"+(poets[city] || "Bu şehirle bağlantılı şair ve edebiyat bilgileri hazırlanıyor.")+"</p>";
+
+document.getElementById("artistInfo").innerHTML=
+isManisa ? manisaArtists :
+"<p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p>";
+
+document.getElementById("historyInfo").innerHTML=
+isManisa ? manisaHistory :
+"<p>Şehrin önemli tarihî olayları ve kültürel mirası hazırlanıyor.</p>";
+
+const quiz=document.getElementById("quizInfo");
+quiz.innerHTML="";
+
+if(isManisa){
+manisaQuiz.forEach((item,index)=>{
+const details=document.createElement("details");
+const summary=document.createElement("summary");
+const answer=document.createElement("div");
+
+summary.textContent=(index+1)+". "+item[0];
+answer.className="quiz-answer";
+answer.textContent="Cevap: "+item[1];
+
+details.appendChild(summary);
+details.appendChild(answer);
+quiz.appendChild(details);
+});
+}else{
+quiz.innerHTML="<p>Bu şehir için bilgi yarışması hazırlanıyor.</p>";
+}
+
 document.getElementById("audioFile").value="";
+document.getElementById("player").pause();
+document.getElementById("player").removeAttribute("src");
 document.getElementById("player").style.display="none";
+
 document.querySelectorAll(".province").forEach(p=>{
 p.classList.toggle("selected",p.dataset.name===city);
 });
-document.getElementById("detail").scrollIntoView({behavior:"smooth"});
-}
 
-function closeCity(){
-document.getElementById("detail").style.display="none";
-}
-
-function showCities(list){
-const area=document.getElementById("cities");
-area.innerHTML="";
-list.forEach(city=>{
-const b=document.createElement("button");
-b.className="city";
-b.textContent="📍 "+city;
-b.onclick=()=>openCity(city);
-area.appendChild(b);
+document.getElementById("detail").scrollIntoView({
+behavior:"smooth"
 });
 }
 
-function filterCities(){
-const q=document.getElementById("search").value.toLocaleLowerCase("tr-TR");
-showCities(provinces.filter((p,i)=>
-p.toLocaleLowerCase("tr-TR").includes(q)||String(i+1).padStart(2,"0")===q
-));
+
+// 4. ŞEHİR SAYFASINI KAPAT
+
+function closeCity(){
+document.getElementById("detail").style.display="none";
+selected=null;
+document.querySelectorAll(".province").forEach(p=>{
+p.classList.remove("selected");
+});
 }
 
+
+// 5. ŞEHİR LİSTESİ
+
+function showCities(list){
+
+const area=document.getElementById("cities");
+area.innerHTML="";
+
+list.forEach(city=>{
+const b=document.createElement("button");
+b.className="city";
+b.textContent="📍 "+city+" · "+plateCode(city);
+b.onclick=()=>openCity(city);
+area.appendChild(b);
+});
+
+}
+
+
+// 6. ŞEHİR ARAMA
+
+function filterCities(){
+
+const q=document.getElementById("search")
+.value.toLocaleLowerCase("tr-TR").trim();
+
+showCities(provinces.filter(city=>
+city.toLocaleLowerCase("tr-TR").includes(q) ||
+plateCode(city)===q ||
+plateCode(city)===q.padStart(2,"0")
+));
+
+}
+
+
+// 7. HARİTA İSİMLERİNİ EŞLEŞTİRME
+
+function normalizeName(name){
+
+return name.toLocaleLowerCase("tr-TR")
+.replace(/ı/g,"i")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]/g,"");
+
+}
+
+
+// 8. TÜRKİYE HARİTASINI YÜKLE
+
 async function loadMap(){
+
 try{
-const url="https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json";
+
+const url=
+"https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json";
+
 const response=await fetch(url);
-if(!response.ok)throw Error("Harita verisi alınamadı");
+
+if(!response.ok){
+throw Error("Harita verisi alınamadı");
+}
+
 const topology=await response.json();
-const object=topology.objects[Object.keys(topology.objects)[0]];
+
+const object=
+topology.objects[Object.keys(topology.objects)[0]];
+
 const geo=topojson.feature(topology,object);
+
 features=geo.features;
 
 const svg=d3.select("#map");
 svg.selectAll("*").remove();
 
-const projection=d3.geoMercator().fitSize([680,410],geo);
+const projection=d3.geoMercator()
+.fitSize([680,410],geo);
+
 const path=d3.geoPath(projection);
 
 const layer=svg.append("g");
-
-function normalizeName(name){
-return name.toLocaleLowerCase("tr-TR")
-.replace(/ı/g,"i")
-.normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"");
-}
 
 layer.selectAll("path")
 .data(features)
@@ -192,9 +696,14 @@ layer.selectAll("path")
 .attr("class","province")
 .attr("d",path)
 .attr("data-name",d=>d.properties.il_adi)
-.on("click",(event,d)=>openCity(d.properties.il_adi))
+.on("click",(event,d)=>{
+openCity(d.properties.il_adi);
+})
 .append("title")
 .text(d=>d.properties.il_adi);
+
+
+// ŞEHİR İSİMLERİ VE PLAKA KODLARI
 
 layer.selectAll("text")
 .data(features)
@@ -207,20 +716,32 @@ layer.selectAll("text")
 .attr("fill","#172d48")
 .attr("pointer-events","none")
 .each(function(d){
+
 const name=d.properties.il_adi;
-const index=provinces.findIndex(p=>normalizeName(p)===normalizeName(name));
-const code=index+1;
+
+const city=provinces.find(p=>
+normalizeName(p)===normalizeName(name)
+);
+
+if(!city)return;
 
 const t=d3.select(this);
+const center=path.centroid(d)[0];
+
 t.append("tspan")
-.attr("x",path.centroid(d)[0])
+.attr("x",center)
 .text(name);
+
 t.append("tspan")
-.attr("x",path.centroid(d)[0])
+.attr("x",center)
 .attr("dy","8")
 .attr("font-size","6")
-.text(String(code).padStart(2,"0"));
+.text(plateCode(city));
+
 });
+
+
+// HARİTADA YAKINLAŞTIRMA
 
 svg.call(
 d3.zoom()
@@ -230,23 +751,44 @@ layer.attr("transform",event.transform);
 })
 );
 
-document.getElementById("status").textContent="81 il haritası yüklendi. Bir il seç!";
+document.getElementById("status").textContent=
+"81 il haritası yüklendi. Bir il seç!";
+
 }catch(error){
-document.getElementById("status").textContent="Harita yüklenemedi. İnternet bağlantını kontrol et; şehir listesi kullanılabilir.";
+
+document.getElementById("status").textContent=
+"Harita yüklenemedi. İnternet bağlantını kontrol et; şehir listesi kullanılabilir.";
+
 console.error(error);
-}
+
 }
 
-document.getElementById("audioFile").addEventListener("change",function(){
+}
+
+
+// 9. SES DOSYASI OYNATICISI
+
+document.getElementById("audioFile")
+.addEventListener("change",function(){
+
 const file=this.files[0];
+
 if(!file)return;
+
 const player=document.getElementById("player");
+
 player.src=URL.createObjectURL(file);
 player.style.display="block";
+
 });
+
+
+// 10. SAYFAYI BAŞLAT
 
 showCities(provinces);
 loadMap();
+
 </script>
+
 </body>
 </html>
