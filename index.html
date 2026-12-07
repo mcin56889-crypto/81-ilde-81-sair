@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -68,9 +67,14 @@ input[type=file]{max-width:100%}
 .book-card{border-left:4px solid var(--gold)}
 .author-card{background:#f7f3eb}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));z-index:8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));z-index:8;flex-wrap:wrap}
 nav button{border:0;background:transparent;color:var(--navy);padding:8px 12px;border-radius:9px;font-size:12px;cursor:pointer}
 nav button:hover{background:#edf1f3}
+#adminPanel label{display:block;margin:13px 0 6px;color:var(--navy);font-size:13px}
+#adminPanel select{display:block;width:100%;max-width:520px;margin:6px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+#adminPanel input[type=text]{display:block;max-width:100%;margin-top:6px}
+#adminPanel textarea{margin-top:6px;min-height:190px;line-height:1.6}
+.admin-status{padding:10px;border-radius:9px;background:#edf1f3;margin-top:10px;min-height:38px}
 @media(min-width:760px){
 main{padding-left:18px;padding-right:18px}
 .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
@@ -82,7 +86,6 @@ main{padding-left:18px;padding-right:18px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="head-inner">
 <div class="brand">Türkiye Kültür Atlası</div>
@@ -135,6 +138,43 @@ main{padding-left:18px;padding-right:18px}
 <div class="actions"><button class="action" id="saveNote">Deftere kaydet</button></div>
 <div id="notesList"></div>
 </section>
+
+<section class="panel" id="adminPanel">
+  <div class="intro-row">
+    <div><div class="eyebrow">Geçici içerik yönetimi</div><h2>81 İl Yönetim Paneli</h2></div>
+    <span class="pill">81 şehir · 5 bölüm</span>
+  </div>
+  <p class="muted">Her şehrin beş bölümünü buradan düzenleyebilirsin. Kayıtlar cihazında saklanır; dışa aktarılan JSON dosyası tüm şehirlerin verilerini tek dosyada toplar.</p>
+  <label for="adminCity"><b>Şehir seç</b></label>
+  <select id="adminCity" class="search"></select>
+  <label for="adminSection"><b>Düzenlenecek bölüm</b></label>
+  <select id="adminSection" class="search">
+    <option value="overview">Genel Bakış</option>
+    <option value="literature">Edebiyat</option>
+    <option value="music">Müzik Kültürü</option>
+    <option value="tales">Halk Anlatıları</option>
+    <option value="quiz">Bilgi Yarışması</option>
+  </select>
+  <label for="adminTitle"><b>İçerik başlığı</b></label>
+  <input id="adminTitle" class="search" type="text" placeholder="Örn. Çukurova'nın edebiyat mirası">
+  <label for="adminBody"><b>İçerik metni</b></label>
+  <textarea id="adminBody" placeholder="Bu şehir ve bölüm için içeriği buraya yaz..."></textarea>
+  <div class="actions">
+    <button class="action" id="adminSave">Kaydet</button>
+    <button class="action secondary" id="adminDelete">Bu özel içeriği sil</button>
+  </div>
+  <div class="section-card">
+    <h3>Tek dosyada veri aktarımı</h3>
+    <p class="muted">81 ilin kayıtlarını JSON dosyası olarak indir. Daha sonra bu dosyayı içe aktararak düzenlemelerine devam edebilirsin.</p>
+    <div class="actions">
+      <button class="action" id="adminExport">↓ Tüm verileri dışa aktar</button>
+    </div>
+    <label for="adminImport"><b>Yedek JSON dosyasını içe aktar</b></label>
+    <input type="file" id="adminImport" accept=".json,application/json">
+    <p class="muted">İçe aktarma mevcut yönetim paneli kayıtlarının yerine dosyadaki kayıtları koyar. Önce dışa aktarma ile yedek alman önerilir.</p>
+    <div id="adminStatus" class="admin-status muted" aria-live="polite">Panel hazır.</div>
+  </div>
+</section>
 </main>
 
 <footer>81 İlde 81 Şair · Türkiye Kültür Atlası<br>İçerikler kaynakları doğrulandıkça genişletilir.</footer>
@@ -143,6 +183,7 @@ main{padding-left:18px;padding-right:18px}
 <button onclick="document.getElementById('mapPanel').scrollIntoView({behavior:'smooth'})">⌖ Harita</button>
 <button onclick="document.getElementById('cities').scrollIntoView({behavior:'smooth'})">Şehirler</button>
 <button onclick="document.getElementById('notebook').scrollIntoView({behavior:'smooth'})">Defterim</button>
+<button onclick="document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})">⚙ Yönetim</button>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Yukarı</button>
 </nav>
 
@@ -331,6 +372,9 @@ activeTab=Number(b.dataset.tab);
 renderDetail();
 }));
 const target=document.getElementById("tabContent");
+const keys=["overview","literature","music","tales","quiz"];
+const custom=adminRenderContent(activeCity,keys[activeTab]);
+if(custom!==null){target.innerHTML=custom;return;}
 if(activeTab===0)target.innerHTML=overview(activeCity,region,d);
 if(activeTab===1)target.innerHTML=literature(activeCity);
 if(activeTab===2)target.innerHTML=music(activeCity,region);
@@ -596,7 +640,141 @@ p.load();
 }
 });
 
+// YÖNETİM PANELİ
+const ADMIN_STORE="81ilYonetimVerileri_v1";
+const adminSectionNames={
+overview:"Genel Bakış",
+literature:"Edebiyat",
+music:"Müzik Kültürü",
+tales:"Halk Anlatıları",
+quiz:"Bilgi Yarışması"
+};
+let adminData={};
+
+try{
+adminData=JSON.parse(localStorage.getItem(ADMIN_STORE)||"{}");
+if(!adminData||typeof adminData!=="object"||Array.isArray(adminData))adminData={};
+}catch(e){adminData={};}
+
+function saveAdminData(){
+try{
+localStorage.setItem(ADMIN_STORE,JSON.stringify(adminData));
+return true;
+}catch(e){
+alert("Kayıt yapılamadı. Tarayıcı depolama alanı dolmuş olabilir.");
+return false;
+}
+}
+
+function adminGetCurrent(){
+const city=document.getElementById("adminCity").value;
+const section=document.getElementById("adminSection").value;
+const item=adminData[city]&&adminData[city][section];
+document.getElementById("adminTitle").value=item?item.title||"":"";
+document.getElementById("adminBody").value=item?item.body||"":"";
+}
+
+function adminRenderContent(city,section){
+const item=adminData[city]&&adminData[city][section];
+if(!item)return null;
+return `<div class="section-card">
+<div class="eyebrow">${esc(adminSectionNames[section])}</div>
+<h3>${esc(item.title||city)}</h3>
+<p style="white-space:pre-wrap;line-height:1.75">${esc(item.body||"")}</p>
+<span class="pill">Yönetim panelinden düzenlendi</span>
+</div>`;
+}
+
+function initAdminPanel(){
+const citySelect=document.getElementById("adminCity");
+citySelect.innerHTML=provinces.map(city=>
+`<option value="${esc(city)}">${esc(city)} · ${plate(city)}</option>`
+).join("");
+
+citySelect.addEventListener("change",adminGetCurrent);
+document.getElementById("adminSection").addEventListener("change",adminGetCurrent);
+
+document.getElementById("adminSave").addEventListener("click",()=>{
+const city=citySelect.value;
+const section=document.getElementById("adminSection").value;
+const title=document.getElementById("adminTitle").value.trim();
+const body=document.getElementById("adminBody").value.trim();
+if(!body){alert("İçerik alanını doldur.");return;}
+if(!adminData[city])adminData[city]={};
+adminData[city][section]={title:title||adminSectionNames[section],body};
+if(saveAdminData()){
+document.getElementById("adminStatus").textContent=city+" · "+adminSectionNames[section]+" kaydedildi.";
+if(activeCity===city)renderDetail();
+}
+});
+
+document.getElementById("adminDelete").addEventListener("click",()=>{
+const city=citySelect.value;
+const section=document.getElementById("adminSection").value;
+if(!adminData[city]||!adminData[city][section]){
+alert("Bu bölüm için özel kayıt bulunmuyor.");return;
+}
+if(!confirm(city+" için "+adminSectionNames[section]+" özel içeriği silinsin mi?"))return;
+delete adminData[city][section];
+if(Object.keys(adminData[city]).length===0)delete adminData[city];
+if(saveAdminData()){
+adminGetCurrent();
+document.getElementById("adminStatus").textContent="Özel içerik silindi; önceki içerik yeniden gösterilecek.";
+if(activeCity===city)renderDetail();
+}
+});
+
+document.getElementById("adminExport").addEventListener("click",()=>{
+const fileData={
+format:"81-ilde-81-sair",
+version:1,
+exportedAt:new Date().toISOString(),
+cities:adminData
+};
+const blob=new Blob([JSON.stringify(fileData,null,2)],{type:"application/json;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download="81-il-verileri.json";
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+document.getElementById("adminStatus").textContent="JSON dosyası indirildi. Kayıtlı özel içerik sayısı: "+Object.values(adminData).reduce((sum,sections)=>sum+Object.keys(sections).length,0);
+});
+
+document.getElementById("adminImport").addEventListener("change",async e=>{
+const file=e.target.files&&e.target.files[0];
+if(!file)return;
+try{
+const imported=JSON.parse(await file.text());
+if(imported.format!=="81-ilde-81-sair"||imported.version!==1||!imported.cities||typeof imported.cities!=="object"||Array.isArray(imported.cities)){
+throw new Error("Dosya biçimi geçerli değil.");
+}
+for(const [city,sections] of Object.entries(imported.cities)){
+if(!provinces.includes(city)||!sections||typeof sections!=="object"||Array.isArray(sections))throw new Error("Geçersiz şehir kaydı: "+city);
+for(const [section,item] of Object.entries(sections)){
+if(!Object.prototype.hasOwnProperty.call(adminSectionNames,section))throw new Error("Tanınmayan bölüm: "+section);
+if(!item||typeof item.title!=="string"||typeof item.body!=="string")throw new Error("İçerik alanlarından biri hatalı.");
+}
+}
+if(!confirm("Mevcut panel kayıtları bu dosyadaki kayıtlarla değiştirilsin mi? Önce mevcut verileri dışa aktardığından emin ol."))return;
+adminData=imported.cities;
+if(saveAdminData()){
+adminGetCurrent();
+document.getElementById("adminStatus").textContent="Dosya başarıyla içe aktarıldı.";
+if(activeCity)renderDetail();
+}
+}catch(error){
+alert("Dosya içe aktarılamadı: "+error.message);
+}
+e.target.value="";
+});
+adminGetCurrent();
+}
+
 renderNotes();
+initAdminPanel();
 loadMap();
 </script>
 </body>
