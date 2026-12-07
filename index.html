@@ -93,7 +93,22 @@ selected=city;
 document.getElementById("detail").style.display="block";
 document.getElementById("cityName").textContent="📍 "+city;
 document.getElementById("cityInfo").textContent = city === "Manisa" ? "Manisa, Ege Bölgesi'nde Spil Dağı ile Gediz Nehri arasında yer alır. Tarihi MÖ 3000'lere kadar uzanır. Tarım, sanayi ve ticaret açısından gelişmiştir." : city + " şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
-document.getElementById("poetInfo").textContent = city === "Manisa" ? "İlhan Berk (1918-2008): İkinci Yeni şiirinin önemli isimlerindendir. Birrî Mehmet Dede: Divan ve Bülbüliye eserleriyle tanınır. Yusuf Atılgan: Aylak Adam ve Anayurt Oteli romanlarının yazarıdır." : (poets[city] || "Bu şehirle bağlantılı şair ve destan bilgileri hazırlanıyor.");
+  document.getElementById("poetInfo").innerHTML = city === "Manisa" ? `
+<h3>İlhan Berk (1918–2008)</h3>
+
+<h4>Hayatı</h4>
+<p>18 Kasım 1918'de Manisa'da doğmuştur. Türk şiirinin önemli isimlerinden biridir. İkinci Yeni şiir hareketinin temsilcileri arasında yer alır. Şiirlerinde dil, kent, doğa, tarih ve insan temalarını işlemiştir.</p>
+
+<h4>Önemli Eserleri</h4>
+<p>Güneşi Yakanların Selamı, İstanbul, Galata, Deniz Eskisi.</p>
+
+<h4>Şiiri</h4>
+<p><b>Üç Kez Seni Seviyorum Diye Uyandım</b></p>
+<p>İlhan Berk'in şiirini burada tanıtacağız. Şiirin konusu ve edebî özellikleri hakkında bilgi verilecek.</p>
+
+<h4>Şiirin Tam Metni</h4>
+<p id="poemText">Hak sahibinden gerekli izin alındığında şiirin tam metni burada yayımlanacak.</p>
+` : (poets[city] || "Bu şehirle bağlantılı şair bilgileri hazırlanıyor.");
 document.getElementById("artistInfo").textContent = city === "Manisa" ? "Haydar Bayçın, Manisa türkülerini derleyip notaya aktaran müzik öğretmeni ve folklor araştırmacısıdır. Manisa'nın güçlü bir halk müziği geleneği vardır." : "Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.";
 document.getElementById("historyInfo").textContent = city === "Manisa" ? "Sardes, Lidya Devleti'nin başkentiydi. Manisa, Saruhan Beyliği'ne başkentlik yaptı ve Osmanlı döneminde şehzadelerin yetiştiği önemli bir sancak oldu. Mesir Macunu Festivali de şehrin önemli geleneklerindendir." : "Şehrin önemli tarihî olayları burada tanıtılacak.";
 document.getElementById("audioFile").value="";
