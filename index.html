@@ -1,111 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>81 İlde 81 Şair</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f1e8;color:#172d48;font-family:Arial,sans-serif}
-header{background:#172d48;color:white;padding:27px 20px;text-align:center}
-header h1{margin:0;font-size:27px}
+header{background:#172d48;color:white;text-align:center;padding:25px 12px}
+header h1{margin:8px 0;font-size:27px}
 header p{color:#d9cba9;font-size:13px}
-main{max-width:850px;margin:auto;padding:18px}
-h2{font-size:20px}
+main{max-width:950px;margin:auto;padding:18px}
 input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.city{background:white;border:1px solid #e7e0d3;border-radius:10px;padding:13px 5px;color:#172d48;font-size:13px;font-weight:bold;cursor:pointer}
-.city:active,.city:hover{background:#e9dfc9}
-#detail{display:none;background:white;border-radius:16px;padding:20px;margin-top:20px}
-button.action{background:#172d48;color:white;border:0;border-radius:10px;padding:12px;margin:5px 0;cursor:pointer}
-.section{background:white;padding:14px;border-radius:12px;margin:12px 0}
-footer{text-align:center;color:#777;padding:25px;font-size:12px}
+.mapbox{background:white;border-radius:18px;padding:10px;margin:15px 0;box-shadow:0 3px 14px #172d4810}
+#map{width:100%;height:auto;display:block}
+.province{fill:#d9cba9;stroke:#fff;stroke-width:.8;cursor:pointer;transition:fill .2s}
+.province:hover{fill:#d49a56}
+.province.selected{fill:#b77b38}
+#status{text-align:center;color:#777;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.city{background:white;border:1px solid #e7e0d3;border-radius:10px;padding:12px 3px;color:#172d48;font-weight:bold;cursor:pointer}
+#detail{display:none;background:white;border-radius:16px;padding:18px;margin-top:18px}
+.section{background:#f8f6f0;padding:13px;border-radius:12px;margin:12px 0}
+.action{background:#172d48;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
+footer{text-align:center;color:#777;padding:25px;font-size:11px}
+@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<p>TÜRKİYE KÜLTÜR ATLASI</p>
+<div>🇹🇷 TÜRKİYE KÜLTÜR ATLASI</div>
 <h1>81 İlde 81 Şair</h1>
-<p>81 şehir, binlerce hikâye, keşfedilecek bir kültür.</p>
+<p>Şehirleri keşfet, kültürü dinle, tarihi öğren.</p>
 </header>
 
 <main>
-<h2>🇹🇷 Türkiye'yi keşfet</h2>
-<p>Bir şehir seçerek kültür yolculuğuna başla.</p>
+<h2>🗺️ Türkiye haritası</h2>
+<p>İstediğin ilin üzerine dokun.</p>
+<input id="search" placeholder="Şehir veya plaka kodu ara..." oninput="filterCities()">
 
-<input id="search" placeholder="Şehir ara..." oninput="filterCities()">
+<div class="mapbox">
+<svg id="map" viewBox="0 0 700 430" role="img" aria-label="Türkiye 81 il haritası">
+<text x="350" y="200" text-anchor="middle" fill="#172d48">Türkiye haritası yükleniyor...</text>
+</svg>
+<div id="status">Harita yükleniyor...</div>
+</div>
 
+<h2>81 il</h2>
 <div id="cities" class="grid"></div>
 
 <div id="detail">
-<button class="action" onclick="closeCity()">← Şehirlere dön</button>
+<button class="action" onclick="closeCity()">← Geri dön</button>
 <h2 id="cityName"></h2>
-
-<div class="section">
-<h3>📍 Şehir hakkında</h3>
-<p id="cityInfo">Şehir bilgileri hazırlanıyor.</p>
-</div>
-
-<div class="section">
-<h3>📚 Şair ve destan</h3>
-<p id="poetInfo">Bu şehirle bağlantılı edebî isimler ve eserler eklenecek.</p>
-</div>
-
-<div class="section">
-<h3>🎨 Sanatçılar ve müzisyenler</h3>
-<p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p>
-</div>
-
-<div class="section">
-<h3>🏛️ Tarihî olaylar</h3>
-<p>Şehrin önemli tarihî olayları burada yer alacak.</p>
-</div>
-
+<div class="section"><h3>📍 Şehir hakkında</h3><p id="cityInfo"></p></div>
+<div class="section"><h3>📚 Şair ve destan</h3><p id="poetInfo"></p></div>
+<div class="section"><h3>🎨 Sanatçılar ve müzisyenler</h3><p>Şehrin sanatçıları ve müzik kültürü burada tanıtılacak.</p></div>
+<div class="section"><h3>🏛️ Tarihî olaylar</h3><p>Şehrin önemli tarihî olayları burada tanıtılacak.</p></div>
 <div class="section">
 <h3>🎙️ Kendi sesinle anlat</h3>
-<p>Ses kaydını seç ve dinle.</p>
+<p>Ses kaydını cihazından seçip dinleyebilirsin.</p>
 <input type="file" id="audioFile" accept="audio/*">
 <audio id="player" controls style="width:100%;display:none"></audio>
 </div>
-
-<div class="section">
-<h3>🧠 Şehir bilgi yarışması</h3>
-<p>Bu şehre özel sorular yakında eklenecek.</p>
-</div>
+<div class="section"><h3>🧠 Şehir bilgi yarışması</h3><p>Şehre özel sorular hazırlanacak.</p></div>
 </div>
 </main>
 
-<footer>81 İlde 81 Şair · Türkiye Kültür Atlası</footer>
+<footer>
+81 İlde 81 Şair · Türkiye Kültür Atlası<br>
+İl sınırları: © OpenStreetMap katkıcıları · ODbL 1.0
+</footer>
 
 <script>
-const provinces = [
-"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya",
-"Ankara","Antalya","Artvin","Aydın","Balıkesir",
-"Bilecik","Bingöl","Bitlis","Bolu","Burdur",
-"Bursa","Çanakkale","Çankırı","Çorum","Denizli",
-"Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum",
-"Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
-"Hatay","Isparta","Mersin","İstanbul","İzmir",
-"Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
-"Kocaeli","Konya","Kütahya","Malatya","Manisa",
-"Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
-"Niğde","Ordu","Rize","Sakarya","Samsun",
-"Siirt","Sinop","Sivas","Tekirdağ","Tokat",
-"Trabzon","Tunceli","Şanlıurfa","Uşak","Van",
-"Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
-"Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
-"Iğdır","Yalova","Karabük","Kilis","Osmaniye",
-"Düzce"
+const provinces=[
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
 ];
 
-const poets = {
-"Adana":"Karacaoğlan – Türk halk şiirinin önemli ozanlarından.",
-"Eskişehir":"Yunus Emre – Türk tasavvuf edebiyatının önemli temsilcisi. Eskişehir'in Mihalıççık ilçesindeki Sarıköy ile ilişkilendirilir.",
+const poets={
+"Eskişehir":"Yunus Emre – Türk tasavvuf edebiyatının önemli temsilcisi. Mihalıççık ilçesindeki Sarıköy ile ilişkilendirilir.",
 "Kayseri":"Dadaloğlu – Avşar Türkmenlerinin yaşamını şiirlerine taşıyan halk ozanı.",
-"Bayburt":"Dede Korkut – Türk destan ve anlatı geleneğinin önemli isimlerinden."
+"Bayburt":"Dede Korkut – Türk destan ve anlatı geleneğinin önemli ismi.",
+"Adana":"Karacaoğlan – Türk halk şiirinin önemli ozanlarından."
 };
+
+let selected=null;
+let features=[];
+
+function openCity(city){
+selected=city;
+document.getElementById("detail").style.display="block";
+document.getElementById("cityName").textContent="📍 "+city;
+document.getElementById("cityInfo").textContent=city+" şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
+document.getElementById("poetInfo").textContent=poets[city]||"Bu şehirle bağlantılı şair ve destan bilgileri hazırlanıyor.";
+document.getElementById("audioFile").value="";
+document.getElementById("player").style.display="none";
+document.querySelectorAll(".province").forEach(p=>{
+p.classList.toggle("selected",p.dataset.name===city);
+});
+document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+
+function closeCity(){
+document.getElementById("detail").style.display="none";
+}
 
 function showCities(list){
 const area=document.getElementById("cities");
@@ -120,27 +119,39 @@ area.appendChild(b);
 }
 
 function filterCities(){
-const q=document.getElementById("search").value
-.toLocaleLowerCase("tr-TR");
-showCities(provinces.filter(p=>
-p.toLocaleLowerCase("tr-TR").includes(q)));
+const q=document.getElementById("search").value.toLocaleLowerCase("tr-TR");
+showCities(provinces.filter((p,i)=>
+p.toLocaleLowerCase("tr-TR").includes(q)||String(i+1).padStart(2,"0")===q
+));
 }
 
-function openCity(city){
-document.getElementById("detail").style.display="block";
-document.getElementById("cityName").textContent="📍 "+city;
-document.getElementById("cityInfo").textContent=
-city+" şehrinin tarihi, coğrafyası ve kültürel özellikleri burada tanıtılacak.";
-document.getElementById("poetInfo").textContent=
-poets[city] || "Bu şehir için şair ve destan araştırması hazırlanıyor.";
-document.getElementById("audioFile").value="";
-document.getElementById("player").style.display="none";
-document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+async function loadMap(){
+try{
+const url="https://cdn.jsdelivr.net/gh/topografya/veri@latest/sinirlar/il-sade.topo.json";
+const response=await fetch(url);
+if(!response.ok)throw Error("Harita verisi alınamadı");
+const topology=await response.json();
+const object=topology.objects[Object.keys(topology.objects)[0]];
+const geo=topojson.feature(topology,object);
+features=geo.features;
+const svg=d3.select("#map");
+svg.selectAll("*").remove();
+const projection=d3.geoMercator().fitSize([680,410],geo);
+const path=d3.geoPath(projection);
+svg.selectAll("path")
+.data(features)
+.join("path")
+.attr("class","province")
+.attr("d",path)
+.attr("data-name",d=>d.properties.il_adi)
+.on("click",(event,d)=>openCity(d.properties.il_adi))
+.append("title")
+.text(d=>d.properties.il_adi);
+document.getElementById("status").textContent="81 il haritası yüklendi. Bir il seç!";
+}catch(error){
+document.getElementById("status").textContent="Harita yüklenemedi. İnternet bağlantını kontrol et; şehir listesi kullanılabilir.";
+console.error(error);
 }
-
-function closeCity(){
-document.getElementById("detail").style.display="none";
-document.getElementById("search").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("audioFile").addEventListener("change",function(){
@@ -152,6 +163,7 @@ player.style.display="block";
 });
 
 showCities(provinces);
+loadMap();
 </script>
 </body>
 </html>
