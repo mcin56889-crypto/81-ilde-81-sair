@@ -367,12 +367,15 @@ header{padding:23px 16px}
 <main>
 
 <section class="hero">
-<div class="panel">
-<div class="eyebrow">Kültür atlasına hoş geldin</div>
-<h2>Türkiye'yi şehirlerin hikâyeleriyle keşfet.</h2>
-<p>Her şehir; coğrafyası, tarihi, edebiyatı, müziği ve sözlü kültürüyle ayrı bir dünyadır. Haritadan bir şehir seç, keşfetmeye başla. İçerikler kaynak gösterilerek ve doğrulanarak hazırlanır.</p>
-<p class="muted">İlk şehir dosyası Adana ile açılıyor. Diğer şehirlerin içerikleri doğrulama sürecinden geçtikçe sırayla eklenecek.</p>
-</div>
+
+<section class="hero">
+  <div class="panel">
+    <div class="eyebrow">Türkiye'nin dijital kültür ve coğrafya atlası</div>
+    <h2>Bir ülke, 81 şehir, binlerce hikâye.</h2>
+    <p>Türkiye'yi yalnızca haritada değil; şehirlerin hafızasında, yetiştirdiği şairlerde, ezgilerinde, tarihî mirasında ve kuşaktan kuşağa aktarılan anlatılarında keşfet.</p>
+    <p class="muted">Haritadan bir şehir seç; coğrafyasını tanı, tarihine yolculuk yap, edebiyatını ve müziğini keşfet, kültürel mirasını öğren. Her şehir dosyası güvenilir kaynaklarla desteklenerek hazırlanır.</p>
+  </div>
+</section>
 
 <div class="panel">
 <div class="eyebrow">Keşif istatistiklerin</div>
@@ -600,8 +603,208 @@ sources:`
 `
 };
 
-const cityData={Adana:adana};
+/* ERZURUM DOSYASI */
+const erzurum={
+intro:"Doğu Anadolu'nun yüksek platosunda yer alan Erzurum; tarihî medreseleri, Millî Mücadele'deki önemli rolü, halk ozanları ve köklü bar geleneğiyle Anadolu kültürünün önemli merkezlerinden biridir.",
 
+overview:`
+<h3>Şehre genel bakış</h3>
+<p>Erzurum, Doğu Anadolu Bölgesi'nin kuzeydoğusunda yer alır. Yüksek rakımlı bir plato üzerinde gelişen şehir, tarih boyunca Anadolu ile Kafkasya ve İran yönündeki yollar arasında önemli bir geçiş noktası olmuştur.</p>
+<p>Erzurum'un kültürel kimliğinde tarihî yapılar, halk müziği, âşıklık geleneği, yöresel yemekler ve kış yaşamı önemli yer tutar.</p>
+<div class="fact"><strong>Şehir kimliği:</strong> Erzurum denildiğinde akla gelen başlıca değerler Palandöken, Çifte Minareli Medrese, Erzurum Kongresi, Nef'î, Erzurumlu Emrah ve bar oyunlarıdır.</div>
+<h3>Temel bilgiler</h3>
+<ul>
+<li>Plaka kodu: 25</li>
+<li>Bölge: Doğu Anadolu Bölgesi</li>
+<li>Yüzölçümü: 25.066 km²</li>
+<li>Öne çıkan doğal alanlar: Palandöken, Tortum Şelalesi ve Narman Peribacaları</li>
+</ul>
+`,
+
+geography:`
+<h3>Konum ve komşular</h3>
+<p>Erzurum, Doğu Anadolu Bölgesi'nin kuzeydoğusunda bulunur. Çevresinde Artvin, Rize, Bayburt, Erzincan, Bingöl, Muş, Ağrı ve Kars illeri yer alır.</p>
+<h3>Dağlar ve yükselti</h3>
+<p>Şehir, yüksek bir plato üzerinde kurulmuştur. Palandöken Dağları, Erzurum şehir merkezinin güneyinde yükselir. Yüksek dağlar ve geniş ovalar, ilin doğal görünümünü belirleyen temel unsurlardandır.</p>
+<h3>Akarsular ve ovalar</h3>
+<p>Erzurum Ovası, şehrin yerleşim ve tarım hayatında önemli bir yere sahiptir. Karasu Nehri, Fırat Nehri sisteminin önemli kollarından biridir ve Erzurum çevresinden geçer.</p>
+<h3>Doğal güzellikler</h3>
+<ul>
+<li><strong>Palandöken Dağları:</strong> Kış sporları ve dağ turizmiyle tanınır.</li>
+<li><strong>Tortum Şelalesi:</strong> Uzundere ilçesi yakınlarında bulunan önemli doğal güzelliklerden biridir.</li>
+<li><strong>Narman Peribacaları:</strong> Kırmızı renkli kaya oluşumlarıyla dikkat çeker.</li>
+<li><strong>Oltu Gökkuşağı Tepeleri:</strong> Farklı renklerdeki jeolojik oluşumlarıyla bilinir.</li>
+<li><strong>İspir Yedigöller:</strong> Dağlık doğal çevresi ve gölleriyle öne çıkar.</li>
+</ul>
+<h3>İklim ve bitki örtüsü</h3>
+<p>Erzurum'da karasal iklim özellikleri görülür. Kış mevsimi uzun ve soğuk, yaz mevsimi ise genellikle kısa ve ılımandır. Yüksek rakım ve sıcaklık farklılıkları günlük yaşamı, tarımı ve ulaşımı etkiler.</p>
+<div class="fact">Coğrafya notu: Erzurum'un yüksek rakımı, kışların sert geçmesinde ve Palandöken'in kış turizmi açısından önem kazanmasında etkili olan faktörlerden biridir.</div>
+`,
+
+history:`
+<h3>Eski çağlardan günümüze Erzurum</h3>
+<p>Erzurum ve çevresi, tarih boyunca farklı medeniyetlerin yerleştiği önemli bir coğrafya olmuştur. Bölgenin ulaşım yolları üzerindeki konumu, su kaynakları ve tarıma elverişli ovaları tarih boyunca yerleşimi desteklemiştir.</p>
+<h3>Selçuklu ve İlhanlı izleri</h3>
+<p>Erzurum'un mimari mirasında Saltuklu, Selçuklu ve İlhanlı dönemlerinin izleri görülür. Çifte Minareli Medrese, Yakutiye Medresesi ve Üç Kümbetler şehrin tarihî kimliğini yansıtan önemli eserlerdir.</p>
+<h3>Çifte Minareli Medrese</h3>
+<p>Erzurum'un en tanınmış tarihî yapılarından biridir. Taş işçiliği, süslemeleri ve iki minaresiyle dikkat çeker. Yapının 13. yüzyılın sonlarında inşa edildiği kabul edilmektedir.</p>
+<h3>Yakutiye Medresesi</h3>
+<p>İlhanlı hükümdarı Sultan Olcayto döneminde, 1310 yılında yaptırılmıştır. Günümüzde Türk İslam Eserleri ve Etnografya Müzesi olarak kullanılmaktadır.</p>
+<h3>Erzurum Kongresi</h3>
+<p>23 Temmuz 1919'da başlayan Erzurum Kongresi, Millî Mücadele tarihinin önemli dönüm noktalarından biridir. Kongrede millî irade, vatanın bütünlüğü ve bağımsızlık konuları üzerinde durulmuştur. Mustafa Kemal Paşa da kongre çalışmalarında önemli rol üstlenmiştir.</p>
+<h3>Aziziye Tabyaları ve Nene Hatun</h3>
+<p>1877-1878 Osmanlı-Rus Savaşı sırasında Erzurum'un savunmasında tabyalar önemli rol oynamıştır. Aziziye Tabyaları, Nene Hatun'un halk hafızasında yer eden mücadelesiyle birlikte anılır.</p>
+<div class="fact">Tarihî not: Erzurum Kongresi'nin önemi yalnızca bölgesel kararlar alınmasından değil, Millî Mücadele'nin örgütlenmesine katkı sağlamasından kaynaklanır.</div>
+`,
+
+
+literature:`
+<h3>Nef'î – Hiciv ustası</h3>
+<p>Asıl adı Ömer olan Nef'î, Erzurum'un Pasinler (Hasankale) ilçesinde doğmuştur. 17. yüzyıl Divan edebiyatının önemli şairlerinden biridir. Güçlü söyleyişi, sanatlı dili ve cesur hicivleriyle tanınır.</p>
+
+<div class="fact">
+<strong>Sihâm-ı Kazâ:</strong> Nef'î'nin hicivlerini bir araya getiren eseridir. Şair, bu eserinde dönemindeki kişileri ve olayları keskin, alaycı bir dille ele alır.
+</div>
+
+<div class="fact">
+<strong>Türkçe Divan:</strong> Kaside ve gazellerinden oluşur. Nef'î'nin güçlü şiir dilini, sanat anlayışını ve özellikle övgü şiirlerindeki ustalığını yansıtır.
+</div>
+
+<div class="fact">
+<strong>Farsça Divan:</strong> Şairin Farsça şiirlerini içerir. Nef'î'nin yalnızca Türkçe değil, Farsça şiirde de yetkin olduğunu gösterir.
+</div>
+
+<h3>Erzurumlu Emrah – Halk şiirinin güçlü sesi</h3>
+<p>19. yüzyılın önemli saz şairlerinden Erzurumlu Emrah, aşk, ayrılık, gurbet ve tasavvuf konularındaki şiirleriyle tanınır. Halk şiiri geleneğinin yanında Divan şiirinin özelliklerinden de yararlanmıştır.</p>
+
+<div class="fact">
+<strong>Divan:</strong> Erzurumlu Emrah'a ait şiirlerin toplandığı divan nüshaları bulunmaktadır. Şiirlerinde aşk, insanın iç dünyası, ayrılık ve tasavvuf öne çıkar.
+</div>
+
+<div class="fact">
+<strong>Koşmaları:</strong> Halk şiiri geleneği içinde değerlendirilir. Sade ve duygulu anlatımıyla sevgi, özlem ve gurbet gibi konuları işler.
+</div>
+
+<div class="fact">
+<strong>Semaileri:</strong> Halk şiirinin ezgiyle söylenen biçimleri arasında yer alır. Emrah'ın şiirlerinde lirizm ve içtenlik dikkat çeker.
+</div>
+
+<h3>Erzurumlu İbrahim Hakkı – Bilim ve tasavvuf insanı</h3>
+<p>1703 yılında Erzurum'un Hasankale (Pasinler) ilçesinde doğmuştur. Âlim, mutasavvıf ve şair kimliğiyle tanınır. Dinî ve tasavvufî düşünceleri, dönemin bilimsel bilgileriyle birlikte ele almıştır.</p>
+
+<div class="fact">
+<strong>Marifetnâme:</strong> En tanınmış eseridir. Astronomi, matematik, coğrafya, insan ve tasavvuf gibi farklı konuları bir araya getirir. Döneminin bilgi birikimini geniş bir çerçevede sunar.
+</div>
+
+<div class="fact">
+<strong>Divan:</strong> Şairin şiirlerini bir araya getirir. Dinî ve tasavvufî düşünceler, insanın manevi gelişimi ve Allah sevgisi eserlerinde önemli yer tutar.
+</div>
+
+<div class="fact">
+<strong>İlahiname:</strong> İlahi ve dinî-tasavvufî şiirlerinden oluşan eserleri arasında anılır. İnanç, ahlak ve manevi hayat konularını işler.
+</div>
+
+<h3>Erzurum'un edebiyat mirası</h3>
+<p>Erzurum'un edebî kimliği farklı geleneklerin birleşmesiyle oluşmuştur. Nef'î Divan edebiyatındaki hiciv ve kaside ustalığını, Erzurumlu Emrah halk şiirinin duygusal anlatımını, Erzurumlu İbrahim Hakkı ise bilimsel ve tasavvufî düşünceyi temsil eder.</p>
+
+<div class="fact">
+<strong>Üç farklı edebî dünya:</strong> Nef'î'nin hicvi, Erzurumlu Emrah'ın halk şiiri ve İbrahim Hakkı'nın tasavvufî düşüncesi, Erzurum'un zengin kültürel hafızasını gösterir.
+</div>
+`,
+
+
+
+music:`
+<h3>Erzurum'un müzik kültürü</h3>
+<p>Erzurum'un müzik hayatında halk şiiri, âşıklık geleneği ve yöresel oyun havaları önemli yer tutar. Müzik, düğünlerden toplu kutlamalara kadar farklı sosyal ortamlarda kültürel aktarımın bir aracı olmuştur.</p>
+<h3>Erzurum barları</h3>
+<p>Bar, Erzurum ve çevresinin en tanınmış geleneksel halk oyunları arasındadır. Genellikle toplu hâlde oynanır. Oyuncuların birlikte hareket etmesi, ritim ve uyum bu oyunların temel özelliklerindendir.</p>
+<h3>Geleneksel çalgılar</h3>
+<p>Davul ve zurna, yöresel halk oyunlarının icrasında kullanılan geleneksel çalgılardandır. Yöresel ezgiler, oyunların ritmini ve atmosferini oluşturur.</p>
+<h3>Âşıklık geleneği</h3>
+<p>Erzurum, saz eşliğinde şiir söyleyen âşıkların yetiştiği önemli kültür merkezlerinden biridir. Âşıklar; aşk, gurbet, toplumsal olaylar ve tasavvuf gibi konuları şiir ve ezgiyle aktarırlar.</p>
+<h3>Ses arşivi ilkesi</h3>
+<p>Bu bölümde yayımlanacak ses kayıtlarında kayıt sahibinin izni, eserlerin telif durumu ve kullanım koşulları kontrol edilecektir. İzni doğrulanmamış kayıtlar yayımlanmayacaktır.</p>
+`,
+
+folklore:`
+<h3>Bar geleneği</h3>
+<p>Erzurum barları yalnızca bir dans biçimi değildir; toplu hareket, dayanışma ve yöresel kimliğin aktarılmasını sağlayan kültürel bir gelenektir. Oyunların adları, figürleri ve müzikleri yöresel hafızanın parçalarıdır.</p>
+<h3>Âşıklık ve sözlü anlatım</h3>
+<p>Erzurum'da âşıklar, şiirlerini saz eşliğinde söyleyerek halkın duygu ve düşüncelerini dile getirmiştir. Bu gelenek, yazılı kaynakların yanında sözlü kültürün de korunmasını sağlar.</p>
+<h3>Cirit</h3>
+<p>Atlı cirit, Erzurum'da yaşatılan geleneksel spor ve gösteri kültürünün önemli örneklerindendir. Atlı oyuncuların takım hâlinde gerçekleştirdiği bu gelenek, tarihî atlı spor kültürüyle ilişkilidir.</p>
+<h3>Nene Hatun'un halk hafızasındaki yeri</h3>
+<p>Nene Hatun, Aziziye Tabyaları'nın savunulmasıyla ilgili tarihî hafızada önemli bir yere sahiptir. Onun adı Erzurum'da cesaret ve dayanışma anlatılarıyla birlikte anılır.</p>
+<h3>Yöresel mutfak</h3>
+<ul>
+<li><strong>Cağ kebabı:</strong> Erzurum'la özdeşleşmiş geleneksel et yemeklerinden biridir.</li>
+<li><strong>Kadayıf dolması:</strong> Şehrin tanınan tatlıları arasındadır.</li>
+<li><strong>Su böreği:</strong> Erzurum mutfak kültüründe önemli yere sahip yemeklerdendir.</li>
+</ul>
+<div class="fact">Kültür notu: Halk anlatıları ve gelenekler, toplumsal hafızayı yansıtır. Bir anlatının efsane mi, tarihî olay mı olduğu kaynaklara göre ayrıca değerlendirilmelidir.</div>
+`,
+
+quiz:`
+<h3>Erzurum bilgi yarışması</h3>
+<p>Beş soruyu yanıtla. En az üç doğru cevap verdiğinde Erzurum'un yarışma aşamasını tamamlayacaksın.</p>
+<form id="quizForm">
+<div class="quizq">
+<strong>1. Erzurum'un plaka kodu kaçtır?</strong>
+<label><input type="radio" name="q1" value="a"> A) 23</label>
+<label><input type="radio" name="q1" value="b"> B) 24</label>
+<label><input type="radio" name="q1" value="c"> C) 25</label>
+</div>
+<div class="quizq">
+<strong>2. Nef'î hangi ilçede doğmuştur?</strong>
+<label><input type="radio" name="q2" value="a"> A) Oltu</label>
+<label><input type="radio" name="q2" value="b"> B) Pasinler</label>
+<label><input type="radio" name="q2" value="c"> C) Tortum</label>
+</div>
+<div class="quizq">
+<strong>3. Erzurum Kongresi hangi tarihte başlamıştır?</strong>
+<label><input type="radio" name="q3" value="a"> A) 19 Mayıs 1919</label>
+<label><input type="radio" name="q3" value="b"> B) 23 Temmuz 1919</label>
+<label><input type="radio" name="q3" value="c"> C) 29 Ekim 1923</label>
+</div>
+<div class="quizq">
+<strong>4. Yakutiye Medresesi hangi yılda yaptırılmıştır?</strong>
+<label><input type="radio" name="q4" value="a"> A) 1071</label>
+<label><input type="radio" name="q4" value="b"> B) 1243</label>
+<label><input type="radio" name="q4" value="c"> C) 1310</label>
+</div>
+<div class="quizq">
+<strong>5. Erzurum'un geleneksel toplu halk oyunları hangi adla bilinir?</strong>
+<label><input type="radio" name="q5" value="a"> A) Zeybek</label>
+<label><input type="radio" name="q5" value="b"> B) Bar</label>
+<label><input type="radio" name="q5" value="c"> C) Horon</label>
+</div>
+<button type="submit">Yanıtlarımı kontrol et</button>
+<div class="result" id="quizResult"></div>
+</form>
+`,
+
+sources:`
+<h3>Kaynaklar ve doğrulama notları</h3>
+<ul class="source-list">
+<li><a href="https://erzurum.ktb.gov.tr/" target="_blank" rel="noopener">Erzurum İl Kültür ve Turizm Müdürlüğü – Genel bilgiler ve coğrafya</a></li>
+<li><a href="https://erzurum.ktb.gov.tr/TR-56082/medreseler.html" target="_blank" rel="noopener">Erzurum İl Kültür ve Turizm Müdürlüğü – Medreseler</a></li>
+<li><a href="https://erzurum.ktb.gov.tr/TR-56073/turbeler-ve-kumbetler.html" target="_blank" rel="noopener">Erzurum İl Kültür ve Turizm Müdürlüğü – Türbeler ve Kümbetler</a></li>
+<li><a href="https://erzurum.ktb.gov.tr/TR-178899/erzurum-barlari.html" target="_blank" rel="noopener">Erzurum İl Kültür ve Turizm Müdürlüğü – Erzurum Barları</a></li>
+<li><a href="https://erzurum.ktb.gov.tr/TR-279608/gezi-guzergahlarimiz.html" target="_blank" rel="noopener">Erzurum İl Kültür ve Turizm Müdürlüğü – Gezi güzergâhları</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/nefi" target="_blank" rel="noopener">TDV İslâm Ansiklopedisi – Nef'î</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/erzurumlu-emrah" target="_blank" rel="noopener">TDV İslâm Ansiklopedisi – Erzurumlu Emrah</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/erzurumlu-ibrahim-hakki" target="_blank" rel="noopener">TDV İslâm Ansiklopedisi – Erzurumlu İbrahim Hakkı</a></li>
+</ul>
+<p class="muted">Biyografilerde kesin olmayan doğum tarihleri ve tartışmalı bilgiler kesin gerçek gibi sunulmamıştır. İçerikler yeni kaynaklarla geliştirilebilir.</p>
+`
+};
+
+const cityData={
+Adana:adana,
+Erzurum:erzurum
+};
+  
 const tabDefs=[
 ["overview","Genel bakış"],
 ["geography","Coğrafya"],
@@ -780,14 +983,25 @@ document.getElementById("citySearch").addEventListener("input",e=>{
 renderCityList(e.target.value);
 });
 
+
 function markStageVisited(tab){
 const key={
 history:"history",
 literature:"literature",
 folklore:"folklore",
-music:"music",
-quiz:"quiz"
+music:"music"
 }[tab];
+
+if(!key)return;
+
+userData.progress[currentCity]??={};
+
+if(!userData.progress[currentCity][key]){
+userData.progress[currentCity][key]=true;
+save();
+}
+}
+
 
 if(!key)return;
 
