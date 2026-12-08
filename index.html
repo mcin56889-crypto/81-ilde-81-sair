@@ -125,7 +125,6 @@ footer{margin-top:40px;background:var(--navy);color:#dce5ec;padding:25px 18px;te
 </main>
 <footer id="hakkinda">81 İlde 81 Şair · Türkiye'nin Dijital Kültür ve Coğrafya Atlası<br>Bilgi notları kaynaklarla desteklenir. Şiir ve ses kayıtlarında telif ve izin koşulları gözetilir.</footer>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
 const provinces=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
 const regions={Adana:"Akdeniz",Adıyaman:"Güneydoğu Anadolu",Afyonkarahisar:"Ege",Ağrı:"Doğu Anadolu",Amasya:"Karadeniz",Ankara:"İç Anadolu",Antalya:"Akdeniz",Artvin:"Karadeniz",Aydın:"Ege",Balıkesir:"Marmara",Bilecik:"Marmara",Bingöl:"Doğu Anadolu",Bitlis:"Doğu Anadolu",Bolu:"Karadeniz",Burdur:"Akdeniz",Bursa:"Marmara",Çanakkale:"Marmara",Çankırı:"İç Anadolu",Çorum:"Karadeniz",Denizli:"Ege",Diyarbakır:"Güneydoğu Anadolu",Edirne:"Marmara",Elazığ:"Doğu Anadolu",Erzincan:"Doğu Anadolu",Erzurum:"Doğu Anadolu",Eskişehir:"İç Anadolu",Gaziantep:"Güneydoğu Anadolu",Giresun:"Karadeniz",Gümüşhane:"Karadeniz",Hakkâri:"Doğu Anadolu",Hatay:"Akdeniz",Isparta:"Akdeniz",Mersin:"Akdeniz",İstanbul:"Marmara",İzmir:"Ege",Kars:"Doğu Anadolu",Kastamonu:"Karadeniz",Kayseri:"İç Anadolu",Kırklareli:"Marmara",Kırşehir:"İç Anadolu",Kocaeli:"Marmara",Konya:"İç Anadolu",Kütahya:"Ege",Malatya:"Doğu Anadolu",Manisa:"Ege",Kahramanmaraş:"Akdeniz",Mardin:"Güneydoğu Anadolu",Muğla:"Ege",Muş:"Doğu Anadolu",Nevşehir:"İç Anadolu",Niğde:"İç Anadolu",Ordu:"Karadeniz",Rize:"Karadeniz",Sakarya:"Marmara",Samsun:"Karadeniz",Siirt:"Güneydoğu Anadolu",Sinop:"Karadeniz",Sivas:"İç Anadolu",Tekirdağ:"Marmara",Tokat:"Karadeniz",Trabzon:"Karadeniz",Tunceli:"Doğu Anadolu",Şanlıurfa:"Güneydoğu Anadolu",Uşak:"Ege",Van:"Doğu Anadolu",Yozgat:"İç Anadolu",Zonguldak:"Karadeniz",Aksaray:"İç Anadolu",Bayburt:"Karadeniz",Karaman:"İç Anadolu",Kırıkkale:"İç Anadolu",Batman:"Güneydoğu Anadolu",Şırnak:"Güneydoğu Anadolu",Bartın:"Karadeniz",Ardahan:"Doğu Anadolu",Iğdır:"Doğu Anadolu",Yalova:"Marmara",Karabük:"Karadeniz",Kilis:"Güneydoğu Anadolu",Osmaniye:"Akdeniz",Düzce:"Karadeniz"};
@@ -181,7 +180,52 @@ document.getElementById("cityContent").addEventListener("submit",e=>{if(e.target
 document.getElementById("resetMap").addEventListener("click",()=>{if(window.mapZoom&&window.mapSvg)window.mapSvg.transition().duration(350).call(window.mapZoom.transform,d3.zoomIdentity)});
 document.getElementById("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(userData,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="benim-turkiyem-kesiflerim.json";a.click();URL.revokeObjectURL(a.href)});
 function getName(p){const o=p.properties||{};for(const k of ["il_adi","IL_ADI","name","NAME_1","NAME","adi","ADI","province","name_tr","NAME_TR"])if(o[k])return String(o[k]);return ""}
-async function loadMap(){const svg=d3.select("#turkeyMap"),w=700,h=340;try{if(!window.d3||!window.topojson)throw Error("Harita kütüphaneleri yüklenemedi");const topo=await d3.json("https://cdn.jsdelivr.net/gh/topografya/veri@yayin/sinirlar/il-sade.topo.json");const obj=topo.objects[Object.keys(topo.objects)[0]];const fc=topojson.feature(topo,obj);const features=fc.features;const projection=d3.geoMercator().fitSize([w-20,h-20],fc);const path=d3.geoPath(projection);svg.selectAll("*").remove();const g=svg.append("g");window.mapSvg=svg;window.mapZoom=d3.zoom().scaleExtent([1,8]).on("zoom",e=>g.attr("transform",e.transform));svg.call(window.mapZoom);g.selectAll("path").data(features).join("path").attr("class","province").attr("d",path).attr("data-city",d=>getName(d)).on("click",(e,d)=>{const raw=getName(d);const city=provinces.find(c=>normalize(c)===normalize(raw));if(city)openCity(city)}).append("title").text(d=>getName(d));const count=g.selectAll("path").size();document.getElementById("mapStatus").textContent=`Harita yüklendi · ${count} coğrafi birim. Bir ile dokunarak seçebilirsin.`;if(!count)throw Error("Harita verisi boş");}catch(err){svg.selectAll("*").remove();svg.append("text").attr("x",w/2).attr("y",h/2-8).attr("text-anchor","middle").attr("fill","#687789").text("Harita şu anda yüklenemedi");svg.append("text").attr("x",w/2).attr("y",h/2+17).attr("text-anchor","middle").attr("fill","#687789").attr("font-size","12").text("Şehir dizininden seçim yapabilirsin");document.getElementById("mapStatus").textContent="Harita verisine ulaşılamadı. 81 şehir listesi kullanılabilir durumda.";console.warn(err)}}
+async function loadMap(){
+ const svg=d3.select("#turkeyMap"),w=700,h=340;
+ const dataUrls=[
+  "https://cdn.jsdelivr.net/gh/theaiagent/turkiye_iller_geojson@main/turkiye_iller.geojson",
+  "https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson"
+ ];
+ try{
+  if(!window.d3)throw Error("D3 kütüphanesi yüklenemedi");
+  let geo=null,lastError=null;
+  for(const url of dataUrls){
+   try{
+    geo=await d3.json(url);
+    if(geo&&geo.type==="FeatureCollection"&&Array.isArray(geo.features)&&geo.features.length>=80)break;
+    geo=null;
+   }catch(err){lastError=err;geo=null}
+  }
+  if(!geo)throw lastError||Error("GeoJSON harita verisi alınamadı");
+  const features=geo.features;
+  const projection=d3.geoMercator().fitExtent([[12,12],[w-12,h-12]],geo);
+  const path=d3.geoPath(projection);
+  svg.selectAll("*").remove();
+  const g=svg.append("g");
+  window.mapSvg=svg;
+  window.mapZoom=d3.zoom().scaleExtent([1,8]).on("zoom",e=>g.attr("transform",e.transform));
+  svg.call(window.mapZoom);
+  g.selectAll("path").data(features).join("path")
+   .attr("class","province")
+   .attr("d",path)
+   .attr("data-city",d=>d.properties?.il_adi||"")
+   .on("click",(e,d)=>{
+    const raw=d.properties?.il_adi||"";
+    const city=provinces.find(c=>normalize(c)===normalize(raw));
+    if(city)openCity(city);
+   })
+   .append("title").text(d=>`${d.properties?.il_adi||"İl"} · ${d.properties?.plaka||""}`);
+  const count=g.selectAll("path").size();
+  if(count<80)throw Error(`Haritada beklenen il sayısı bulunamadı: ${count}`);
+  document.getElementById("mapStatus").textContent=`Harita yüklendi · ${count} il. Sınır verisi OpenStreetMap tabanlıdır.`;
+ }catch(err){
+  svg.selectAll("*").remove();
+  svg.append("text").attr("x",w/2).attr("y",h/2-8).attr("text-anchor","middle").attr("fill","#687789").text("Harita şu anda yüklenemedi");
+  svg.append("text").attr("x",w/2).attr("y",h/2+17).attr("text-anchor","middle").attr("fill","#687789").attr("font-size","12").text("Şehir dizininden seçim yapabilirsin");
+  document.getElementById("mapStatus").textContent="Harita verisi yüklenemedi. 81 şehir dizini çalışmaya devam ediyor.";
+  console.warn("Harita yükleme hatası:",err);
+ }
+}
 renderCityList();renderCity();renderStats();renderBadges();loadMap();
 </script>
 </body></html>
