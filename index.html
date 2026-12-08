@@ -1,263 +1,343 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172d48">
 <title>81 İlde 81 Şair | Türkiye'nin Dijital Kültür ve Coğrafya Atlası</title>
-<meta name="description" content="Türkiye'nin 81 şehrini coğrafyası, tarihi, edebiyatı, müziği ve halk kültürüyle keşfet.">
+<meta name="description" content="Türkiye'nin 81 şehrini coğrafya, tarih, edebiyat, müzik ve sözlü kültürle keşfet.">
 
 <style>
 :root{
-  --navy:#172d48;
-  --navy2:#243f60;
-  --cream:#f5f1e8;
-  --paper:#fffdf8;
-  --ink:#243247;
-  --muted:#68778a;
-  --gold:#c69a50;
-  --line:#e5dfd2;
-  --green:#527b68;
-  --shadow:0 12px 35px rgba(23,45,72,.09);
+--navy:#172d48;
+--navy2:#294967;
+--cream:#f5f1e8;
+--paper:#fffdf8;
+--ink:#243246;
+--muted:#687789;
+--gold:#c69a52;
+--line:#e5dfd3;
+--green:#547968;
+--shadow:0 12px 34px #152b4312;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Georgia,"Times New Roman",serif;
-  line-height:1.6;
+margin:0;
+background:var(--cream);
+color:var(--ink);
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+line-height:1.6
 }
-button,input,textarea{font:inherit}
-button{cursor:pointer}
 header{
-  background:var(--navy);
-  color:#fff;
-  padding:15px max(18px,calc((100% - 1200px)/2));
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+background:linear-gradient(120deg,var(--navy),var(--navy2));
+color:white;
+padding:28px 18px
 }
-.brand{font-size:19px;font-weight:bold}
+.top{
+max-width:1180px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+gap:18px;
+align-items:center;
+flex-wrap:wrap
+}
 .brand small{
-  display:block;
-  color:#d8c59f;
-  font-size:11px;
-  font-weight:normal;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+letter-spacing:.16em;
+text-transform:uppercase;
+color:#e5c58d;
+font-weight:700;
+font-size:.72rem
 }
-nav{display:flex;gap:8px;flex-wrap:wrap}
+h1{
+font-family:Georgia,serif;
+font-size:clamp(2rem,5vw,3.2rem);
+line-height:1.08;
+margin:8px 0
+}
+.brand p{margin:8px 0 0;color:#dce5ec}
+.tag{
+border:1px solid #ffffff40;
+padding:9px 14px;
+border-radius:30px;
+color:#f2dfbd;
+font-size:.9rem
+}
+nav{
+background:var(--paper);
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:5
+}
+.navinner{
+max-width:1180px;
+margin:auto;
+display:flex;
+gap:8px;
+padding:9px 16px;
+overflow:auto
+}
 nav a{
-  color:#fff;
-  text-decoration:none;
-  font:13px Arial,sans-serif;
-  padding:8px 11px;
-  border-radius:20px;
+color:var(--navy);
+text-decoration:none;
+font-weight:650;
+font-size:.9rem;
+white-space:nowrap;
+padding:9px 12px;
+border-radius:9px
 }
-nav a:hover{background:#ffffff20}
-main{max-width:1200px;margin:auto;padding:22px 18px 60px}
+nav a:hover{background:#f0e8d9}
+main{max-width:1180px;margin:26px auto;padding:0 16px}
 .hero{
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:16px;
-  margin-bottom:20px;
+display:grid;
+grid-template-columns:1.25fr .75fr;
+gap:18px;
+margin-bottom:20px
 }
-.panel,.card{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:22px;
-  box-shadow:var(--shadow);
+.panel{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:17px;
+box-shadow:var(--shadow);
+padding:20px
 }
 .eyebrow{
-  color:var(--gold);
-  font:bold 11px Arial,sans-serif;
-  letter-spacing:1.8px;
-  text-transform:uppercase;
+font-size:.73rem;
+letter-spacing:.14em;
+text-transform:uppercase;
+color:#98733c;
+font-weight:800
 }
-h1,h2,h3{color:var(--navy);line-height:1.2}
-h1{font-size:clamp(27px,4vw,42px);margin:9px 0}
-h2{font-size:25px;margin:0 0 12px}
-h3{font-size:19px;margin:0 0 10px}
+h2,h3{
+font-family:Georgia,serif;
+color:var(--navy);
+line-height:1.2
+}
+h2{font-size:1.65rem;margin:5px 0 12px}
+h3{font-size:1.2rem;margin:0 0 9px}
 p{margin:8px 0}
-.muted{color:var(--muted);font:13px Arial,sans-serif}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.stat{background:#f4efe4;border-radius:12px;padding:12px;text-align:center}
-.stat strong{display:block;color:var(--navy);font-size:23px}
-.stat span{font:11px Arial,sans-serif;color:var(--muted)}
-.section-title{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:12px;
-  margin:28px 0 12px;
+.muted{color:var(--muted)}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px
 }
-.section-title p{color:var(--muted);font:13px Arial,sans-serif;margin:0}
+.stat{background:#f4efe5;border-radius:12px;padding:12px}
+.stat strong{
+display:block;
+font-size:1.5rem;
+color:var(--navy)
+}
+.stat span{font-size:.8rem;color:var(--muted)}
+.sectionhead{
+display:flex;
+justify-content:space-between;
+gap:12px;
+align-items:end;
+margin:30px 2px 12px;
+flex-wrap:wrap
+}
+.sectionhead p{margin:0;color:var(--muted);font-size:.9rem}
 .explorer{
-  display:grid;
-  grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);
-  gap:16px;
-  align-items:start;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:18px
 }
-.map-card{padding:15px;overflow:hidden}
-.map-toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
+.mapbox{padding:16px;min-height:420px}
+.maptools{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0
 }
-.map-toolbar strong{color:var(--navy)}
-.map-actions{display:flex;gap:6px}
-.btn,.map-actions button{
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--navy);
-  border-radius:9px;
-  padding:8px 12px;
-  font:13px Arial,sans-serif;
+input,select,button{font:inherit}
+input[type=search]{
+flex:1;
+min-width:170px;
+border:1px solid var(--line);
+background:white;
+border-radius:10px;
+padding:11px 12px
 }
-.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn:hover,.map-actions button:hover{border-color:var(--gold)}
-#mapStatus{font:12px Arial,sans-serif;color:var(--muted);margin:5px 0}
-#mapWrap{width:100%;background:#edf1f1;border-radius:12px;overflow:hidden}
+button{
+border:0;
+border-radius:10px;
+padding:10px 14px;
+background:var(--navy);
+color:white;
+font-weight:650;
+cursor:pointer
+}
+button.secondary{background:#eee7db;color:var(--navy)}
+button.ghost{
+background:transparent;
+color:var(--navy);
+border:1px solid var(--line)
+}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:3px solid #c69a52;
+outline-offset:2px
+}
 #turkeyMap{
-  width:100%;
-  height:auto;
-  display:block;
-  cursor:grab;
-  user-select:none;
-  touch-action:pan-y;
+width:100%;
+height:430px;
+display:block;
+background:#f8f5ee;
+border-radius:12px;
+touch-action:none;
+overflow:hidden;
+cursor:grab;
+user-select:none
 }
 #turkeyMap.dragging{cursor:grabbing}
 .province{
-  fill:#d8e0dc;
-  stroke:#fff;
-  stroke-width:1.2;
-  vector-effect:non-scaling-stroke;
-  cursor:pointer;
-  transition:fill .15s;
+fill:#d9d3c7;
+stroke:#fffdf8;
+stroke-width:.8;
+vector-effect:non-scaling-stroke;
+cursor:pointer
 }
-.province:hover{fill:#d8b875}
-.province.selected{fill:#bd8d45;stroke:#fff;stroke-width:2}
-.side-card{position:sticky;top:12px}
-.search{
-  width:100%;
-  padding:12px 13px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#fff;
-  margin:8px 0 12px;
+.province:hover{fill:#d4b47c}
+.province.active{
+fill:var(--gold);
+stroke:var(--navy);
+stroke-width:1.8
 }
-.city-list{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:6px;
-  max-height:400px;
-  overflow:auto;
-  padding-right:3px;
+.map-label{
+pointer-events:none;
+text-anchor:middle;
+paint-order:stroke;
+stroke:#f8f5ee;
+stroke-width:1.5px;
+stroke-linejoin:round;
+fill:#172d48;
+font-weight:800
 }
-.city-btn{
-  border:1px solid var(--line);
-  background:#fff;
-  border-radius:8px;
-  text-align:left;
-  padding:8px 9px;
-  color:var(--ink);
-  font:12px Arial,sans-serif;
+.map-label .plate{font-size:8px}
+.map-label .cityname{font-size:6.2px;font-weight:700}
+.mapnote{
+font-size:.78rem;
+color:var(--muted);
+margin-top:8px;
+overflow-wrap:anywhere
 }
-.city-btn.active{
-  background:#f2e6d0;
-  border-color:var(--gold);
-  font-weight:bold;
+.citylist{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:7px;
+max-height:355px;
+overflow:auto;
+margin-top:12px
 }
-.city-heading{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:start;
-  flex-wrap:wrap;
+.citybtn{
+background:#f4efe5;
+color:var(--navy);
+padding:8px 5px;
+font-size:.82rem;
+border:1px solid transparent
 }
-.city-heading h2{margin:0}
-.pill{
-  display:inline-block;
-  border-radius:30px;
-  background:#f1e8d8;
-  color:#765b2e;
-  padding:4px 9px;
-  font:11px Arial,sans-serif;
+.citybtn:hover,.citybtn.active{
+border-color:var(--gold);
+background:#efe2ca
 }
+.detail{margin-top:28px;scroll-margin-top:75px}
+.cityhero{
+background:linear-gradient(120deg,#1a3552,#365875);
+color:white;
+padding:24px;
+border-radius:17px;
+display:flex;
+justify-content:space-between;
+gap:16px;
+align-items:center;
+flex-wrap:wrap
+}
+.cityhero h2{color:white;font-size:2rem;margin:3px 0}
+.cityhero p{color:#e3eaf0;max-width:700px}
+.citymeta{color:#efd7ad;font-size:.82rem;font-weight:700}
+.cityactions{display:flex;gap:8px;flex-wrap:wrap}
+.cityactions button{background:white;color:var(--navy)}
+.cityactions button.saved{background:#efd7ad}
 .tabs{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
-  margin-bottom:15px;
+display:flex;
+gap:7px;
+overflow:auto;
+padding:12px 0
 }
-.tab{
-  white-space:nowrap;
-  border:1px solid var(--line);
-  background:#fff;
-  border-radius:20px;
-  padding:8px 12px;
-  font:12px Arial,sans-serif;
-  color:var(--navy);
+.tab{background:#eae3d7;color:var(--navy);white-space:nowrap}
+.tab.active{background:var(--navy);color:white}
+.contentgrid{
+display:grid;
+grid-template-columns:1fr 300px;
+gap:16px
 }
-.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.content{min-height:170px}
-.content p{margin:0 0 12px}
-.content ul{padding-left:21px}
-.content li{margin:6px 0}
-.quiz-question{
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:14px;
-  margin:12px 0;
-  background:#fff;
+.article{padding:23px;min-height:280px}
+.aside{padding:18px;height:max-content}
+.article h3{margin-top:20px}
+.article h3:first-child{margin-top:0}
+.fact{
+border-left:3px solid var(--gold);
+padding:10px 14px;
+background:#f7f2e8;
+border-radius:0 10px 10px 0;
+margin:14px 0
 }
-.quiz-question label{
-  display:block;
-  padding:6px 2px;
-  font:14px Arial,sans-serif;
+ul{padding-left:21px}
+.source-list li{margin:7px 0;font-size:.9rem}
+.source-list a{color:#315d7d;overflow-wrap:anywhere}
+.progress-item{
+display:flex;
+gap:9px;
+align-items:flex-start;
+padding:9px 0;
+border-bottom:1px solid var(--line);
+font-size:.9rem
 }
-.feedback{font:13px Arial,sans-serif;margin-top:8px}
-.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-textarea{
-  width:100%;
-  min-height:110px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:12px;
-  background:#fff;
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badgeitem{
+background:#f1eadc;
+border:1px solid #e4d6bd;
+border-radius:10px;
+padding:8px 10px;
+font-size:.8rem
 }
-.note-item{
-  background:#fff;
-  border:1px solid var(--line);
-  padding:12px;
-  border-radius:10px;
-  margin:8px 0;
+.quizq{padding:14px 0;border-bottom:1px solid var(--line)}
+.quizq label{
+display:block;
+padding:5px 0;
+font-size:.92rem
 }
-.note-item small{color:var(--muted);font:11px Arial,sans-serif}
-.hidden{display:none!important}
+.quizq input{accent-color:var(--green)}
+.result{
+margin-top:12px;
+padding:12px;
+background:#edf3ed;
+border-radius:10px;
+display:none
+}
 footer{
-  text-align:center;
-  color:var(--muted);
-  font:12px Arial,sans-serif;
-  padding:25px 15px;
+margin-top:40px;
+background:var(--navy);
+color:#dce5ec;
+padding:25px 18px;
+text-align:center;
+font-size:.85rem
 }
+.hidden{display:none!important}
 @media(max-width:800px){
-  .hero,.explorer,.grid-two{grid-template-columns:1fr}
-  .side-card{position:static}
-  .city-list{max-height:240px}
-  .panel,.card{padding:17px}
-  main{padding:14px 12px 40px}
+.hero,.explorer,.contentgrid{grid-template-columns:1fr}
+.mapbox{min-height:unset}
+.aside{order:-1}
+.citylist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:440px){
+header{padding:23px 16px}
+.panel{padding:16px}
+.citylist{grid-template-columns:repeat(2,minmax(0,1fr))}
+#turkeyMap{height:270px}
 }
 </style>
 </head>
@@ -265,161 +345,128 @@ footer{
 <body>
 
 <header>
-  <div class="brand">
-    81 İLDE 81 ŞAİR
-    <small>Türkiye'nin dijital kültür ve coğrafya atlası</small>
-  </div>
-  <nav>
-    <a href="#kesfet">Haritayı keşfet</a>
-    <a href="#sehir">Şehir dosyası</a>
-    <a href="#defter">Edebiyat defterim</a>
-  </nav>
+<div class="top">
+<div class="brand">
+<small>Türkiye'nin Dijital Kültür ve Coğrafya Atlası</small>
+<h1>81 İlde 81 Şair</h1>
+<p>Bir ülke, 81 şehir, binlerce hikâye.</p>
+</div>
+<div class="tag">Coğrafya · Hafıza · Edebiyat · Müzik</div>
+</div>
 </header>
+
+<nav>
+<div class="navinner">
+<a href="#kesfet">Şehirleri keşfet</a>
+<a href="#sehir">Şehir dosyası</a>
+<a href="#benim">Benim Türkiye'm</a>
+<a href="#hakkinda">Proje hakkında</a>
+</div>
+</nav>
 
 <main>
 
 <section class="hero">
-  <div class="panel">
-    <div class="eyebrow">Kültür atlasına hoş geldin</div>
-    <h1>Bir ülke, 81 şehir, binlerce hikâye.</h1>
-    <p>
-      Türkiye'yi yalnızca haritada değil; şehirlerin hafızasında,
-      yetiştirdiği şairlerde, ezgilerinde, tarihî mirasında ve
-      kuşaktan kuşağa aktarılan anlatılarında keşfet.
-    </p>
-    <p class="muted">
-      Haritadan bir şehir seç; coğrafyasını tanı, tarihine yolculuk yap,
-      edebiyatını ve müziğini keşfet. Her şehir dosyası güvenilir
-      kaynaklarla zenginleştirilebilir.
-    </p>
-  </div>
+<div class="panel">
+<div class="eyebrow">Kültür atlasına hoş geldin</div>
+<h2>Türkiye'yi şehirlerin hikâyeleriyle keşfet.</h2>
+<p>Her şehir; coğrafyası, tarihi, edebiyatı, müziği ve sözlü kültürüyle ayrı bir dünyadır. Haritadan bir şehir seç, keşfetmeye başla. İçerikler kaynak gösterilerek ve doğrulanarak hazırlanır.</p>
+<p class="muted">İlk şehir dosyası Adana ile açılıyor. Diğer şehirlerin içerikleri doğrulama sürecinden geçtikçe sırayla eklenecek.</p>
+</div>
 
-  <div class="panel">
-    <div class="eyebrow">Keşif istatistiklerin</div>
-    <div class="stats">
-      <div class="stat"><strong id="cityCount">81</strong><span>Şehir</span></div>
-      <div class="stat"><strong id="visitedCount">0</strong><span>Keşfedilen</span></div>
-      <div class="stat"><strong id="favoriteCount">0</strong><span>Favori</span></div>
-    </div>
-    <p class="muted" style="margin-top:14px">
-      Her şehir yeni bir ses, yeni bir hikâye ve yeni bir keşif.
-    </p>
-  </div>
+<div class="panel">
+<div class="eyebrow">Keşif istatistiklerin</div>
+<div class="stats">
+<div class="stat"><strong id="statExplored">0</strong><span>Tamamlanan şehir</span></div>
+<div class="stat"><strong id="statFav">0</strong><span>Favori şehir</span></div>
+<div class="stat"><strong id="statStages">0</strong><span>Tamamlanan aşama</span></div>
+<div class="stat"><strong id="statQuiz">0</strong><span>Bitirilen yarışma</span></div>
+</div>
+</div>
 </section>
 
-<div class="section-title" id="kesfet">
-  <div>
-    <div class="eyebrow">Türkiye haritası</div>
-    <h2>Bir şehir seç, keşfe başla</h2>
-  </div>
-  <p>Haritaya dokunabilir veya listeden seçim yapabilirsin.</p>
+<div class="sectionhead" id="kesfet">
+<div>
+<div class="eyebrow">01 / Coğrafi keşif</div>
+<h2>Türkiye haritası</h2>
+</div>
+<p>Bir şehre dokunarak dosyasını aç.</p>
 </div>
 
 <section class="explorer">
-  <div class="card map-card">
-    <div class="map-toolbar">
-      <strong>Türkiye • 81 il</strong>
-      <div class="map-actions">
-        <button id="zoomIn">＋</button>
-        <button id="zoomOut">−</button>
-        <button id="resetMap">Sıfırla</button>
-      </div>
-    </div>
-    <div id="mapStatus">Harita yükleniyor…</div>
-    <div id="mapWrap">
-      <svg id="turkeyMap" viewBox="0 0 1000 560" role="img" aria-label="Türkiye 81 il haritası">
-        <g id="mapLayer"></g>
-      </svg>
-    </div>
-    <p class="muted">
-      Haritayı yakınlaştırmak için + ve − düğmelerini kullan.
-      Haritayı sürükleyerek de hareket ettirebilirsin.
-    </p>
-  </div>
-
-  <aside class="card side-card">
-    <h3>Şehir bul</h3>
-    <input id="citySearch" class="search" type="search" placeholder="Şehir adı yaz…">
-    <div class="city-list" id="cityList"></div>
-  </aside>
-</section>
-
-<div class="section-title" id="sehir">
-  <div>
-    <div class="eyebrow">Şehir dosyası</div>
-    <h2>Şehrin hafızasına yolculuk</h2>
-  </div>
+<div class="panel mapbox">
+<div class="maptools">
+<input id="citySearch" type="search" placeholder="Şehir ara…" aria-label="Şehir ara">
+<button class="secondary" id="zoomIn" type="button" aria-label="Haritayı yakınlaştır">＋</button>
+<button class="secondary" id="zoomOut" type="button" aria-label="Haritayı uzaklaştır">−</button>
+<button class="secondary" id="resetMap" type="button">Görünümü sıfırla</button>
 </div>
 
-<section class="card">
-  <div class="city-heading">
-    <div>
-      <span class="pill" id="cityRegion">Bölge bilgisi</span>
-      <h2 id="cityTitle" style="margin-top:8px">Adana</h2>
-    </div>
-    <button class="btn" id="favoriteBtn">☆ Favorilere ekle</button>
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="content" id="cityContent"></div>
-</section>
+<svg id="turkeyMap" viewBox="0 0 1000 500" role="img" aria-label="Türkiye'nin 81 il haritası">
+<text x="350" y="160" text-anchor="middle" fill="#687789">Türkiye haritası hazırlanıyor…</text>
+</svg>
 
-<div class="section-title" id="defter">
-  <div>
-    <div class="eyebrow">Kişisel alanın</div>
-    <h2>Edebiyat defterim</h2>
-  </div>
-  <p>Notlarını bu cihazdaki tarayıcıda saklayabilirsin.</p>
+<div class="mapnote" id="mapStatus" aria-live="polite">Harita verisi hazırlanıyor. Yüklenemezse şehir listesini kullanabilirsin.</div>
 </div>
 
-<section class="grid-two">
-  <div class="card">
-    <h3>Yeni not ekle</h3>
-    <input id="noteTitle" class="search" type="text" placeholder="Not başlığı">
-    <textarea id="noteText" placeholder="Şiir, alıntı, düşünce veya şehir notunu buraya yaz…"></textarea>
-    <button class="btn primary" id="saveNote" style="margin-top:9px">Notu kaydet</button>
-    <p class="muted">Notlar bu tarayıcının yerel hafızasında saklanır.</p>
-  </div>
-  <div class="card">
-    <h3>Kaydettiğim notlar</h3>
-    <div id="notesList"></div>
-  </div>
+<div class="panel">
+<div class="eyebrow">Şehir dizini</div>
+<h3>81 şehir</h3>
+<p class="muted">İçerikler alfabetik sırayla hazırlanıyor.</p>
+<div class="citylist" id="cityList"></div>
+</div>
 </section>
 
-<div class="section-title">
-  <div>
-    <div class="eyebrow">Ses arşivi</div>
-    <h2>Şiiri kendi sesinle dinle</h2>
-  </div>
+<section class="detail" id="sehir">
+<div class="cityhero">
+<div>
+<div class="citymeta" id="cityMeta">01 · AKDENİZ BÖLGESİ</div>
+<h2 id="cityTitle">Adana</h2>
+<p id="cityIntro">Çukurova'nın bereketli ovası, Seyhan Nehri ve güçlü kültürel hafızasıyla…</p>
+</div>
+<div class="cityactions">
+<button id="favoriteBtn">☆ Favorilere ekle</button>
+<button id="shareBtn">Bağlantıyı kopyala</button>
+</div>
 </div>
 
-<section class="card">
-  <p>Bir ses kaydı seçerek cihazında dinleyebilirsin.</p>
-  <input type="file" id="audioFile" accept="audio/*" class="search">
-  <audio id="audioPlayer" controls class="hidden" style="width:100%"></audio>
+<div class="tabs" id="tabs"></div>
+
+<div class="contentgrid">
+<article class="panel article" id="cityContent"></article>
+<aside class="panel aside">
+<div class="eyebrow">Benim Türkiye'm</div>
+<h3>Şehir keşif kartı</h3>
+<p class="muted">Bir şehri keşfedilmiş saymak için beş kültür aşamasını tamamla.</p>
+<div id="stageList"></div>
+<p class="muted" id="cityProgressText">0 / 5 aşama tamamlandı.</p>
+</aside>
+</div>
 </section>
 
-<div class="section-title">
-  <div>
-    <div class="eyebrow">Kişisel ilerleme</div>
-    <h2>Benim Türkiye'm</h2>
-  </div>
+<section class="detail" id="benim">
+<div class="sectionhead">
+<div>
+<div class="eyebrow">02 / Kişisel keşif alanın</div>
+<h2>Benim Türkiye'm</h2>
+</div>
+<p>İlerleme yalnızca yaptığın işlemlerle kaydedilir.</p>
 </div>
 
-<section class="card">
-  <p id="progressText">Henüz şehir keşfetmedin.</p>
-  <div style="height:10px;background:#eee8dc;border-radius:20px;overflow:hidden">
-    <div id="progressBar" style="height:100%;width:0;background:var(--green)"></div>
-  </div>
-  <p class="muted">Verilerini yedekleyebilir veya başka cihaza taşıyabilirsin.</p>
-  <button class="btn" id="exportData">Verilerimi dışa aktar</button>
-  <button class="btn" id="importButton">Yedekten içe aktar</button>
-  <input type="file" id="importFile" accept="application/json" class="hidden">
+<div class="panel">
+<h3>Rozetlerin</h3>
+<div class="badges" id="badgeList"></div>
+<div class="fact">Kayıtların bu cihazdaki tarayıcıda saklanır. Tarayıcı verilerini temizlersen kayıtlar silinebilir; farklı cihazlarla eşitleme şu an bulunmuyor.</div>
+<button class="secondary" id="exportData">Keşif verilerimi dışa aktar</button>
+</div>
 </section>
 
 </main>
 
-<footer>
-  81 İlde 81 Şair • Bir ülke, 81 şehir, binlerce hikâye.
+<footer id="hakkinda">
+81 İlde 81 Şair · Türkiye'nin Dijital Kültür ve Coğrafya Atlası
+<br>
+Bilgi notları kaynaklarla desteklenir. Şiir ve ses kayıtlarında telif ve izin koşulları gözetilir.
 </footer>
 
 <script>
@@ -427,62 +474,133 @@ footer{
 
 /* 81 İL */
 const provinces=[
-"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara",
-"Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl",
-"Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı",
-"Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan",
-"Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri",
-"Hatay","Isparta","Mersin","İstanbul","İzmir","Kars",
-"Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya",
-"Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla",
-"Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya",
-"Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat",
-"Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat",
-"Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman",
-"Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük",
-"Kilis","Osmaniye","Düzce"
+"Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
 ];
 
-/* BÖLGELER */
 const regions={
-"Adana":"Akdeniz","Adıyaman":"Güneydoğu Anadolu",
-"Afyonkarahisar":"Ege","Ağrı":"Doğu Anadolu",
-"Amasya":"Karadeniz","Ankara":"İç Anadolu",
-"Antalya":"Akdeniz","Artvin":"Karadeniz","Aydın":"Ege",
-"Balıkesir":"Marmara","Bilecik":"Marmara",
-"Bingöl":"Doğu Anadolu","Bitlis":"Doğu Anadolu",
-"Bolu":"Karadeniz","Burdur":"Akdeniz","Bursa":"Marmara",
-"Çanakkale":"Marmara","Çankırı":"İç Anadolu",
-"Çorum":"Karadeniz","Denizli":"Ege",
-"Diyarbakır":"Güneydoğu Anadolu","Edirne":"Marmara",
-"Elazığ":"Doğu Anadolu","Erzincan":"Doğu Anadolu",
-"Erzurum":"Doğu Anadolu","Eskişehir":"İç Anadolu",
-"Gaziantep":"Güneydoğu Anadolu","Giresun":"Karadeniz",
-"Gümüşhane":"Karadeniz","Hakkâri":"Doğu Anadolu",
-"Hatay":"Akdeniz","Isparta":"Akdeniz","Mersin":"Akdeniz",
-"İstanbul":"Marmara","İzmir":"Ege","Kars":"Doğu Anadolu",
-"Kastamonu":"Karadeniz","Kayseri":"İç Anadolu",
-"Kırklareli":"Marmara","Kırşehir":"İç Anadolu",
-"Kocaeli":"Marmara","Konya":"İç Anadolu","Kütahya":"Ege",
-"Malatya":"Doğu Anadolu","Manisa":"Ege",
-"Kahramanmaraş":"Akdeniz","Mardin":"Güneydoğu Anadolu",
-"Muğla":"Ege","Muş":"Doğu Anadolu","Nevşehir":"İç Anadolu",
-"Niğde":"İç Anadolu","Ordu":"Karadeniz","Rize":"Karadeniz",
-"Sakarya":"Marmara","Samsun":"Karadeniz",
-"Siirt":"Güneydoğu Anadolu","Sinop":"Karadeniz",
-"Sivas":"İç Anadolu","Tekirdağ":"Marmara",
-"Tokat":"Karadeniz","Trabzon":"Karadeniz",
-"Tunceli":"Doğu Anadolu","Şanlıurfa":"Güneydoğu Anadolu",
-"Uşak":"Ege","Van":"Doğu Anadolu","Yozgat":"İç Anadolu",
-"Zonguldak":"Karadeniz","Aksaray":"İç Anadolu",
-"Bayburt":"Karadeniz","Karaman":"İç Anadolu",
-"Kırıkkale":"İç Anadolu","Batman":"Güneydoğu Anadolu",
-"Şırnak":"Güneydoğu Anadolu","Bartın":"Karadeniz",
-"Ardahan":"Doğu Anadolu","Iğdır":"Doğu Anadolu",
-"Yalova":"Marmara","Karabük":"Karadeniz",
-"Kilis":"Güneydoğu Anadolu","Osmaniye":"Akdeniz",
-"Düzce":"Karadeniz"
+Adana:"Akdeniz",Adıyaman:"Güneydoğu Anadolu",Afyonkarahisar:"Ege",Ağrı:"Doğu Anadolu",Amasya:"Karadeniz",Ankara:"İç Anadolu",Antalya:"Akdeniz",Artvin:"Karadeniz",Aydın:"Ege",Balıkesir:"Marmara",Bilecik:"Marmara",Bingöl:"Doğu Anadolu",Bitlis:"Doğu Anadolu",Bolu:"Karadeniz",Burdur:"Akdeniz",Bursa:"Marmara",Çanakkale:"Marmara",Çankırı:"İç Anadolu",Çorum:"Karadeniz",Denizli:"Ege",Diyarbakır:"Güneydoğu Anadolu",Edirne:"Marmara",Elazığ:"Doğu Anadolu",Erzincan:"Doğu Anadolu",Erzurum:"Doğu Anadolu",Eskişehir:"İç Anadolu",Gaziantep:"Güneydoğu Anadolu",Giresun:"Karadeniz",Gümüşhane:"Karadeniz",Hakkâri:"Doğu Anadolu",Hatay:"Akdeniz",Isparta:"Akdeniz",Mersin:"Akdeniz",İstanbul:"Marmara",İzmir:"Ege",Kars:"Doğu Anadolu",Kastamonu:"Karadeniz",Kayseri:"İç Anadolu",Kırklareli:"Marmara",Kırşehir:"İç Anadolu",Kocaeli:"Marmara",Konya:"İç Anadolu",Kütahya:"Ege",Malatya:"Doğu Anadolu",Manisa:"Ege",Kahramanmaraş:"Akdeniz",Mardin:"Güneydoğu Anadolu",Muğla:"Ege",Muş:"Doğu Anadolu",Nevşehir:"İç Anadolu",Niğde:"İç Anadolu",Ordu:"Karadeniz",Rize:"Karadeniz",Sakarya:"Marmara",Samsun:"Karadeniz",Siirt:"Güneydoğu Anadolu",Sinop:"Karadeniz",Sivas:"İç Anadolu",Tekirdağ:"Marmara",Tokat:"Karadeniz",Trabzon:"Karadeniz",Tunceli:"Doğu Anadolu",Şanlıurfa:"Güneydoğu Anadolu",Uşak:"Ege",Van:"Doğu Anadolu",Yozgat:"İç Anadolu",Zonguldak:"Karadeniz",Aksaray:"İç Anadolu",Bayburt:"Karadeniz",Karaman:"İç Anadolu",Kırıkkale:"İç Anadolu",Batman:"Güneydoğu Anadolu",Şırnak:"Güneydoğu Anadolu",Bartın:"Karadeniz",Ardahan:"Doğu Anadolu",Iğdır:"Doğu Anadolu",Yalova:"Marmara",Karabük:"Karadeniz",Kilis:"Güneydoğu Anadolu",Osmaniye:"Akdeniz",Düzce:"Karadeniz"
 };
+
+const stages=[
+["history","Tarih ve miras"],
+["literature","Edebiyat"],
+["folklore","Halk anlatıları"],
+["music","Müzik kültürü"],
+["quiz","Bilgi yarışması"]
+];
+
+/* ADANA DOSYASI */
+const adana={
+intro:"Çukurova'nın geniş ovası, Seyhan Nehri ve Toroslar'a uzanan coğrafyası; Adana'nın tarihini, üretim biçimlerini ve kültürel hafızasını birlikte şekillendiren başlıca unsurlardır.",
+
+overview:`
+<h3>Şehre genel bakış</h3>
+<p>Adana, Akdeniz Bölgesi'nde, Toros Dağları'nın güneyinde ve Çukurova'nın merkezinde yer alır. Kent merkezi Seyhan Nehri'nin iki yakasında gelişmiştir. Adana'yı tanımak için kuzeydeki dağlık alanlara, güneydeki ovaya ve Akdeniz kıyısındaki sulak alanlara birlikte bakmak gerekir.</p>
+<div class="fact"><strong>Coğrafyanın ana fikri:</strong> Kuzeyde yükselen Toroslar ile güneydeki alçak ve verimli ovalar, il içinde belirgin bir yer şekli çeşitliliği oluşturur.</div>
+<p>Adana, tarım ve sanayi kimliğinin yanı sıra edebiyat, sinema, müzik ve sözlü kültür alanlarında da güçlü bir birikime sahiptir.</p>
+`,
+
+geography:`
+<h3>Konum ve komşular</h3>
+<p>Adana, Türkiye'nin güneyinde Akdeniz Bölgesi'ndedir. Osmaniye, Kahramanmaraş, Kayseri, Niğde, Mersin ve Hatay çevresindeki komşu illerdir.</p>
+<h3>Dağlar, ovalar ve akarsular</h3>
+<p>Kuzeyde Orta Toroslar'ın uzantıları ve yüksek dağlık alanlar bulunur. Güneyde Seyhan ve Ceyhan nehirlerinin taşıdığı alüvyonlarla oluşmuş geniş ova düzlükleri uzanır. İki nehir de Akdeniz'e dökülür.</p>
+<h3>Sulak alanlar</h3>
+<p>Seyhan ve Çatalan baraj gölleri iç kesimlerde; Akyatan ve Ağyatan lagünleri kıyı kesiminde öne çıkar. Lagünler kuş yaşamı ve sulak alan ekosistemleri bakımından önemlidir.</p>
+<h3>İklim ve bitki örtüsü</h3>
+<p>Ova ve kıyı kesimlerinde Akdeniz iklimi etkilidir. Yükselti arttıkça iklim koşulları değişir; kıyı, ova ve dağ kuşağında farklı doğal ortamlar görülür.</p>
+<div class="fact">Coğrafya notu: Ova ve akarsular tarım ve sulama açısından önem taşırken, dağlık kuzey kesimler yayla yerleşimleri ve farklı doğal yaşam alanları sunar.</div>
+`,
+
+history:`
+<h3>Uzun bir yerleşim tarihi</h3>
+<p>Adana'nın merkezindeki Tepebağ Höyüğü, Seyhan Nehri yakınında yer alır. Adana İl Kültür ve Turizm Müdürlüğü, höyükte 2013'te başlayan arkeolojik çalışmaları ve çevresindeki tarihî dokuyu kayda geçirir.</p>
+<h3>Antik Kilikya ve Anavarza</h3>
+<p>Adana, tarih boyunca Kilikya olarak anılan coğrafyanın önemli merkezleriyle ilişkilidir. Kozan yakınındaki Anavarza Antik Kenti; Roma, Bizans ve Orta Çağ dönemlerinden izler taşıyan geniş bir arkeolojik alandır.</p>
+<h3>Şehir belleği</h3>
+<p>Taşköprü, Tepebağ tarihî dokusu ve Ramazanoğulları döneminden kalan yapılar Adana'nın farklı dönemlerini görünür kılar.</p>
+<div class="fact">Tarihsel bilgi ile halk anlatısı birbirinden ayrılmalıdır. Bir efsane kültürel açıdan değerlidir; ancak tek başına tarihsel kanıt sayılmaz.</div>
+`,
+
+literature:`
+<h3>Yaşar Kemal</h3>
+<p>Yaşar Kemal'in Çukurova ile kurduğu bağ, edebiyatında doğa, emek, yoksulluk, adalet ve insan onuru gibi temaların işlenmesinde belirgindir. <em>İnce Memed</em>, Çukurova'yı edebiyat aracılığıyla geniş okur kitlelerine taşıyan eserlerinden biridir. Gençlik yıllarında halk anlatıları ve ağıtlar derlemiştir.</p>
+<h3>Orhan Kemal</h3>
+<p>Orhan Kemal'in Adana ile bağı, özellikle emekçi insanların gündelik hayatını ve toplumsal ilişkileri anlatan edebiyatını anlamak açısından önemlidir. <em>Bereketli Topraklar Üzerinde</em> ve <em>Hanımın Çiftliği</em>, Çukurova'nın toplumsal çevresini kurgu içinde ele alır.</p>
+<h3>Sanat çevresi</h3>
+<p>Abidin Dino ve Arif Dino'nun Adana'daki sanat çevresiyle ilişkisi, kentte edebiyat ve görsel sanatların kesiştiği tarihsel ortamı gösterir.</p>
+`,
+
+music:`
+<h3>Çukurova'nın ses dünyası</h3>
+<p>Adana ve çevresinin müzik kültürü; âşıklık geleneği, halk şiiri, bozlak ve uzun hava gibi sözlü müzik biçimleriyle ilişkilidir. Bu geleneklerde anlatıcı, yöre, icra ortamı ve sözlü aktarım biçimi de önem taşır.</p>
+<h3>Halk ozanları</h3>
+<p>Karacaoğlan ve Dadaloğlu, Çukurova ve Toroslar çevresinin halk şiiri geleneğiyle birlikte anılan önemli isimlerdir. Yaşam öyküleri ve doğum yerleri konusunda farklı görüşler bulunduğundan kesin olmayan biyografik bilgiler ihtiyatla ele alınmalıdır.</p>
+<h3>Ses arşivi ilkesi</h3>
+<p>Bu bölümde yalnızca kamu malı, açık lisanslı veya hak sahibinden izin alınmış kayıtlar kullanılacaktır. İzni doğrulanmamış ses dosyaları yayımlanmayacaktır.</p>
+`,
+
+folklore:`
+<h3>Ağıtlar ve sözlü hafıza</h3>
+<p>Çukurova ve Toroslar çevresinde ağıtlar; acıları, ayrılıkları, kayıpları ve toplumsal hafızayı sözlü biçimde aktaran önemli ürünlerdir. Yaşar Kemal'in derlemeleri bu mirasın yazıya geçirilmesi bakımından önem taşır.</p>
+<h3>Âşıklık geleneği</h3>
+<p>Âşıklar; şiir, ezgi, doğaçlama ve anlatıcılık yoluyla toplumsal hafızayı kuşaktan kuşağa aktarır. Bir anlatının yöresi, derleyeni ve kayıt tarihi mümkün olduğunca belirtilmelidir.</p>
+<h3>Efsane ve tarih</h3>
+<p>Bir dağa, yapıya veya kişiye ilişkin halk anlatısı kültürel açıdan değerlidir; fakat tarihsel kanıtla karıştırılmamalıdır.</p>
+`,
+
+quiz:`
+<h3>Adana bilgi yarışması</h3>
+<p>Öğrendiklerini beş soruyla dene. En az üç doğru yanıtla yarışma aşamasını tamamlayabilirsin.</p>
+<form id="quizForm">
+<div class="quizq">
+<strong>1. Adana kent merkezi hangi akarsuyun iki yakasında gelişmiştir?</strong>
+<label><input type="radio" name="q1" value="a"> Ceyhan</label>
+<label><input type="radio" name="q1" value="b"> Seyhan</label>
+<label><input type="radio" name="q1" value="c"> Kızılırmak</label>
+</div>
+<div class="quizq">
+<strong>2. Adana'nın kuzeyinde uzanan dağ sistemi hangisidir?</strong>
+<label><input type="radio" name="q2" value="a"> Toroslar</label>
+<label><input type="radio" name="q2" value="b"> Yıldız Dağları</label>
+<label><input type="radio" name="q2" value="c"> Kaçkarlar</label>
+</div>
+<div class="quizq">
+<strong>3. Tepebağ Höyüğü hangi il merkezindedir?</strong>
+<label><input type="radio" name="q3" value="a"> Mersin</label>
+<label><input type="radio" name="q3" value="b"> Hatay</label>
+<label><input type="radio" name="q3" value="c"> Adana</label>
+</div>
+<div class="quizq">
+<strong>4. Anavarza Antik Kenti hangi ilçenin yakınındadır?</strong>
+<label><input type="radio" name="q4" value="a"> Kozan</label>
+<label><input type="radio" name="q4" value="b"> Karataş</label>
+<label><input type="radio" name="q4" value="c"> Pozantı</label>
+</div>
+<div class="quizq">
+<strong>5. Yaşar Kemal'in tanınmış romanı hangisidir?</strong>
+<label><input type="radio" name="q5" value="a"> Tutunamayanlar</label>
+<label><input type="radio" name="q5" value="b"> İnce Memed</label>
+<label><input type="radio" name="q5" value="c"> Saatleri Ayarlama Enstitüsü</label>
+</div>
+<button type="submit">Yanıtlarımı kontrol et</button>
+<div class="result" id="quizResult"></div>
+</form>
+`,
+
+sources:`
+<h3>Kaynaklar ve doğrulama notları</h3>
+<ul class="source-list">
+<li><a href="https://adana.ktb.gov.tr/TR-60704/genel-bilgiler.html" target="_blank" rel="noopener">Adana İl Kültür ve Turizm Müdürlüğü – Genel Bilgiler</a></li>
+<li><a href="https://adana.ktb.gov.tr/TR-91684/tepebag-hoyugu-ve-kentsel-sit-alani-kazisi.html" target="_blank" rel="noopener">Adana İl Kültür ve Turizm Müdürlüğü – Tepebağ Höyüğü kazısı</a></li>
+<li><a href="https://kulturportali.gov.tr/turkiye/adana/gezilecekyer/anavarza-kalesi" target="_blank" rel="noopener">Türkiye Kültür Portalı – Anavarza</a></li>
+<li><a href="https://rota.adana.bel.tr/anla" target="_blank" rel="noopener">Adana Büyükşehir Belediyesi – Rota Adana</a></li>
+</ul>
+<p class="muted">İçerikler ilk sürümdür; her şehir dosyası yayımlanmadan önce bilgi, kaynak ve telif kontrolünden geçirilecektir.</p>
+`
+};
+
+const cityData={Adana:adana};
 
 const tabDefs=[
 ["overview","Genel bakış"],
@@ -495,622 +613,720 @@ const tabDefs=[
 ["sources","Kaynaklar"]
 ];
 
-/* ŞEHİR İÇERİKLERİ */
-const cityData={
-Adana:{
-overview:"Adana, Çukurova'nın bereketli toprakları üzerinde gelişmiş; tarımı, mutfağı, tarihî yapıları ve güçlü kültürel hayatıyla öne çıkan bir Akdeniz şehridir. Seyhan Nehri ve Taşköprü, şehrin simgeleri arasındadır.",
-geography:"Adana, Akdeniz Bölgesi'nin doğusunda yer alır. Çukurova'nın verimli alüvyal ovaları tarım açısından önemlidir. Seyhan ve Ceyhan nehirleri bölgenin su kaynakları arasındadır. Toros Dağları kuzeyde doğal bir eşik oluşturur.",
-history:"Adana ve çevresi, antik çağlardan günümüze uzanan çok katmanlı bir tarihe sahiptir. Anavarza Antik Kenti, Tepebağ Höyüğü ve Taşköprü şehrin tarihî mirasının önemli parçalarıdır. Bölge Roma, Bizans, Anadolu beylikleri ve Osmanlı dönemlerinde farklı kültürlerle şekillenmiştir.",
-literature:"Yaşar Kemal, Çukurova insanını, doğasını ve toplumsal yaşamını eserlerine taşıyan önemli romancılardandır. İnce Memed en tanınmış eseridir. Orhan Kemal, Bereketli Topraklar Üzerinde ve Hanımın Çiftliği gibi eserlerinde emekçilerin yaşamını anlatmıştır.",
-music:"Adana ve Çukurova çevresinde uzun hava, bozlak ve çeşitli türkü gelenekleri yaşar. Sözlü kültür, âşıklık geleneği ve yöresel ezgiler bölgenin müzik hafızasını oluşturur.",
-folklore:"Çukurova'nın halk kültüründe Karacaoğlan anlatıları, göç ve yayla yaşamı, halk hikâyeleri, düğün gelenekleri ve zengin mutfak kültürü önemli yer tutar.",
-quiz:[
-{q:"Adana'nın içinden geçen önemli nehir hangisidir?",a:["Kızılırmak","Seyhan","Meriç"],c:1},
-{q:"Çukurova hangi coğrafi bölgemizdedir?",a:["Akdeniz","Marmara","Doğu Anadolu"],c:0},
-{q:"İnce Memed romanının yazarı kimdir?",a:["Orhan Kemal","Reşat Nuri Güntekin","Yaşar Kemal"],c:2}
-],
-sources:["Adana İl Kültür ve Turizm Müdürlüğü","Türkiye Diyanet Vakfı İslâm Ansiklopedisi","Adana Büyükşehir Belediyesi kültür yayınları"]
-},
-
-Erzurum:{
-overview:"Erzurum, Doğu Anadolu'nun yüksek platolarında yer alan; tarihî yapıları, kış iklimi, halk oyunları, türküleri ve yetiştirdiği düşünce ve edebiyat insanlarıyla tanınan bir şehirdir.",
-geography:"Erzurum, yüksek rakımlı bir plato üzerinde kuruludur. Sert karasal iklim görülür; kışlar uzun ve soğuk, yazlar kısa ve serindir. Palandöken Dağları şehrin doğal görünümünün önemli bir parçasıdır.",
-history:"Erzurum, tarih boyunca Anadolu ile Kafkasya ve İran arasındaki yollar üzerinde stratejik konum taşımıştır. Çifte Minareli Medrese, Yakutiye Medresesi ve Erzurum Kalesi şehrin tarihî mirasındandır. 1919 Erzurum Kongresi, Millî Mücadele tarihinde önemli yere sahiptir.",
-literature:"Nef'î, hicivleri ve kasideleriyle tanınan 17. yüzyıl divan şairidir; Hasankale'de doğmuştur. Erzurumlu Emrah, saz şiiri geleneğinin tanınmış temsilcilerindendir. Erzurumlu İbrahim Hakkı, 1703'te Hasankale'de doğmuş; Marifetnâme adlı eseriyle tanınan mutasavvıf ve bilim insanıdır.",
-music:"Erzurum müzik kültüründe bar oyunları, davul-zurna ve yöresel türküler öne çıkar. Erzurum çarşı pazar gibi ezgiler yöreyle özdeşleşmiştir.",
-folklore:"Erzurum'un halk kültüründe dadaşlık geleneği, bar oyunları, âşıklık, kış gecesi sohbetleri ve halk hikâyeleri önemli yer tutar.",
-quiz:[
-{q:"Erzurum Kongresi hangi yıl toplanmıştır?",a:["1919","1923","1908"],c:0},
-{q:"Marifetnâme adlı eserin yazarı kimdir?",a:["Nef'î","Erzurumlu İbrahim Hakkı","Erzurumlu Emrah"],c:1},
-{q:"Erzurum'un simgeleşmiş halk oyunu hangisidir?",a:["Zeybek","Horon","Bar"],c:2}
-],
-sources:["Erzurum İl Kültür ve Turizm Müdürlüğü","Türkiye Diyanet Vakfı İslâm Ansiklopedisi","Atatürk Araştırma Merkezi yayınları"]
-}
-};
-
-/* UYGULAMA DURUMU */
 let currentCity="Adana";
 let currentTab="overview";
-let userData=loadUserData();
+let mapGroup=null;
 
-function loadUserData(){
-  try{
-    return JSON.parse(localStorage.getItem("atlas81_user"))||
-      {favorites:[],visited:[],notes:[],progress:{}};
-  }catch(e){
-    return {favorites:[],visited:[],notes:[],progress:{}};
-  }
+const storageKey="81Sair_myTurkey_v1";
+
+function readUserData(){
+try{
+const x=JSON.parse(localStorage.getItem(storageKey)||"{}");
+return{
+favorites:Array.isArray(x.favorites)?x.favorites:[],
+progress:x.progress&&typeof x.progress==="object"?x.progress:{},
+quizDone:Array.isArray(x.quizDone)?x.quizDone:[]
+};
+}catch{
+return{favorites:[],progress:{},quizDone:[]};
+}
+}
+
+let userData=readUserData();
+
+const normalize=s=>String(s||"")
+.toLocaleLowerCase("tr")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/ı/g,"i")
+.replace(/ş/g,"s")
+.replace(/ğ/g,"g")
+.replace(/ü/g,"u")
+.replace(/ö/g,"o")
+.replace(/ç/g,"c");
+
+function cityProgress(city){
+return userData.progress[city]||{};
+}
+
+function stageCount(city){
+return stages.filter(([k])=>cityProgress(city)[k]).length;
+}
+
+function isExplored(city){
+return stageCount(city)===5;
 }
 
 function save(){
-  localStorage.setItem("atlas81_user",JSON.stringify(userData));
-  renderStats();
-  renderProgress();
-  renderCityList();
+try{
+localStorage.setItem(storageKey,JSON.stringify(userData));
+}catch(e){
+console.warn("Kayıt yapılamadı",e);
 }
-
-function esc(s){
-  return String(s??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function slug(s){
-  return String(s).toLocaleLowerCase("tr-TR")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/ı/g,"i");
+renderStats();
+renderBadges();
+renderStages();
+renderCityList(document.getElementById("citySearch").value);
 }
 
 function renderStats(){
-  document.getElementById("visitedCount").textContent=userData.visited.length;
-  document.getElementById("favoriteCount").textContent=userData.favorites.length;
+document.getElementById("statExplored").textContent=provinces.filter(isExplored).length;
+document.getElementById("statFav").textContent=userData.favorites.length;
+document.getElementById("statStages").textContent=
+Object.values(userData.progress).reduce((n,p)=>n+stages.filter(([k])=>p&&p[k]).length,0);
+document.getElementById("statQuiz").textContent=userData.quizDone.length;
 }
 
-function renderProgress(){
-  let n=userData.visited.length;
-  let p=Math.round(n/81*100);
-  document.getElementById("progressText").textContent=
-    `${n} / 81 şehir keşfedildi (${p}%).`;
-  document.getElementById("progressBar").style.width=p+"%";
+function renderBadges(){
+const n=provinces.filter(isExplored).length;
+const fol=Object.values(userData.progress).filter(p=>p&&p.folklore).length;
+const mus=Object.values(userData.progress).filter(p=>p&&p.music).length;
+
+const items=[
+["İlk Keşif",n>=1],
+["Sözlü Kültür Kaşifi",fol>=10],
+["Anadolu'nun Sesi",mus>=10],
+["Türkiye Kaşifi",n>=25],
+["Büyük Keşif",n===81]
+];
+
+document.getElementById("badgeList").innerHTML=items.map(([t,ok])=>
+`<span class="badgeitem">${ok?"🏅":"◇"} ${t}</span>`
+).join("");
 }
 
-function renderCityList(){
-  let q=slug(document.getElementById("citySearch").value||"");
-  let list=provinces.filter(c=>slug(c).includes(q));
+function renderStages(){
+const p=cityProgress(currentCity);
 
-  document.getElementById("cityList").innerHTML=
-    list.map(c=>`
-      <button class="city-btn ${c===currentCity?"active":""}" data-city="${esc(c)}">
-        ${userData.favorites.includes(c)?"★ ":""}${esc(c)}
-      </button>
-    `).join("")||'<p class="muted">Şehir bulunamadı.</p>';
+document.getElementById("stageList").innerHTML=stages.map(([k,label])=>
+`<div class="progress-item">
+<span aria-hidden="true" style="color:${p[k]?"#547968":"#9aa3ad"};font-weight:800">${p[k]?"✓":"○"}</span>
+<span>${label}</span>
+</div>`
+).join("");
+
+document.getElementById("cityProgressText").textContent=
+`${stageCount(currentCity)} / 5 aşama tamamlandı.${isExplored(currentCity)?" Bu şehir keşfedildi!":""}`;
 }
 
 function renderTabs(){
-  document.getElementById("tabs").innerHTML=
-    tabDefs.map(([k,t])=>`
-      <button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${t}</button>
-    `).join("");
-}
-
-function getCityData(city){
-  return cityData[city]||{
-    overview:`${city}, ${regions[city]||"Türkiye"} Bölgesi'nde yer alan 81 ilimizden biridir. Bu şehir dosyası yerel tarih, coğrafya, edebiyat, müzik ve halk kültürü araştırmalarıyla geliştirilmeye açıktır.`,
-    geography:`${city} ilinin coğrafi özellikleri, iklimi, doğal alanları ve yer şekilleri bu bölümde ele alınacaktır.`,
-    history:`${city} ve çevresinin tarihî gelişimi, önemli yapıları ve kültürel mirası bu bölümde ayrıntılandırılacaktır.`,
-    literature:`${city} ile bağlantılı şairler, yazarlar, eserler ve edebî gelenekler araştırılarak bu alana eklenecektir.`,
-    music:`${city} yöresinin türküleri, halk müziği, çalgıları ve müzik insanları bu bölümde tanıtılacaktır.`,
-    folklore:`${city} yöresinin halk anlatıları, gelenekleri, halk oyunları, el sanatları ve sözlü kültürü bu bölümde tanıtılacaktır.`,
-    quiz:[
-      {q:`${city} hangi coğrafi bölgemizde yer alır?`,a:[regions[city]||"Türkiye","Marmara","Ege"],c:0},
-      {q:"Bir şehir atlasının temel amacı nedir?",a:["Yalnızca nüfus saymak","Kültürel mirası tanıtmak","Ürün satmak"],c:1},
-      {q:"Güvenilir bilgi için hangisi tercih edilmelidir?",a:["Kaynağı belirsiz paylaşım","Doğrulanmış yayınlar","Söylenti"],c:1}
-    ],
-    sources:["İlgili ilin İl Kültür ve Turizm Müdürlüğü","Türkiye Diyanet Vakfı İslâm Ansiklopedisi","Kültür ve Turizm Bakanlığı yayınları"]
-  };
+document.getElementById("tabs").innerHTML=tabDefs.map(([k,t])=>
+`<button class="tab ${k===currentTab?"active":""}" data-tab="${k}">${t}</button>`
+).join("");
 }
 
 function renderCity(){
-  let d=getCityData(currentCity);
+const d=cityData[currentCity];
+const i=provinces.indexOf(currentCity)+1;
 
-  document.getElementById("cityTitle").textContent=currentCity;
-  document.getElementById("cityRegion").textContent=regions[currentCity]||"Türkiye";
-  document.getElementById("favoriteBtn").textContent=
-    userData.favorites.includes(currentCity)?"★ Favorilerden çıkar":"☆ Favorilere ekle";
+document.getElementById("cityTitle").textContent=currentCity;
+document.getElementById("cityMeta").textContent=
+String(i).padStart(2,"0")+" · "+(regions[currentCity]||"TÜRKİYE").toLocaleUpperCase("tr");
 
-  renderTabs();
+document.getElementById("cityIntro").textContent=d?
+d.intro:
+"Bu şehrin dosyası kaynak taraması ve doğrulama aşamasında. İçerik hazırlandığında burada yayımlanacak.";
 
-  let html="";
+const fav=userData.favorites.includes(currentCity);
+const favButton=document.getElementById("favoriteBtn");
 
-  if(currentTab==="quiz"){
-    html=(d.quiz||[]).map((q,i)=>`
-      <div class="quiz-question">
-        <strong>${i+1}. ${esc(q.q)}</strong>
-        ${q.a.map((a,j)=>`
-          <label><input type="radio" name="quiz${i}" value="${j}"> ${esc(a)}</label>
-        `).join("")}
-        <div class="feedback" id="feedback${i}"></div>
-      </div>
-    `).join("")+
-    `<button class="btn primary" id="checkQuiz">Cevapları kontrol et</button>
-     <p class="feedback" id="quizResult"></p>`;
-  }
-  else if(currentTab==="sources"){
-    html="<ul>"+(d.sources||[]).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>"+
-      "<p class='muted'>Kaynaklar, şehir dosyası genişletilirken ilgili bilgiyle birlikte kontrol edilmelidir.</p>";
-  }
-  else{
-    html=`<p>${esc(d[currentTab]||"Bu bölüm hazırlanıyor.")}</p>`;
-  }
+favButton.textContent=fav?"★ Favorilerimde":"☆ Favorilere ekle";
+favButton.classList.toggle("saved",fav);
 
-  document.getElementById("cityContent").innerHTML=html;
+renderTabs();
 
-  if(!userData.visited.includes(currentCity)){
-    userData.visited.push(currentCity);
-    save();
-  }
+document.getElementById("cityContent").innerHTML=
+d&&d[currentTab]?
+d[currentTab]:
+`<div class="eyebrow">İçerik hazırlık aşamasında</div>
+<h3>${tabDefs.find(x=>x[0]===currentTab)?.[1]||"Şehir dosyası"}</h3>
+<p>Bu şehir için doğrulanmış, kaynaklı içerik hazırlanıyor. Eksik veya tahmine dayalı bilgi yayımlamak yerine bu alan şimdilik açıkça işaretlenmiştir.</p>`;
+
+renderStages();
+
+document.querySelectorAll(".province").forEach(x=>
+x.classList.toggle("active",x.dataset.city===currentCity)
+);
+
+document.querySelectorAll(".citybtn").forEach(x=>
+x.classList.toggle("active",x.dataset.city===currentCity)
+);
 }
 
-function selectCity(city){
-  if(!provinces.includes(city))return;
-
-  currentCity=city;
-  currentTab="overview";
-
-  renderCity();
-  renderCityList();
-  highlightMap();
-
-  document.getElementById("sehir").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+function openCity(city){
+if(!provinces.includes(city))return;
+currentCity=city;
+currentTab="overview";
+renderCity();
+document.getElementById("sehir").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function highlightMap(){
-  document.querySelectorAll(".province").forEach(p=>{
-    p.classList.toggle("selected",p.dataset.city===currentCity);
-  });
+function renderCityList(filter=""){
+const arr=provinces
+.filter(c=>normalize(c).includes(normalize(filter)))
+.sort((a,b)=>a.localeCompare(b,"tr"));
+
+document.getElementById("cityList").innerHTML=arr.map(c=>
+`<button class="citybtn ${c===currentCity?"active":""}" data-city="${c}">${c}${isExplored(c)?" ✓":""}</button>`
+).join("");
 }
 
-/* ŞEHİR LİSTESİ */
 document.getElementById("cityList").addEventListener("click",e=>{
-  let b=e.target.closest("[data-city]");
-  if(b)selectCity(b.dataset.city);
+const b=e.target.closest("[data-city]");
+if(b)openCity(b.dataset.city);
 });
 
-document.getElementById("citySearch").addEventListener("input",renderCityList);
-
-/* SEKME DEĞİŞTİRME */
-document.getElementById("tabs").addEventListener("click",e=>{
-  let b=e.target.closest("[data-tab]");
-  if(!b)return;
-  currentTab=b.dataset.tab;
-  renderCity();
+document.getElementById("citySearch").addEventListener("input",e=>{
+renderCityList(e.target.value);
 });
 
-/* FAVORİLER */
-document.getElementById("favoriteBtn").addEventListener("click",()=>{
-  let a=userData.favorites;
-  let i=a.indexOf(currentCity);
+function markStageVisited(tab){
+const key={
+history:"history",
+literature:"literature",
+folklore:"folklore",
+music:"music",
+quiz:"quiz"
+}[tab];
 
-  if(i>=0)a.splice(i,1);
-  else a.push(currentCity);
+if(!key)return;
 
-  save();
-  renderCity();
-});
+userData.progress[currentCity]??={};
 
-/* BİLGİ YARIŞMASI */
-document.getElementById("cityContent").addEventListener("click",e=>{
-  if(e.target.id!=="checkQuiz")return;
-
-  let d=getCityData(currentCity);
-  let score=0;
-
-  (d.quiz||[]).forEach((q,i)=>{
-    let v=document.querySelector(`input[name="quiz${i}"]:checked`);
-    let ok=!!v&&Number(v.value)===q.c;
-
-    if(ok)score++;
-
-    let f=document.getElementById("feedback"+i);
-    f.textContent=v?(ok?"Doğru cevap.":"Bu cevap doğru değil."):"Bu soruyu boş bıraktın.";
-    f.style.color=ok?"#28734e":"#a04a3f";
-  });
-
-  document.getElementById("quizResult").textContent=
-    `Sonuç: ${(d.quiz||[]).length} soruda ${score} doğru.`;
-});
-
-/* EDEBİYAT DEFTERİ */
-document.getElementById("saveNote").addEventListener("click",()=>{
-  let title=document.getElementById("noteTitle").value.trim();
-  let body=document.getElementById("noteText").value.trim();
-
-  if(!title&&!body){
-    alert("Önce bir not yaz.");
-    return;
-  }
-
-  userData.notes.unshift({
-    title:title||"Başlıksız not",
-    body,
-    date:new Date().toLocaleDateString("tr-TR")
-  });
-
-  save();
-  renderNotes();
-
-  document.getElementById("noteTitle").value="";
-  document.getElementById("noteText").value="";
-});
-
-function renderNotes(){
-  let el=document.getElementById("notesList");
-
-  el.innerHTML=userData.notes.length
-    ?userData.notes.map((n,i)=>`
-      <div class="note-item">
-        <strong>${esc(n.title)}</strong>
-        <p>${esc(n.body).replace(/\n/g,"<br>")}</p>
-        <small>${esc(n.date||"")}</small>
-        <button class="btn" data-delete-note="${i}">Sil</button>
-      </div>
-    `).join("")
-    :'<p class="muted">Henüz not eklemedin.</p>';
+if(!userData.progress[currentCity][key]){
+userData.progress[currentCity][key]=true;
+save();
+}
 }
 
-document.getElementById("notesList").addEventListener("click",e=>{
-  let b=e.target.closest("[data-delete-note]");
-  if(!b)return;
+document.getElementById("tabs").addEventListener("click",e=>{
+const b=e.target.closest("[data-tab]");
+if(!b)return;
 
-  userData.notes.splice(Number(b.dataset.deleteNote),1);
-  save();
-  renderNotes();
+currentTab=b.dataset.tab;
+markStageVisited(currentTab);
+renderCity();
 });
 
-/* SES KAYDI */
-document.getElementById("audioFile").addEventListener("change",e=>{
-  let f=e.target.files[0];
-  if(!f)return;
+document.getElementById("favoriteBtn").addEventListener("click",()=>{
+userData.favorites=userData.favorites.includes(currentCity)?
+userData.favorites.filter(x=>x!==currentCity):
+[...userData.favorites,currentCity];
 
-  let p=document.getElementById("audioPlayer");
-
-  if(p.dataset.url)URL.revokeObjectURL(p.dataset.url);
-
-  let u=URL.createObjectURL(f);
-  p.src=u;
-  p.dataset.url=u;
-  p.classList.remove("hidden");
-  p.load();
+save();
+renderCity();
 });
 
-/* YEDEKLEME */
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+const url=location.href.split("#")[0]+"#sehir";
+const button=document.getElementById("shareBtn");
+
+try{
+await navigator.clipboard.writeText(url);
+button.textContent="Bağlantı kopyalandı";
+}catch{
+button.textContent="Kopyalama desteklenmiyor";
+}
+});
+
+document.getElementById("cityContent").addEventListener("submit",e=>{
+if(e.target.id!=="quizForm")return;
+
+e.preventDefault();
+
+const ans={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"};
+let score=0;
+
+for(const [q,a] of Object.entries(ans)){
+if(e.target.querySelector(`input[name="${q}"]:checked`)?.value===a)score++;
+}
+
+const r=document.getElementById("quizResult");
+r.style.display="block";
+r.textContent=`Sonuç: ${score}/5 doğru. ${score>=3?"Yarışma aşamasını tamamladın.":"Biraz daha çalışıp tekrar deneyebilirsin."}`;
+
+if(score>=3&&!userData.quizDone.includes(currentCity)){
+userData.quizDone.push(currentCity);
+userData.progress[currentCity]??={};
+userData.progress[currentCity].quiz=true;
+save();
+renderCity();
+}
+});
+
 document.getElementById("exportData").addEventListener("click",()=>{
-  let blob=new Blob([JSON.stringify(userData,null,2)],{
-    type:"application/json"
-  });
+const blob=new Blob([JSON.stringify(userData,null,2)],{type:"application/json"});
+const a=document.createElement("a");
+const url=URL.createObjectURL(blob);
 
-  let url=URL.createObjectURL(blob);
-  let a=document.createElement("a");
+a.href=url;
+a.download="benim-turkiyem-kesiflerim.json";
+a.click();
 
-  a.href=url;
-  a.download="81-ilde-81-sair-yedek.json";
-  a.click();
-
-  URL.revokeObjectURL(url);
-});
-
-document.getElementById("importButton").addEventListener("click",()=>{
-  document.getElementById("importFile").click();
-});
-
-document.getElementById("importFile").addEventListener("change",async e=>{
-  let f=e.target.files[0];
-  if(!f)return;
-
-  try{
-    let d=JSON.parse(await f.text());
-
-    if(!d||!Array.isArray(d.favorites)||
-       !Array.isArray(d.visited)||!Array.isArray(d.notes)){
-      throw Error();
-    }
-
-    userData={
-      favorites:d.favorites,
-      visited:d.visited,
-      notes:d.notes,
-      progress:d.progress||{}
-    };
-
-    save();
-    renderNotes();
-    renderCity();
-
-  }catch(err){
-    alert("Yedek dosyası okunamadı veya biçimi geçersiz.");
-  }
-
-  e.target.value="";
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
 /* TÜRKİYE HARİTASI */
-const mapSvg=document.getElementById("turkeyMap");
-const mapLayer=document.getElementById("mapLayer");
-const mapStatus=document.getElementById("mapStatus");
 
-const geoUrls=[
-  "https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson",
-  "https://cdn.jsdelivr.net/gh/theaiagent/turkiye_iller_geojson@main/turkiye_iller.geojson"
+function getFeatureName(f){
+const p=f.properties||{};
+for(const k of ["il_adi","name","Name","NAME_1","NAME","province","NAME_TR","name_tr","adi","ADI"]){
+if(p[k])return String(p[k]);
+}
+return String(f.name||"");
+}
+
+function coordinatesOf(geometry,out=[]){
+if(!geometry)return out;
+
+const walk=x=>{
+if(typeof x[0]==="number")out.push(x);
+else x.forEach(walk);
+};
+
+walk(geometry.coordinates);
+return out;
+}
+
+function geometryPath(geometry,project){
+let d="";
+
+const ringPath=ring=>{
+ring.forEach((pt,i)=>{
+const [x,y]=project(pt);
+d+=(i?"L":"M")+x.toFixed(2)+","+y.toFixed(2);
+});
+d+="Z";
+};
+
+const polygon=poly=>poly.forEach(ringPath);
+
+if(geometry.type==="Polygon"){
+polygon(geometry.coordinates);
+}else if(geometry.type==="MultiPolygon"){
+geometry.coordinates.forEach(polygon);
+}
+
+return d;
+}
+
+function drawGeoJSON(geo){
+const svg=document.getElementById("turkeyMap");
+const ns="http://www.w3.org/2000/svg";
+
+svg.innerHTML="";
+
+const features=geo.features;
+const all=[];
+
+features.forEach(f=>coordinatesOf(f.geometry,all));
+
+if(!all.length)throw Error("Koordinat verisi boş");
+
+let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+
+all.forEach(([x,y])=>{
+minX=Math.min(minX,x);
+maxX=Math.max(maxX,x);
+minY=Math.min(minY,y);
+maxY=Math.max(maxY,y);
+});
+
+const W=1000,H=500,pad=22;
+const scale=Math.min(
+(W-pad*2)/(maxX-minX),
+(H-pad*2)/(maxY-minY)
+);
+
+const offsetX=(W-(maxX-minX)*scale)/2;
+const offsetY=(H-(maxY-minY)*scale)/2;
+
+const project=([x,y])=>[
+offsetX+(x-minX)*scale,
+H-offsetY-(y-minY)*scale
 ];
 
-let mapTransform={x:0,y:0,w:1000,h:560};
-let drag=null;
-let dragMoved=false;
+const root=document.createElementNS(ns,"g");
+const shapes=document.createElementNS(ns,"g");
+const labels=document.createElementNS(ns,"g");
 
-function featureName(f){
-  let p=f.properties||{};
-  let vals=[
-    p.name,p.NAME,p.il_adi,p.İL_ADI,p.il,p.Il,p.IL,
-    p.Province,p.province,p.ad,p.Ad,p.sehir,p.Şehir
-  ];
+root.appendChild(shapes);
+root.appendChild(labels);
+svg.appendChild(root);
 
-  for(let v of vals){
-    if(typeof v==="string"&&v.trim())return v.trim();
-  }
+const featureByCity=new Map();
 
-  return "";
+features.forEach(f=>{
+const name=getFeatureName(f);
+const canonical=provinces.find(c=>normalize(c)===normalize(name));
+
+if(!canonical)return;
+
+const path=document.createElementNS(ns,"path");
+path.setAttribute("d",geometryPath(f.geometry,project));
+path.setAttribute("class","province");
+path.dataset.city=canonical;
+
+const plate=String(provinces.indexOf(canonical)+1).padStart(2,"0");
+const title=document.createElementNS(ns,"title");
+
+title.textContent=plate+" · "+canonical;
+path.appendChild(title);
+
+path.addEventListener("click",()=>{
+if(!mapDragOccurred)openCity(canonical);
+});
+
+shapes.appendChild(path);
+featureByCity.set(canonical,f);
+});
+
+const matched=shapes.querySelectorAll("path").length;
+
+if(matched!==81){
+throw Error("81 il yerine "+matched+" il eşleşti");
 }
 
-function matchProvince(name){
-  let n=slug(name);
+provinces.forEach(city=>{
+const f=featureByCity.get(city);
+if(!f)return;
 
-  return provinces.find(p=>slug(p)===n)||
-    provinces.find(p=>slug(p).startsWith(n)||n.startsWith(slug(p)));
+const pts=coordinatesOf(f.geometry,[]);
+if(!pts.length)return;
+
+const avg=[
+pts.reduce((s,p)=>s+p[0],0)/pts.length,
+pts.reduce((s,p)=>s+p[1],0)/pts.length
+];
+
+const [x,y]=project(avg);
+const g=document.createElementNS(ns,"g");
+
+g.setAttribute("class","map-label");
+g.setAttribute("transform",`translate(${x},${y})`);
+
+const plate=document.createElementNS(ns,"text");
+plate.setAttribute("class","plate");
+plate.setAttribute("y","-1");
+plate.textContent=String(provinces.indexOf(city)+1).padStart(2,"0");
+
+const name=document.createElementNS(ns,"text");
+name.setAttribute("class","cityname");
+name.setAttribute("y","7");
+name.textContent=city;
+
+g.appendChild(plate);
+g.appendChild(name);
+labels.appendChild(g);
+});
+
+mapGroup=root;
+resetMapView();
+
+return matched;
 }
 
-function coordsOf(g,out){
-  if(!g)return;
+async function getJSON(url,timeout=12000){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),timeout);
 
-  if(g.type==="Polygon"){
-    g.coordinates.forEach(r=>r.forEach(c=>out.push(c)));
-  }
-  else if(g.type==="MultiPolygon"){
-    g.coordinates.forEach(poly=>
-      poly.forEach(r=>r.forEach(c=>out.push(c)))
-    );
-  }
+try{
+const r=await fetch(url,{signal:controller.signal,cache:"force-cache"});
+if(!r.ok)throw Error("HTTP "+r.status);
+return await r.json();
+}finally{
+clearTimeout(timer);
 }
-
-function pathFor(g,project){
-  let polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
-  let d="";
-
-  polys.forEach(poly=>{
-    poly.forEach(ring=>{
-      ring.forEach((c,i)=>{
-        let [x,y]=project(c);
-        d+=(i?"L":"M")+x.toFixed(2)+","+y.toFixed(2);
-      });
-      d+="Z";
-    });
-  });
-
-  return d;
-}
-
-function drawMap(data){
-  let features=data.features||[];
-
-  if(!features.length){
-    throw Error("GeoJSON içinde il verisi bulunamadı.");
-  }
-
-  let all=[];
-  features.forEach(f=>coordsOf(f.geometry,all));
-
-  let xs=all.map(c=>c[0]);
-  let ys=all.map(c=>c[1]);
-
-  let minX=Math.min(...xs);
-  let maxX=Math.max(...xs);
-  let minY=Math.min(...ys);
-  let maxY=Math.max(...ys);
-
-  let pad=22;
-  let scale=Math.min(
-    (1000-pad*2)/(maxX-minX),
-    (560-pad*2)/(maxY-minY)
-  );
-
-  let ox=(1000-(maxX-minX)*scale)/2;
-  let oy=(560-(maxY-minY)*scale)/2;
-
-  let project=c=>[
-    ox+(c[0]-minX)*scale,
-    560-(oy+(c[1]-minY)*scale)
-  ];
-
-  let found=new Set();
-  mapLayer.innerHTML="";
-
-  features.forEach(f=>{
-    let city=matchProvince(featureName(f));
-    if(!city)return;
-
-    found.add(city);
-
-    let path=document.createElementNS(
-      "http://www.w3.org/2000/svg",
-      "path"
-    );
-
-    path.setAttribute("d",pathFor(f.geometry,project));
-    path.setAttribute("class","province");
-    path.dataset.city=city;
-
-    path.addEventListener("click",()=>{
-      if(!dragMoved)selectCity(city);
-    });
-
-    mapLayer.appendChild(path);
-  });
-
-  if(found.size<70){
-    throw Error("Harita verisindeki il adları eşleştirilemedi ("+found.size+"/81).");
-  }
-
-  mapStatus.textContent=`Harita hazır: ${found.size} il. Bir ile dokunarak keşfet.`;
-
-  highlightMap();
-  resetMapView();
 }
 
 async function loadMap(){
-  mapStatus.textContent="Türkiye haritası yükleniyor…";
-  let lastError;
+const status=document.getElementById("mapStatus");
 
-  for(let url of geoUrls){
-    try{
-      let r=await fetch(url,{cache:"no-store"});
+status.textContent="Harita verisi alınıyor…";
 
-      if(!r.ok)throw Error("Sunucu yanıtı: "+r.status);
+const sources=[
+"https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson",
+"https://cdn.jsdelivr.net/gh/theaiagent/turkiye_iller_geojson@main/turkiye_iller.geojson"
+];
 
-      let data=await r.json();
-      drawMap(data);
-      return;
+let last;
 
-    }catch(e){
-      lastError=e;
-    }
-  }
+for(const url of sources){
+try{
+const geo=await getJSON(url);
 
-  mapStatus.textContent=
-    "Harita şu anda yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile. "+
-    (lastError?.message||"Bağlantı hatası");
+if(geo?.type!=="FeatureCollection"||
+!Array.isArray(geo.features)||
+geo.features.length!==81){
+throw Error("Kaynak 81 il içermiyor");
+}
+
+const n=drawGeoJSON(geo);
+
+status.textContent=`Harita yüklendi · ${n} il. Haritadan bir şehre dokunabilirsin.`;
+return;
+
+}catch(e){
+last=e;
+console.warn("Harita kaynağı denenemedi:",url,e);
+}
+}
+
+document.getElementById("turkeyMap").innerHTML=
+'<text x="500" y="220" text-anchor="middle" fill="#687789">Harita verisi alınamadı</text><text x="500" y="245" text-anchor="middle" fill="#687789" font-size="15">Aşağıdaki şehir listesini kullanabilirsin</text>';
+
+status.textContent="Harita bağlantısı başarısız: "+(last?.message||"bilinmeyen hata");
+}
+
+/* HARİTA KONTROLLERİ */
+
+const mapSvg=document.getElementById("turkeyMap");
+
+const mapFull={x:0,y:0,w:1000,h:500};
+
+let mapView={...mapFull};
+let dragState=null;
+let dragJustEnded=false;
+let mapDragOccurred=false;
+
+const mapPointers=new Map();
+let pinchState=null;
+
+function clampMapView(){
+mapView.w=Math.max(180,Math.min(mapFull.w,mapView.w));
+mapView.h=Math.max(90,Math.min(mapFull.h,mapView.h));
+
+mapView.x=Math.max(
+mapFull.x,
+Math.min(mapFull.x+mapFull.w-mapView.w,mapView.x)
+);
+
+mapView.y=Math.max(
+mapFull.y,
+Math.min(mapFull.y+mapFull.h-mapView.h,mapView.y)
+);
 }
 
 function applyMapView(){
-  mapSvg.setAttribute(
-    "viewBox",
-    `${mapTransform.x} ${mapTransform.y} ${mapTransform.w} ${mapTransform.h}`
-  );
+clampMapView();
+
+mapSvg.setAttribute(
+"viewBox",
+`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`
+);
+}
+
+function zoomMap(factor,cx=mapView.x+mapView.w/2,cy=mapView.y+mapView.h/2){
+if(!mapGroup)return;
+
+const rx=(cx-mapView.x)/mapView.w;
+const ry=(cy-mapView.y)/mapView.h;
+
+const nw=Math.max(180,Math.min(mapFull.w,mapView.w*factor));
+const nh=Math.max(90,Math.min(mapFull.h,mapView.h*factor));
+
+mapView={
+x:cx-rx*nw,
+y:cy-ry*nh,
+w:nw,
+h:nh
+};
+
+applyMapView();
 }
 
 function resetMapView(){
-  mapTransform={x:0,y:0,w:1000,h:560};
-  applyMapView();
+mapView={...mapFull};
+applyMapView();
 }
 
-function zoomMap(factor,cx=mapTransform.x+mapTransform.w/2,
-                 cy=mapTransform.y+mapTransform.h/2){
-
-  let nw=Math.max(180,Math.min(1000,mapTransform.w*factor));
-  let nh=nw*560/1000;
-
-  let rx=(cx-mapTransform.x)/mapTransform.w;
-  let ry=(cy-mapTransform.y)/mapTransform.h;
-
-  mapTransform.x=cx-rx*nw;
-  mapTransform.y=cy-ry*nh;
-  mapTransform.w=nw;
-  mapTransform.h=nh;
-
-  mapTransform.x=Math.max(0,Math.min(1000-nw,mapTransform.x));
-  mapTransform.y=Math.max(0,Math.min(560-nh,mapTransform.y));
-
-  applyMapView();
+function getMapDistance(a,b){
+return Math.hypot(a.x-b.x,a.y-b.y);
 }
+
+function getMapCenter(a,b){
+return{
+x:(a.x+b.x)/2,
+y:(a.y+b.y)/2
+};
+}
+
+mapSvg.style.touchAction="none";
+mapSvg.style.userSelect="none";
 
 document.getElementById("zoomIn").addEventListener("click",()=>{
-  zoomMap(.8);
+zoomMap(.75);
 });
 
 document.getElementById("zoomOut").addEventListener("click",()=>{
-  zoomMap(1.25);
+zoomMap(1.33);
 });
 
-document.getElementById("resetMap").addEventListener("click",resetMapView);
+document.getElementById("resetMap").addEventListener("click",()=>{
+resetMapView();
+});
 
 mapSvg.addEventListener("wheel",e=>{
-  e.preventDefault();
+if(!mapGroup)return;
 
-  let r=mapSvg.getBoundingClientRect();
+e.preventDefault();
 
-  let x=mapTransform.x+
-    (e.clientX-r.left)/r.width*mapTransform.w;
+const rect=mapSvg.getBoundingClientRect();
+const px=(e.clientX-rect.left)/rect.width;
+const py=(e.clientY-rect.top)/rect.height;
 
-  let y=mapTransform.y+
-    (e.clientY-r.top)/r.height*mapTransform.h;
-
-  zoomMap(e.deltaY<0?.85:1.18,x,y);
-
+zoomMap(
+e.deltaY<0?.85:1.18,
+mapView.x+px*mapView.w,
+mapView.y+py*mapView.h
+);
 },{passive:false});
 
 mapSvg.addEventListener("pointerdown",e=>{
-  if(e.target.closest(".province"))return;
+if(!mapGroup)return;
+if(e.pointerType==="mouse"&&e.button!==0)return;
 
-  drag={
-    x:e.clientX,
-    y:e.clientY,
-    view:{...mapTransform}
-  };
+e.preventDefault();
 
-  dragMoved=false;
-  mapSvg.classList.add("dragging");
-  mapSvg.setPointerCapture(e.pointerId);
+mapSvg.setPointerCapture(e.pointerId);
+
+mapPointers.set(e.pointerId,{
+x:e.clientX,
+y:e.clientY
+});
+
+if(mapPointers.size===1){
+dragState={
+pointerId:e.pointerId,
+startX:e.clientX,
+startY:e.clientY,
+viewX:mapView.x,
+viewY:mapView.y,
+moved:false
+};
+
+pinchState=null;
+mapDragOccurred=false;
+}
+
+if(mapPointers.size===2){
+dragState=null;
+
+const points=[...mapPointers.values()];
+
+pinchState={
+distance:getMapDistance(points[0],points[1])
+};
+}
 });
 
 mapSvg.addEventListener("pointermove",e=>{
-  if(!drag)return;
+if(!mapPointers.has(e.pointerId))return;
 
-  let r=mapSvg.getBoundingClientRect();
-
-  let dx=(e.clientX-drag.x)/r.width*drag.view.w;
-  let dy=(e.clientY-drag.y)/r.height*drag.view.h;
-
-  if(Math.abs(dx)+Math.abs(dy)>3)dragMoved=true;
-
-  mapTransform.x=Math.max(
-    0,
-    Math.min(1000-mapTransform.w,drag.view.x-dx)
-  );
-
-  mapTransform.y=Math.max(
-    0,
-    Math.min(560-mapTransform.h,drag.view.y-dy)
-  );
-
-  applyMapView();
+mapPointers.set(e.pointerId,{
+x:e.clientX,
+y:e.clientY
 });
 
-mapSvg.addEventListener("pointerup",()=>{
-  drag=null;
-  mapSvg.classList.remove("dragging");
-  setTimeout(()=>dragMoved=false,80);
-});
+if(mapPointers.size===2){
+const points=[...mapPointers.values()];
+const distance=getMapDistance(points[0],points[1]);
 
-mapSvg.addEventListener("pointercancel",()=>{
-  drag=null;
-  mapSvg.classList.remove("dragging");
-});
+if(pinchState&&distance>0){
+const factor=pinchState.distance/distance;
+const center=getMapCenter(points[0],points[1]);
+const rect=mapSvg.getBoundingClientRect();
 
-/* BAŞLAT */
-function init(){
-  document.getElementById("cityCount").textContent=provinces.length;
+const px=(center.x-rect.left)/rect.width;
+const py=(center.y-rect.top)/rect.height;
 
-  renderCityList();
-  renderCity();
-  renderStats();
-  renderProgress();
-  renderNotes();
+zoomMap(
+factor,
+mapView.x+px*mapView.w,
+mapView.y+py*mapView.h
+);
 
-  loadMap();
+mapDragOccurred=true;
+dragJustEnded=true;
 }
 
-init();
+pinchState={distance};
+return;
+}
+
+if(!dragState||e.pointerId!==dragState.pointerId)return;
+
+const rect=mapSvg.getBoundingClientRect();
+
+const dx=e.clientX-dragState.startX;
+const dy=e.clientY-dragState.startY;
+
+if(Math.abs(dx)>4||Math.abs(dy)>4){
+dragState.moved=true;
+mapDragOccurred=true;
+}
+
+if(!dragState.moved)return;
+
+mapView.x=dragState.viewX-dx*mapView.w/rect.width;
+mapView.y=dragState.viewY-dy*mapView.h/rect.height;
+
+applyMapView();
+});
+
+function endMapPointer(e){
+if(!mapPointers.has(e.pointerId))return;
+
+mapPointers.delete(e.pointerId);
+
+if(dragState&&dragState.pointerId===e.pointerId){
+if(dragState.moved){
+dragJustEnded=true;
+}
+dragState=null;
+}
+
+if(mapPointers.size===1){
+const remaining=[...mapPointers.entries()][0];
+
+dragState={
+pointerId:remaining[0],
+startX:remaining[1].x,
+startY:remaining[1].y,
+viewX:mapView.x,
+viewY:mapView.y,
+moved:false
+};
+
+pinchState=null;
+
+}else if(mapPointers.size===0){
+dragState=null;
+pinchState=null;
+}
+}
+
+mapSvg.addEventListener("pointerup",endMapPointer);
+mapSvg.addEventListener("pointercancel",endMapPointer);
+mapSvg.addEventListener("lostpointercapture",endMapPointer);
+
+/* Sürükleme sonrasında yanlışlıkla şehir açılmasını önler. */
+mapSvg.addEventListener("click",e=>{
+if(dragJustEnded){
+e.preventDefault();
+e.stopImmediatePropagation();
+dragJustEnded=false;
+mapDragOccurred=false;
+}
+},true);
+
+/* SAYFA BAŞLANGICI */
+
+renderCityList();
+renderCity();
+renderStats();
+renderBadges();
+loadMap();
 
 </script>
 </body>
