@@ -141,26 +141,155 @@ async function loadMap(){const status=document.getElementById("mapStatus");statu
 const mapSvg=document.getElementById("turkeyMap");
 const mapFull={x:0,y:0,w:1000,h:500};
 let mapView={...mapFull},dragState=null;
-function applyMapView(){mapSvg.setAttribute("viewBox",`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`)}
-function zoomMap(factor,cx=mapView.x+mapView.w/2,cy=mapView.y+mapView.h/2){
- if(!mapGroup)return;
- const nw=Math.max(180,Math.min(mapFull.w,mapView.w*factor));
- const nh=Math.max(90,Math.min(mapFull.h,mapView.h*factor));
- const rx=(cx-mapView.x)/mapView.w,ry=(cy-mapView.y)/mapView.h;
- mapView={x:cx-rx*nw,y:cy-ry*nh,w:nw,h:nh};
- mapView.x=Math.max(mapFull.x,Math.min(mapFull.x+mapFull.w-mapView.w,mapView.x));
- mapView.y=Math.max(mapFull.y,Math.min(mapFull.y+mapFull.h-mapView.h,mapView.y));
- applyMapView();
+
+function clampMapView() {
+    mapView.w = Math.max(180, Math.min(mapFull.w, mapView.w));
+    mapView.h = Math.max(90, Math.min(mapFull.h, mapView.h));
+
+    mapView.x = Math.max(
+        mapFull.x,
+        Math.min(mapFull.x + mapFull.w - mapView.w, mapView.x)
+    );
+
+    mapView.y = Math.max(
+        mapFull.y,
+        Math.min(mapFull.y + mapFull.h - mapView.h, mapView.y)
+    );
 }
-function resetMapView(){mapView={...mapFull};applyMapView()}
-document.getElementById("zoomIn").addEventListener("click",()=>zoomMap(.75));
-document.getElementById("zoomOut").addEventListener("click",()=>zoomMap(1.33));
-document.getElementById("resetMap").addEventListener("click",resetMapView);
-mapSvg.addEventListener("wheel",e=>{if(!mapGroup)return;e.preventDefault();const rect=mapSvg.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width,py=(e.clientY-rect.top)/rect.height;zoomMap(e.deltaY<0?.85:1.18,mapView.x+px*mapView.w,mapView.y+py*mapView.h)},{passive:false});
-mapSvg.addEventListener("pointerdown",e=>{if(!mapGroup||e.target.closest("path"))return;dragState={x:e.clientX,y:e.clientY,view:{...mapView}};mapSvg.classList.add("dragging");mapSvg.setPointerCapture(e.pointerId)});
-mapSvg.addEventListener("pointermove",e=>{if(!dragState)return;const rect=mapSvg.getBoundingClientRect(),dx=(e.clientX-dragState.x)*mapView.w/rect.width,dy=(e.clientY-dragState.y)*mapView.h/rect.height;mapView.x=Math.max(0,Math.min(1000-mapView.w,dragState.view.x-dx));mapView.y=Math.max(0,Math.min(500-mapView.h,dragState.view.y-dy));applyMapView()});
-function stopMapDrag(){dragState=null;mapSvg.classList.remove("dragging")}
-mapSvg.addEventListener("pointerup",stopMapDrag);mapSvg.addEventListener("pointercancel",stopMapDrag);
+
+function applyMapView() {
+    clampMapView();
+    mapSvg.setAttribute(
+        "viewBox",
+        `${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`
+    );
+}
+
+function zoomMap(factor, cx = mapView.x + mapView.w / 2,
+    cy = mapView.y + mapView.h / 2) {
+
+    if (!mapGroup) return;
+
+    const rx = (cx - mapView.x) / mapView.w;
+    const ry = (cy - mapView.y) / mapView.h;
+
+    const nw = Math.max(180, Math.min(mapFull.w, mapView.w * factor));
+    const nh = Math.max(90, Math.min(mapFull.h, mapView.h * factor));
+
+    mapView = {
+        x: cx - rx * nw,
+        y: cy - ry * nh,
+        w: nw,
+        h: nh
+    };
+
+    applyMapView();
+}
+
+function resetMapView() {
+    mapView = { ...mapFull };
+    applyMapView();
+}
+
+mapSvg.style.touchAction = "none";
+mapSvg.style.userSelect = "none";
+mapSvg.style.cursor = "grab";
+
+document.getElementById("zoomIn").addEventListener("click", () => {
+    zoomMap(0.75);
+});
+
+document.getElementById("zoomOut").addEventListener("click", () => {
+    zoomMap(1.33);
+});
+
+document.getElementById("resetMap").addEventListener("click", resetMapView);
+
+mapSvg.addEventListener("wheel", e => {
+    if (!mapGroup) return;
+
+    e.preventDefault();
+
+    const rect = mapSvg.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    zoomMap(
+        e.deltaY < 0 ? 0.85 : 1.18,
+        mapView.x + px * mapView.w,
+        mapView.y + py * mapView.h
+    );
+}, { passive: false });
+
+let dragJustEnded = false;
+
+mapSvg.addEventListener("pointerdown", e => {
+    if (!mapGroup || e.button > 0) return;
+
+    dragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        viewX: mapView.x,
+        viewY: mapView.y,
+        moved: false
+    };
+
+    mapSvg.style.cursor = "grabbing";
+    mapSvg.setPointerCapture(e.pointerId);
+});
+
+mapSvg.addEventListener("pointermove", e => {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+
+    const rect = mapSvg.getBoundingClientRect();
+
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        dragState.moved = true;
+    }
+
+    if (!dragState.moved) return;
+
+    mapView.x = dragState.viewX -
+        dx * mapView.w / rect.width;
+
+    mapView.y = dragState.viewY -
+        dy * mapView.h / rect.height;
+
+    applyMapView();
+});
+
+function stopMapDrag(e) {
+    if (!dragState) return;
+    if (e && e.pointerId !== dragState.pointerId) return;
+
+    const wasMoved = dragState.moved;
+
+    dragState = null;
+    mapSvg.style.cursor = "grab";
+
+    if (wasMoved) {
+        dragJustEnded = true;
+        setTimeout(() => {
+            dragJustEnded = false;
+        }, 250);
+    }
+}
+
+mapSvg.addEventListener("pointerup", stopMapDrag);
+mapSvg.addEventListener("pointercancel", stopMapDrag);
+mapSvg.addEventListener("lostpointercapture", stopMapDrag);
+
+mapSvg.addEventListener("click", e => {
+    if (dragJustEnded) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        dragJustEnded = false;
+    }
+}, true);
 renderCityList();renderCity();renderStats();renderBadges();loadMap();
 </script>
 </body>
