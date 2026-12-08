@@ -19,7 +19,7 @@ main{max-width:1180px;margin:26px auto;padding:0 16px}.hero{display:grid;grid-te
 .explorer{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.mapbox{padding:16px;min-height:420px}.maptools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 input,select,button{font:inherit}input[type=search]{flex:1;min-width:170px;border:1px solid var(--line);background:white;border-radius:10px;padding:11px 12px}
 button{border:0;border-radius:10px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}button.secondary{background:#eee7db;color:var(--navy)}button.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
-#turkeyMap{width:100%;height:430px;display:block;background:#f8f5ee;border-radius:12px;touch-action:pan-y;overflow:visible}
+#turkeyMap{width:100%;height:430px;display:block;background:#f8f5ee;border-radius:12px;touch-action:none;overflow:visible;cursor:grab}#turkeyMap.dragging{cursor:grabbing}
 .province{fill:#d9d3c7;stroke:#fffdf8;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}.province:hover{fill:#d4b47c}.province.active{fill:var(--gold);stroke:var(--navy);stroke-width:1.8}.map-label{pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#f8f5ee;stroke-width:1.5px;stroke-linejoin:round;fill:#172d48;font-weight:800}.map-label .plate{font-size:8px}.map-label .cityname{font-size:6.2px;font-weight:700}
 .mapnote{font-size:.78rem;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.citylist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:355px;overflow:auto;margin-top:12px}.citybtn{background:#f4efe5;color:var(--navy);padding:8px 5px;font-size:.82rem;border:1px solid transparent}.citybtn:hover,.citybtn.active{border-color:var(--gold);background:#efe2ca}
 .detail{margin-top:28px;scroll-margin-top:75px}.cityhero{background:linear-gradient(120deg,#1a3552,#365875);color:white;padding:24px;border-radius:17px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.cityhero h2{color:white;font-size:2rem;margin:3px 0}.cityhero p{color:#e3eaf0;max-width:700px}.citymeta{color:#efd7ad;font-size:.82rem;font-weight:700}.cityactions{display:flex;gap:8px;flex-wrap:wrap}.cityactions button{background:white;color:var(--navy)}.cityactions button.saved{background:#efd7ad}
@@ -38,7 +38,7 @@ footer{margin-top:40px;background:var(--navy);color:#dce5ec;padding:25px 18px;te
 <section class="hero"><div class="panel"><div class="eyebrow">Kültür atlasına hoş geldin</div><h2>Türkiye'yi şehirlerin hikâyeleriyle keşfet.</h2><p>Her şehir; coğrafyası, tarihi, edebiyatı, müziği ve sözlü kültürüyle ayrı bir dünyadır. Haritadan bir şehir seç, keşfetmeye başla. İçerikler kaynak gösterilerek ve doğrulanarak hazırlanır.</p><p class="muted">İlk şehir dosyası Adana ile açılıyor. Diğer şehirlerin içerikleri doğrulama sürecinden geçtikçe sırayla eklenecek.</p></div>
 <div class="panel"><div class="eyebrow">Keşif istatistiklerin</div><div class="stats"><div class="stat"><strong id="statExplored">0</strong><span>Tamamlanan şehir</span></div><div class="stat"><strong id="statFav">0</strong><span>Favori şehir</span></div><div class="stat"><strong id="statStages">0</strong><span>Tamamlanan aşama</span></div><div class="stat"><strong id="statQuiz">0</strong><span>Bitirilen yarışma</span></div></div></div></section>
 <div class="sectionhead" id="kesfet"><div><div class="eyebrow">01 / Coğrafi keşif</div><h2>Türkiye haritası</h2></div><p>Bir şehre dokunarak dosyasını aç.</p></div>
-<section class="explorer"><div class="panel mapbox"><div class="maptools"><input id="citySearch" type="search" placeholder="Şehir ara…"><button class="secondary" id="resetMap">Haritayı sıfırla</button></div>
+<section class="explorer"><div class="panel mapbox"><div class="maptools"><input id="citySearch" type="search" placeholder="Şehir ara…"><button class="secondary" id="zoomIn" type="button" aria-label="Haritayı yakınlaştır">＋</button><button class="secondary" id="zoomOut" type="button" aria-label="Haritayı uzaklaştır">−</button><button class="secondary" id="resetMap" type="button">Görünümü sıfırla</button></div>
 <svg id="turkeyMap" viewBox="0 0 1000 500" role="img" aria-label="Türkiye'nin 81 il haritası"><text x="350" y="160" text-anchor="middle" fill="#687789">Türkiye haritası hazırlanıyor…</text></svg><div class="mapnote" id="mapStatus" aria-live="polite">Harita verisi hazırlanıyor. Yüklenemezse şehir listesini kullanabilirsin.</div></div>
 <div class="panel"><div class="eyebrow">Şehir dizini</div><h3>81 şehir</h3><p class="muted">İçerikler alfabetik sırayla hazırlanıyor.</p><div class="citylist" id="cityList"></div></div></section>
 <section class="detail" id="sehir"><div class="cityhero"><div><div class="citymeta" id="cityMeta">01 · AKDENİZ BÖLGESİ</div><h2 id="cityTitle">Adana</h2><p id="cityIntro">Çukurova'nın bereketli ovası, Seyhan Nehri ve güçlü kültürel hafızasıyla…</p></div><div class="cityactions"><button id="favoriteBtn">☆ Favorilere ekle</button><button id="shareBtn">Bağlantıyı kopyala</button></div></div>
@@ -106,8 +106,8 @@ function drawGeoJSON(geo){
  const W=1000,H=500,pad=22,scale=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY));
  const offsetX=(W-(maxX-minX)*scale)/2,offsetY=(H-(maxY-minY)*scale)/2;
  const project=([x,y])=>[offsetX+(x-minX)*scale,H-offsetY-(y-minY)*scale];
- const shapes=document.createElementNS(ns,"g"),labels=document.createElementNS(ns,"g");
- svg.appendChild(shapes);svg.appendChild(labels);
+ const root=document.createElementNS(ns,"g"),shapes=document.createElementNS(ns,"g"),labels=document.createElementNS(ns,"g");
+ root.appendChild(shapes);root.appendChild(labels);svg.appendChild(root);
  const featureByCity=new Map();
  features.forEach(f=>{
    const name=getFeatureName(f),canonical=provinces.find(c=>normalize(c)===normalize(name));
@@ -133,12 +133,34 @@ function drawGeoJSON(geo){
    const name=document.createElementNS(ns,"text");name.setAttribute("class","cityname");name.setAttribute("y","7");name.textContent=city;
    g.appendChild(plate);g.appendChild(name);labels.appendChild(g);
  });
- mapGroup=shapes;mapBase={g:shapes,scale:1,offset:[0,0]};
+ mapGroup=root;mapBase={viewBox:{x:0,y:0,w:1000,h:500}};resetMapView();
  return shapes.querySelectorAll("path").length;
 }
 async function getJSON(url,timeout=10000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{signal:controller.signal,cache:"force-cache"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}}
 async function loadMap(){const status=document.getElementById("mapStatus");status.textContent="Harita verisi alınıyor…";const sources=["https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson","https://cdn.jsdelivr.net/gh/theaiagent/turkiye_iller_geojson@main/turkiye_iller.geojson"];let last;for(const url of sources){try{const geo=await getJSON(url);if(geo?.type!=="FeatureCollection"||!Array.isArray(geo.features)||geo.features.length!==81)throw Error("Kaynak 81 il içermiyor");const n=drawGeoJSON(geo);status.textContent=`Harita yüklendi · ${n} il. Haritadan bir şehre dokunabilirsin.`;return}catch(e){last=e;console.warn("Harita kaynağı denenemedi:",url,e)}}document.getElementById("turkeyMap").innerHTML='<text x="350" y="150" text-anchor="middle" fill="#687789">Harita verisi alınamadı</text><text x="350" y="175" text-anchor="middle" fill="#687789" font-size="12">Aşağıdaki şehir listesini kullanabilirsin</text>';status.textContent="Harita bağlantısı başarısız: "+(last?.message||"bilinmeyen hata");}
-document.getElementById("resetMap").addEventListener("click",()=>{if(!mapGroup)return;mapGroup.removeAttribute("transform")});
+const mapSvg=document.getElementById("turkeyMap");
+const mapFull={x:0,y:0,w:1000,h:500};
+let mapView={...mapFull},dragState=null;
+function applyMapView(){mapSvg.setAttribute("viewBox",`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`)}
+function zoomMap(factor,cx=mapView.x+mapView.w/2,cy=mapView.y+mapView.h/2){
+ if(!mapGroup)return;
+ const nw=Math.max(180,Math.min(mapFull.w,mapView.w*factor));
+ const nh=Math.max(90,Math.min(mapFull.h,mapView.h*factor));
+ const rx=(cx-mapView.x)/mapView.w,ry=(cy-mapView.y)/mapView.h;
+ mapView={x:cx-rx*nw,y:cy-ry*nh,w:nw,h:nh};
+ mapView.x=Math.max(mapFull.x,Math.min(mapFull.x+mapFull.w-mapView.w,mapView.x));
+ mapView.y=Math.max(mapFull.y,Math.min(mapFull.y+mapFull.h-mapView.h,mapView.y));
+ applyMapView();
+}
+function resetMapView(){mapView={...mapFull};applyMapView()}
+document.getElementById("zoomIn").addEventListener("click",()=>zoomMap(.75));
+document.getElementById("zoomOut").addEventListener("click",()=>zoomMap(1.33));
+document.getElementById("resetMap").addEventListener("click",resetMapView);
+mapSvg.addEventListener("wheel",e=>{if(!mapGroup)return;e.preventDefault();const rect=mapSvg.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width,py=(e.clientY-rect.top)/rect.height;zoomMap(e.deltaY<0?.85:1.18,mapView.x+px*mapView.w,mapView.y+py*mapView.h)},{passive:false});
+mapSvg.addEventListener("pointerdown",e=>{if(!mapGroup||e.target.closest("path"))return;dragState={x:e.clientX,y:e.clientY,view:{...mapView}};mapSvg.classList.add("dragging");mapSvg.setPointerCapture(e.pointerId)});
+mapSvg.addEventListener("pointermove",e=>{if(!dragState)return;const rect=mapSvg.getBoundingClientRect(),dx=(e.clientX-dragState.x)*mapView.w/rect.width,dy=(e.clientY-dragState.y)*mapView.h/rect.height;mapView.x=Math.max(0,Math.min(1000-mapView.w,dragState.view.x-dx));mapView.y=Math.max(0,Math.min(500-mapView.h,dragState.view.y-dy));applyMapView()});
+function stopMapDrag(){dragState=null;mapSvg.classList.remove("dragging")}
+mapSvg.addEventListener("pointerup",stopMapDrag);mapSvg.addEventListener("pointercancel",stopMapDrag);
 renderCityList();renderCity();renderStats();renderBadges();loadMap();
 </script>
 </body>
